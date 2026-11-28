@@ -7,7 +7,7 @@
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",
-		"run_worker_first": ["/download/installer/*", "/api/release-notes"],
+		"run_worker_first": ["/download/installer/*", "/download/server/*", "/api/release-notes"],
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
 	}

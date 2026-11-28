@@ -1,9 +1,40 @@
 import { INSTALLER_PLATFORMS } from "./lib/installer";
+import { REPO, SERVERS } from "./content/data";
 
 const prefix = "/download/installer/";
+const serverPrefix = "/download/server/";
 const platforms = new Set(Object.values(INSTALLER_PLATFORMS));
 const atlas = "https://neo-atlas.tavaria.dev";
 const installer = `${atlas}/installer`;
+const githubReleases = `https://github.com/${REPO}/releases`;
+
+async function stableServerDownload(key: string): Promise<Response> {
+  const build = SERVERS.find((entry) => entry.key === key);
+  if (!build) return new Response("Unknown server platform.", { status: 404 });
+
+  try {
+    const response = await fetch(`${githubReleases}/latest`, {
+      method: "HEAD",
+      redirect: "manual",
+      signal: AbortSignal.timeout(5000),
+    });
+    const location = response.headers.get("Location");
+    const tag = location && new URL(location, githubReleases).pathname.split("/").pop();
+    if (tag && /^v?\d+\.\d+\.\d+$/.test(tag)) {
+      const version = tag.replace(/^v/, "");
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `${githubReleases}/download/${tag}/neoOMSI-${version}-${build.key}.${build.ext ?? "zip"}`,
+          "Cache-Control": "public, max-age=60",
+        },
+      });
+    }
+  } catch {
+    // Send visitors to GitHub if the latest-release lookup fails.
+  }
+  return Response.redirect(githubReleases, 302);
+}
 
 const fetchJson = (url: string) =>
   fetch(url, {
@@ -55,6 +86,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname;
     if (path === "/api/release-notes" && request.method === "GET") return releaseNotes();
+    if (path.startsWith(serverPrefix) && (request.method === "GET" || request.method === "HEAD")) {
+      return stableServerDownload(path.slice(serverPrefix.length).replace(/\/$/, ""));
+    }
     if (!path.startsWith(prefix)) return env.ASSETS.fetch(request);
 
     const platform = path.slice(prefix.length).replace(/\/$/, "");

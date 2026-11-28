@@ -10,8 +10,7 @@ import {
 import { useAsync } from "../lib/hooks";
 import { docPath, url } from "../lib/routes";
 import { Icon, PlatformIcon } from "../components/icons";
-
-import { INSTALLER_PLATFORMS } from "../lib/installer";
+import { detectInstaller, INSTALLER_PLATFORMS } from "../lib/installer";
 
 type DownloadFile = { href: string; size?: number };
 
@@ -95,7 +94,7 @@ function BuildRow({ build, file }: { build: Build; file?: DownloadFile }) {
           className="file -mx-3"
           href={file.href}
           download
-          aria-label={`Download ${build.name}, ${file.size !== undefined && megabytes(file.size)}`}
+          aria-label={`Download ${build.family} ${build.arch}${file.size === undefined ? "" : `, ${megabytes(file.size)}`}`}
         >
           {body}
         </a>
@@ -140,8 +139,13 @@ function Tiles({
   });
 }
 
+const detectVisitorInstaller = () => detectInstaller(navigator);
+
 export function Download() {
   const mine = visitorBuild();
+  const { data: installerKey } = useAsync(detectVisitorInstaller, []);
+  const recommended = PLATFORMS.find((build) => build.key === installerKey);
+  const recommendedFile = recommended && installer(recommended);
   const { data: releaseList, error: releaseError } = useAsync(releases, []);
   const [channel, setChannel] = useState<Channel | null>(null);
   const available = CHANNELS.flatMap((entry) => {
@@ -161,11 +165,21 @@ export function Download() {
           Get the neoOMSI installer for Windows, macOS or Linux. You’ll need an
           existing copy of OMSI 2 for maps, buses and other game assets.
         </p>
+        <a
+          className="btn mt-8 gap-2"
+          href={recommendedFile?.href ?? url("/download/#installer-downloads")}
+          download={recommendedFile ? true : undefined}
+        >
+          <PlatformIcon build={recommended?.key} size={20} />
+          {recommendedFile && recommended
+            ? `Download for ${recommended.family} (${recommended.arch})`
+            : "Choose your installer"}
+        </a>
       </PageHead>
 
       <div className="wrap pb-20 sm:pb-24">
         <section aria-labelledby="installer-downloads">
-          <h2 id="installer-downloads" className="section-title">
+          <h2 id="installer-downloads" className="section-title scroll-mt-24">
             Installer downloads
           </h2>
           <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -212,13 +226,21 @@ export function Download() {
                   <Tiles builds={SERVERS} fileFor={(build) => asset(selected.release, build)} />
                 </div>
               </>
+            ) : releaseError ? (
+              <>
+                <p className="mb-4 text-muted">
+                  Latest Stable on GitHub. For other channels, see{" "}
+                  <a className="link" href="https://github.com/neoOMSI/neoOMSI/releases">GitHub releases</a>.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Tiles builds={SERVERS} fileFor={(build) => ({
+                    href: url(`/download/server/${build.key}`),
+                  })} />
+                </div>
+              </>
             ) : (
               <p className="text-muted">
-                {releaseError
-                  ? "Could not load server downloads."
-                  : releaseList
-                    ? "No server builds have been published yet."
-                    : "Loading server builds…"}
+                {releaseList ? "No server builds have been published yet." : "Loading server builds…"}
               </p>
             )}
           </div>
