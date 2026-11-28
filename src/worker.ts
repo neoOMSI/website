@@ -11,6 +11,22 @@ const fetchJson = (url: string) =>
     signal: AbortSignal.timeout(5000),
   });
 
+async function installerManifest(platform: string): Promise<Response> {
+  const latest = await fetchJson(`${installer}/latest/${platform}`);
+  if (latest.status !== 404) return latest;
+
+  const catalog = await fetchJson(installer);
+  if (!catalog.ok) return catalog;
+  const { versions } = (await catalog.json()) as {
+    versions: { version: string; timestamp: string }[];
+  };
+  const newest = versions.sort(
+    (a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp),
+  )[0];
+  if (!newest) return latest;
+  return fetchJson(`${installer}/${encodeURIComponent(newest.version)}/${platform}`);
+}
+
 async function releaseNotes(): Promise<Response> {
   try {
     const response = await fetchJson(`${atlas}/release-notes`);
@@ -48,7 +64,7 @@ export default {
     }
 
     try {
-      const response = await fetchJson(`${installer}/latest/${platform}`);
+      const response = await installerManifest(platform);
       if (response.ok) {
         const manifest = (await response.json()) as {
           version: string;
