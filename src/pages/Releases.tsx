@@ -4,6 +4,7 @@ import {
   ago,
   date,
   megabytes,
+  releaseNotes,
   releases,
   version,
   type Asset,
@@ -113,7 +114,7 @@ function Entry({
           <div className="pt-4">
             <Untrusted
               className="doc doc-plain max-w-none"
-              text={r.body?.split(/^##?\s+Downloads\b/im)[0]?.trimEnd() ?? ""}
+              text={releaseNotes(r)}
               empty="No notes."
             />
             {r.assets.length > 0 && <Files assets={r.assets} />}
@@ -154,6 +155,14 @@ export function Releases() {
               .
             </>
           )}
+        </p>
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+          <a className="link" href={url("/releases/versions.json")} download>
+            Versions (JSON)
+          </a>
+          <a className="link" href={url("/releases/changelog.json")} download>
+            Changelog (JSON)
+          </a>
         </p>
       </PageHead>
       <div className="wrap pb-20 sm:pb-24">

@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import { REPO } from "../content/data";
+import { REPO } from "../content/data.ts";
 
 export interface Asset {
   name: string;
@@ -82,6 +82,8 @@ export async function latestRelease(): Promise<Release | null> {
 }
 
 export const version = (release: Release) => release.tag_name.replace(/^v/, "");
+export const releaseNotes = (release: Release) =>
+  release.body?.split(/^##?\s+Downloads\b/im)[0]?.trimEnd() ?? "";
 export const date = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { dateStyle: "long" });
 export const megabytes = (bytes: number) =>
