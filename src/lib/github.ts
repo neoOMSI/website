@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import { REPO } from "../content/data.ts";
+import { REPO } from "../content/data";
 
 export interface Asset {
   name: string;
@@ -73,17 +73,7 @@ export async function releases() {
   }
 }
 
-export async function latestRelease(): Promise<Release | null> {
-  const ordered = (await releases()).sort(
-    (a, b) => Date.parse(b.published_at) - Date.parse(a.published_at),
-  );
-  // Match the download page: prefer Stable when available, otherwise use the latest build.
-  return ordered.find((release) => !release.prerelease) ?? ordered[0] ?? null;
-}
-
 export const version = (release: Release) => release.tag_name.replace(/^v/, "");
-export const releaseNotes = (release: Release) =>
-  release.body?.split(/^##?\s+Downloads\b/im)[0]?.trimEnd() ?? "";
 export const date = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { dateStyle: "long" });
 export const megabytes = (bytes: number) =>

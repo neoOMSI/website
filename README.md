@@ -44,12 +44,8 @@ npm run preview
 
 ## Deployment
 
-The Releases page links to `/releases/versions.json` and
-`/releases/changelog.json`. The first lists public game versions, channels and
-publish dates. The second maps each version to its Markdown release notes.
-Run `npm run export:releases` after publishing to GitHub, then commit both JSON
-files together. The export keeps entries from previous runs when a release is
-no longer listed on GitHub.
+The website Worker serves Atlas release notes and resolves installer downloads.
+Run `npm run build` and `npx wrangler dev` to preview those routes locally.
 
 Deployments trigger automatically on pushes to the `main` branch via GitHub Actions, publishing to Cloudflare Workers.
 

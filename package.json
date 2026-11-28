@@ -6,7 +6,6 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --ssr src/server.tsx --outDir dist-server && node prerender.ts",
     "preview": "vite preview",
-    "export:releases": "node scripts/export-releases.ts",
     "deploy": "npm run build && wrangler deploy",
     "test:telemetry": "node --test telemetry/test.mjs"
   },

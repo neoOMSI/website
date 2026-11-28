@@ -4,7 +4,8 @@ import wordmarkLight from "../../assets/logos/wordmark-gradient-light.svg";
 import { DISCORD, visitorBuild } from "../content/data";
 import { DEMOS } from "../components/demos";
 import { HOME_FAQ } from "../content/faq";
-import { date, latestRelease, version } from "../lib/github";
+import { latestAtlasRelease } from "../lib/atlas";
+import { date } from "../lib/github";
 import { useAsync } from "../lib/hooks";
 import { docPath, url } from "../lib/routes";
 import { Icon, PlatformIcon } from "../components/icons";
@@ -70,17 +71,17 @@ const STEPS: [string, ReactNode][] = [
   [
     "Download neoOMSI",
     <>
-      Get the release zip from the{" "}
+      Get the installer from the{" "}
       <a className="link" href={url("/download/")}>
         download page
       </a>{" "}
-      and extract it into a separate folder (such as <code>C:\Games\neoOMSI</code>).
+      and choose where to install neoOMSI.
     </>,
   ],
   [
     "Select your OMSI 2 folder",
     <>
-      On first start, point the launcher to your OMSI 2 installation (typically{" "}
+      In the installer, select your OMSI 2 folder (typically{" "}
       <code>C:\Program Files (x86)\Steam\steamapps\common\OMSI 2</code>, or your custom Steam library path). Your original files are never modified.
     </>,
   ],
@@ -266,7 +267,7 @@ function Line() {
 
 export function Home() {
   const build = visitorBuild();
-  const { data: release } = useAsync(latestRelease, []);
+  const { data: release } = useAsync(latestAtlasRelease, []);
 
   return (
     <>
@@ -284,7 +285,7 @@ export function Home() {
         <div className="hero-enter hero-enter-3 mt-7 flex flex-wrap gap-3">
           <a className="btn gap-2" href={url("/download/")}>
             <PlatformIcon build={build?.key} size={20} />
-            {build ? `Download for ${build.name}` : "Download"}
+            {build ? `Get the installer for ${build.family}` : "Get the installer"}
           </a>
           <a className="btn-quiet gap-2" href={docPath("USER_GUIDE")}>
             <Icon name="description" size={20} />
@@ -292,8 +293,8 @@ export function Home() {
           </a>
         </div>
         <p className="hero-enter hero-enter-4 mt-5 text-[15px] text-muted">
-          {release && `Build ${version(release)} · ${date(release.published_at)}. `}
-          {release && !release.prerelease
+          {release && `Build ${release.version} · ${date(release.timestamp)}. `}
+          {release?.branch === "release"
             ? "Stable release."
             : "Early development build."}
         </p>

@@ -98,7 +98,7 @@ const STATIC: Record<string, Omit<Meta, "path">> = {
   "/download": {
     title: "Download neoOMSI for Windows, macOS and Linux",
     description:
-      "Download neoOMSI for Windows, macOS, or Linux, including stable releases, release candidates, and dedicated headless servers.",
+      "Download the neoOMSI installer for Windows, macOS or Linux, or get a dedicated server build.",
     schema: [APP, crumbs(["Download", "/download/"])],
   },
   "/releases": {
