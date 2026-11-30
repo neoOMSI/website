@@ -9,8 +9,8 @@
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
     "test": "vitest run",
-    "deploy": "pnpm build && wrangler deploy",
-    "dry-run": "pnpm build && wrangler deploy --dry-run"
+    "deploy": "pnpm run build && wrangler deploy",
+    "dry-run": "pnpm run build && wrangler deploy --dry-run"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",

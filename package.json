@@ -17,9 +17,9 @@
     "test": "pnpm --filter @neoomsi/telemetry test && pnpm --filter @neoomsi/web test",
     "test:telemetry": "pnpm --filter @neoomsi/telemetry test",
     "test:web": "pnpm --filter @neoomsi/web test",
-    "deploy:web": "pnpm --filter @neoomsi/web deploy",
-    "deploy:docs": "pnpm --filter @neoomsi/docs deploy",
-    "deploy:telemetry": "pnpm --filter @neoomsi/telemetry deploy",
+    "deploy:web": "pnpm --filter @neoomsi/web run deploy",
+    "deploy:docs": "pnpm --filter @neoomsi/docs run deploy",
+    "deploy:telemetry": "pnpm --filter @neoomsi/telemetry run deploy",
     "dry-run:all": "pnpm --filter @neoomsi/docs dry-run && pnpm --filter @neoomsi/web dry-run && pnpm --filter @neoomsi/telemetry dry-run"
   },
   "devDependencies": {

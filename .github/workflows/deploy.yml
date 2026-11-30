@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate monorepo
+    name: Website
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-slim
     steps:
@@ -53,7 +53,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           pnpm install --frozen-lockfile
-          pnpm --filter @neoomsi/docs deploy
+          pnpm --filter @neoomsi/docs run deploy
 
   deploy:
     name: Deploy website and telemetry
@@ -76,5 +76,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           pnpm install --frozen-lockfile
-          pnpm --filter @neoomsi/web deploy
-          pnpm --filter @neoomsi/telemetry deploy
+          pnpm --filter @neoomsi/web run deploy
+          pnpm --filter @neoomsi/telemetry run deploy

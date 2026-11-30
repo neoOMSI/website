@@ -14,7 +14,7 @@ Replace the database ID in `apps/telemetry/wrangler.jsonc` with the returned ID,
 
 ```sh
 pnpm --filter @neoomsi/telemetry exec wrangler d1 migrations apply neoomsi-performance-reports --remote
-pnpm --filter @neoomsi/telemetry deploy
+pnpm --filter @neoomsi/telemetry run deploy
 ```
 
 Run validation, type checks, and dry-run packaging (Node 24+):

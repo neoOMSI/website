@@ -8,8 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
-    "deploy": "pnpm build && wrangler deploy",
-    "dry-run": "pnpm build && wrangler deploy --dry-run"
+    "deploy": "pnpm run build && wrangler deploy",
+    "dry-run": "pnpm run build && wrangler deploy --dry-run"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
