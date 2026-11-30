@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/pages/PageHeader.astro";
+import Icon from "../components/Icon";
+import { docPath, url } from "../lib/routes";
+
+export const prerender = true;
+
+const destinations = [
+  {
+    title: "Home",
+    text: "Overview and engine highlights.",
+    href: url("/"),
+    icon: "home",
+  },
+  {
+    title: "Download",
+    text: "Installer for Windows, macOS, and Linux, plus dedicated servers.",
+    href: url("/download/"),
+    icon: "download",
+  },
+  {
+    title: "Documentation",
+    text: "Setup, controls, compatibility, and server guides.",
+    href: docPath("USER_GUIDE"),
+    icon: "description",
+  },
+  {
+    title: "FAQ",
+    text: "OMSI\u00a02 compatibility, mods, and supported hardware.",
+    href: url("/faq/"),
+    icon: "help",
+  },
+] as const;
+---
+
+<BaseLayout
+  path="/404"
+  title="Page not found | neoOMSI"
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <PageHeader title="404 · Terminus reached">
+    This page does not exist or has moved.
+  </PageHeader>
+
+  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {destinations.map((dest) => (
+        <a
+          href={dest.href}
+          class="group card p-5 sm:p-6 flex flex-col justify-between gap-4 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[var(--raised)]"
+        >
+          <div class="space-y-3">
+            <span class="grid size-10 place-items-center rounded-xl bg-sunken text-heading">
+              <Icon name={dest.icon} size={20} gradient />
+            </span>
+            <div>
+              <h2 class="text-base font-semibold text-heading brand-accent-hover flex items-center justify-between gap-2">
+                <span>{dest.title}</span>
+                <Icon
+                  name="chevron_right"
+                  size={16}
+                  className="text-muted group-hover:translate-x-0.5 transition-transform"
+                />
+              </h2>
+              <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                {dest.text}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

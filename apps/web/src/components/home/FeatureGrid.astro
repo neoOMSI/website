@@ -1,0 +1,82 @@
+---
+import { Icon } from "../Icon";
+
+const FEATURES = [
+  {
+    icon: "speed",
+    title: "No memory crashes",
+    text: "64-bit addressing and threaded loading handle dense maps and buses without 4\u00a0GB memory crashes.",
+  },
+  {
+    icon: "sync_alt",
+    title: "Existing maps & buses",
+    text: "Directly loads your original OMSI\u00a02 maps, vehicles, timetables, and custom bus scripts.",
+  },
+  {
+    icon: "monitor",
+    title: "Modern graphics & upscaling",
+    text: "Native DirectX\u00a012, Vulkan, and Metal rendering with DLSS and FSR upscaling on Windows.",
+  },
+  {
+    icon: "headphones",
+    title: "3D cabin sound",
+    text: "Directional acoustics via Steam Audio with engine occlusion and cabin\u00a0reverb.",
+  },
+  {
+    icon: "extension",
+    title: "Safe modding",
+    text: "Keep add-ons and repaints in a separate Mods/ folder so original OMSI\u00a02 files stay untouched.",
+  },
+  {
+    icon: "departure_board",
+    title: "Built-in vehicle browser",
+    text: "Browse maps, routes, timetables, and bus liveries with real-time 3D previews before driving.",
+  },
+  {
+    icon: "install_desktop",
+    title: "Windows, macOS & Linux",
+    text: "Native 64-bit desktop builds across all three systems without DirectX\u00a09 wrappers or Wine.",
+  },
+  {
+    icon: "hub",
+    title: "Multiplayer & OpenXR VR",
+    text: "Host convoy sessions with dedicated servers, or drive in stereo OpenXR PCVR on Windows.",
+  },
+  {
+    icon: "check_circle",
+    title: "OMSI\u00a02.2.032 parity",
+    text: "Subsystems are tested against OMSI\u00a02.2.032 for steering, shifting, schedules, and AI traffic.",
+  },
+] as const;
+---
+
+<section
+  class="relative z-10 -mt-[min(14svh,7rem)] sm:-mt-[min(26svh,15rem)] py-16 sm:py-20"
+>
+  <div
+    class="bleed grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]"
+  >
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 class="text-[2rem] leading-tight text-heading">Key features</h2>
+      <p class="mt-3 max-w-[22em] text-muted">
+        Running OMSI&nbsp;2 maps, buses, and scripts on a modern 64-bit engine.
+      </p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {
+        FEATURES.map((feature) => (
+          <article class="card flex flex-col gap-3 p-5 transition-colors duration-200 hover:bg-[var(--raised)]">
+            <span class="brand-accent inline-flex">
+              <Icon name={feature.icon} size={26} />
+            </span>
+            <div>
+              <h3 class="text-[1.1rem]">{feature.title}</h3>
+              <p class="mt-1 text-[16px] text-muted">{feature.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

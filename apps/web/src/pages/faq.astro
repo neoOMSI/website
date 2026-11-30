@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/pages/PageHeader.astro";
+import Icon from "../components/Icon";
+import { FaqAccordion } from "../components/pages/FaqAccordion";
+import { DISCORD, FAQ, REPO } from "@neoomsi/brand";
+import { docPath, url } from "../lib/routes";
+
+export const prerender = true;
+---
+
+<BaseLayout path="/faq">
+  <PageHeader title="Frequently asked questions">
+    OMSI{"\u00a0"}2 compatibility, hardware requirements, modding, multiplayer, and project details.
+  </PageHeader>
+
+  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start">
+      <div>
+        <FaqAccordion list={FAQ} searchable client:load />
+      </div>
+
+      <aside class="lg:sticky lg:top-24 space-y-4">
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="grid size-8 place-items-center rounded-lg bg-sunken">
+              <Icon name="forum" size={17} gradient />
+            </span>
+            <h2 class="text-base font-semibold text-heading">
+              Need help?
+            </h2>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">
+            Ask on Discord or file a bug on GitHub.
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <a
+              href={DISCORD}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn justify-center gap-2 text-sm"
+            >
+              <Icon name="forum" size={18} />
+              <span>Join Discord</span>
+            </a>
+            <a
+              href={`https://github.com/${REPO}/issues/new/choose`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-quiet justify-center gap-2 text-sm"
+            >
+              <Icon name="open_in_new" size={18} />
+              <span>Open a GitHub issue</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card p-5 space-y-3">
+          <h2 class="text-base font-semibold text-heading">
+            Related guides
+          </h2>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a
+                href={url("/openomsi/")}
+                class="group flex items-center justify-between gap-2 text-ink hover:text-heading"
+              >
+                <span class="link font-medium">Compare neoOMSI and openOMSI</span>
+                <Icon
+                  name="chevron_right"
+                  size={16}
+                  className="text-muted group-hover:translate-x-0.5 transition-transform"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                href={docPath("COMPATIBILITY")}
+                class="group flex items-center justify-between gap-2 text-ink hover:text-heading"
+              >
+                <span class="link font-medium">Compatibility guide</span>
+                <Icon
+                  name="chevron_right"
+                  size={16}
+                  className="text-muted group-hover:translate-x-0.5 transition-transform"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                href={docPath("USER_GUIDE")}
+                class="group flex items-center justify-between gap-2 text-ink hover:text-heading"
+              >
+                <span class="link font-medium">User guide</span>
+                <Icon
+                  name="chevron_right"
+                  size={16}
+                  className="text-muted group-hover:translate-x-0.5 transition-transform"
+                />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

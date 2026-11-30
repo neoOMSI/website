@@ -1,0 +1,73 @@
+---
+import mark from "@neoomsi/brand/assets/logos/icon-gradient.svg";
+import wordmark from "@neoomsi/brand/assets/logos/wordmark-gradient-dark.svg";
+import wordmarkLight from "@neoomsi/brand/assets/logos/wordmark-gradient-light.svg";
+import { isActiveRoute, NAV_ITEMS, normalizePathname, url } from "../lib/routes";
+import { Icon } from "./Icon";
+import { MobileNav } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
+
+interface Props {
+  path?: string;
+}
+
+const { path = Astro.url.pathname } = Astro.props;
+const norm = normalizePathname(path);
+---
+
+<header class="fixed inset-x-0 top-0 z-50 bg-page/88 backdrop-blur-md">
+  <div class="wrap flex h-16 items-center justify-between gap-6">
+    <a
+      href={url("/")}
+      class="flex shrink-0 items-center rounded-md transition-opacity hover:opacity-90"
+      aria-label="neoOMSI home"
+    >
+      <img class="size-8 sm:hidden" src={mark.src} alt="neoOMSI" />
+      <img
+        class="logo-dark hidden h-5 w-auto sm:block"
+        src={wordmark.src}
+        alt="neoOMSI"
+      />
+      <img
+        class="logo-light hidden h-5 w-auto sm:block"
+        src={wordmarkLight.src}
+        alt="neoOMSI"
+      />
+    </a>
+
+    <nav
+      id="nav"
+      aria-label="Main"
+      class="hidden items-center gap-6 md:ml-auto md:flex"
+    >
+      {
+        NAV_ITEMS.map(({ label, href, route, external }) => {
+          const active = isActiveRoute(norm, route);
+          return (
+            <a
+              href={href}
+              class={active ? "active" : undefined}
+              aria-current={active ? "page" : undefined}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+            >
+              {label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <ThemeToggle client:load />
+      <a
+        class="btn gap-1.5 px-4 py-1.5 text-[14.5px]"
+        href={url("/download/")}
+      >
+        <Icon name="download" size={17} />
+        <span>Download</span>
+      </a>
+      <MobileNav path={norm} client:load />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,92 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { isNextDoc, normalizeDocId, resolveStableEquivalent } from '../lib/version';
+
+const { entry } = Astro.locals.starlightRoute;
+const { title } = entry.data;
+const normalizedId = normalizeDocId(entry.id);
+const isNext = isNextDoc(normalizedId);
+const titleParts = title.includes('neoOMSI') ? title.split(/(neoOMSI)/g) : null;
+
+const { hasStableEquivalent, stableHref } = isNext
+  ? await resolveStableEquivalent(normalizedId)
+  : { hasStableEquivalent: true, stableHref: '/' };
+---
+
+{
+  titleParts ? (
+    <h1 id="_top" class="neo-page-title">
+      {titleParts.map((part) =>
+        part === 'neoOMSI' ? (
+          <>
+            <span class="neo-brand">neo</span>OMSI
+          </>
+        ) : (
+          part
+        ),
+      )}
+    </h1>
+  ) : (
+    <Default><slot /></Default>
+  )
+}
+{
+  isNext && (
+    <aside class="neo-version-notice" aria-label="Documentation version">
+      <Icon name="warning" size="1em" />
+      <span>
+        <strong>0.4.0 Nightly (unreleased):</strong> development docs.{' '}
+        {hasStableEquivalent ? (
+          <>
+            Switch to <a href={stableHref}>0.3.0 Stable</a>.
+          </>
+        ) : (
+          <>
+            View <a href="/">0.3.0 Stable</a>.
+          </>
+        )}
+      </span>
+    </aside>
+  )
+}
+
+<style>
+  .neo-version-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--sl-color-orange);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-orange-low);
+    color: var(--sl-color-orange-high);
+    font-size: var(--sl-text-sm);
+    line-height: var(--sl-line-height-headings);
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .neo-version-notice a {
+    color: var(--sl-color-orange-high);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .neo-version-notice :global(svg) {
+    flex-shrink: 0;
+    color: var(--sl-color-orange);
+  }
+
+  @layer starlight.core {
+    .neo-page-title {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+</style>

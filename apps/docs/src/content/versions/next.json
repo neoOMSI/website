@@ -1,0 +1,42 @@
+{
+  "sidebar": [
+    {
+      "slug": "index",
+      "label": "Overview"
+    },
+    {
+      "label": "Players",
+      "items": [
+        "player/user-guide",
+        "player/controls",
+        "player/options",
+        "player/passengers",
+        "player/multiplayer",
+        "player/command-line",
+        "player/troubleshooting",
+        "player/linux-controller-axes"
+      ]
+    },
+    {
+      "label": "Server owners",
+      "items": ["server"]
+    },
+    {
+      "label": "Content creators",
+      "items": [
+        "creators/map-creators",
+        "creators/html-textures",
+        "creators/trolleybuses",
+        "creators/trams",
+        "creators/shared-assets",
+        "creators/lua-plugins",
+        "creators/spotlight-cookies"
+      ]
+    },
+    {
+      "label": "Compatibility",
+      "items": ["compatibility"]
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/pages/PageHeader.astro";
+import Icon from "../../components/Icon";
+import { EXAMPLE_REPORT } from "@neoomsi/telemetry-schema";
+import { docPath, url } from "../../lib/routes";
+
+export const prerender = true;
+
+const formattedExample = JSON.stringify(EXAMPLE_REPORT, null, 2);
+
+const collectedItems = [
+  "Engine version, build profile, and enabled features",
+  "OS, CPU model, core/thread count, and total RAM",
+  "GPU, graphics backend, driver version, and VRAM",
+  "Resolution class, refresh rate, VSync, and graphics preset",
+  "Frame-time percentiles, hitch causes, CPU/GPU split, and scene buckets (AI counts, rain, time of day)",
+];
+
+const neverCollectedItems = [
+  "No account IDs, usernames, machine names, or device fingerprints",
+  "No map names, bus names, mod lists, file paths, or OMSI\u00a02 contents",
+  "No IP addresses stored in the database (Cloudflare uses request IP transiently for rate limiting only)",
+  "No unrecognized keys or payloads over 32\u00a0KiB (rejected by schema validation)",
+];
+---
+
+<BaseLayout path="/privacy/telemetry">
+  <PageHeader title="Performance report privacy">
+    Optional anonymous performance summary sent after a driving session, off by default. Enable{" "}
+    <strong class="text-heading">Share anonymous performance reports</strong> under{" "}
+    <strong class="text-heading">Options → Privacy and diagnostics</strong>.
+  </PageHeader>
+
+  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24 space-y-10">
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="card p-6 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <Icon name="check_circle" size={20} gradient />
+          <h2 class="text-lg font-semibold text-heading">What a report contains</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-ink leading-relaxed">
+          {collectedItems.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" size={17} gradient className="shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card p-6 sm:p-7 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <Icon name="lock" size={20} className="text-heading" />
+          <h2 class="text-lg font-semibold text-heading">What is never collected</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-muted leading-relaxed">
+          {neverCollectedItems.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="close" size={17} className="shrink-0 mt-0.5 text-heading" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <div class="card p-5 sm:px-6 flex items-center gap-3.5">
+      <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sunken">
+        <Icon name="schedule" size={18} gradient />
+      </span>
+      <div>
+        <p class="text-sm font-semibold text-heading">30-day retention</p>
+        <p class="text-xs sm:text-sm text-muted">
+          Reports are purged automatically after 30 days.
+        </p>
+      </div>
+    </div>
+
+    <div class="card p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold text-heading">
+            Example report payload (schema v{EXAMPLE_REPORT.schema})
+          </h2>
+          <p class="text-sm text-muted mt-0.5">
+            Accepted payloads at <code>telemetry.neoomsi.com</code> must match this schema.
+          </p>
+        </div>
+        <button
+          id="copy-report-btn"
+          type="button"
+          class="btn-quiet gap-2 text-xs cursor-pointer"
+          aria-label="Copy example JSON report"
+        >
+          <Icon name="content_copy" size={16} />
+          <span id="copy-report-label">Copy JSON</span>
+        </button>
+      </div>
+
+      <details class="group rounded-lg bg-sunken/60 overflow-hidden">
+        <summary class="cursor-pointer select-none px-4 py-3 text-sm font-medium text-heading flex items-center justify-between hover:bg-card/50 transition-colors">
+          <span>Example JSON ({formattedExample.split("\n").length} lines)</span>
+          <Icon
+            name="expand_more"
+            size={18}
+            className="text-muted group-open:rotate-180 transition-transform"
+          />
+        </summary>
+        <pre
+          id="example-report-json"
+          class="overflow-x-auto border-t border-line p-4 text-xs leading-relaxed text-ink font-mono"
+        ><code>{formattedExample}</code></pre>
+      </details>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-sm text-muted pt-2">
+      <a href={docPath("USER_GUIDE")} class="link">Read the user guide</a>
+      <span aria-hidden="true">·</span>
+      <a href={url("/faq/")} class="link">FAQ</a>
+      <span aria-hidden="true">·</span>
+      <a href={url("/")} class="link">Back to home</a>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById("copy-report-btn");
+    const label = document.getElementById("copy-report-label");
+    const pre = document.getElementById("example-report-json");
+    if (btn && label && pre) {
+      let timer: number | undefined;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent ?? "");
+          label.textContent = "Copied";
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            label.textContent = "Copy JSON";
+          }, 2000);
+        } catch {
+          label.textContent = "Copy failed";
+        }
+      });
+    }
+  </script>
+</BaseLayout>

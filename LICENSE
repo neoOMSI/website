@@ -1,0 +1,32 @@
+All Rights Reserved
+
+Copyright (c) 2026 neoOMSI website contributors
+
+All rights are reserved for the neoOMSI website source code, design, and site
+copy in this repository, except where an applicable license or separate written
+permission grants reuse rights. Unauthorized copying, modification,
+redistribution, or use of the proprietary portions of this repository is
+prohibited without prior permission from the copyright holders.
+
+Exceptions and third-party notices:
+
+- Documentation in apps/docs/src/content/docs is licensed under the Creative
+  Commons Attribution-ShareAlike 4.0 International License
+  (apps/docs/public/LICENSE.txt), subject to any notices in individual files.
+- Bundled Google Material Symbols in packages/brand/assets/icons/material are
+  licensed under the Apache License, Version 2.0
+  (packages/brand/assets/icons/material/LICENSE.txt).
+- The neoOMSI name and logos remain subject to the project trademark
+  guidelines (https://github.com/neoOMSI/neoOMSI/blob/main/TRADEMARKS.md).
+- Third-party packages, fonts, and external assets remain subject to their
+  respective licenses.
+
+See NOTICE and README.md for attribution and licensing details.
+
+THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THIS
+REPOSITORY.

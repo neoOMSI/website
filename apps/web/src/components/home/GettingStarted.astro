@@ -1,0 +1,56 @@
+---
+import { BrandText } from "../BrandText";
+import { docPath, url } from "../../lib/routes";
+---
+
+<section class="bg-page">
+  <div
+    class="wrap grid gap-x-16 gap-y-10 py-16 sm:py-20 lg:grid-cols-[1fr_2fr]"
+  >
+    <div>
+      <h2 class="text-[2rem] leading-tight">Getting started</h2>
+      <p class="mt-3 max-w-[20em] text-muted">
+        Install neoOMSI beside OMSI&nbsp;2 and select your OMSI&nbsp;2 folder once.
+      </p>
+    </div>
+
+    <ol class="route max-w-[38rem]">
+      <li>
+        <h3 class="text-[1.2rem]">Install OMSI&nbsp;2</h3>
+        <p class="mt-1 text-muted">
+          neoOMSI includes no game assets. It reads maps, buses, textures, and
+          sounds from an existing OMSI&nbsp;2 installation and requires one to
+          run.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="text-[1.2rem]"><BrandText text="Download neoOMSI" /></h3>
+        <p class="mt-1 text-muted">
+          Get the installer from the{" "}
+          <a class="link" href={url("/download/")}>download page</a>, choose
+          where to install neoOMSI, and pick a release channel.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="text-[1.2rem]">Select your OMSI&nbsp;2 folder</h3>
+        <p class="mt-1 text-muted">
+          Point the installer to your OMSI&nbsp;2 folder, typically{" "}
+          <code class="bg-transparent px-0 font-medium text-heading">Steam\steamapps\common\<wbr />OMSI&nbsp;2</code>. Your original
+          files stay&nbsp;read-only.
+        </p>
+      </li>
+
+      <li>
+        <h3 class="text-[1.2rem]">Launch and drive</h3>
+        <p class="mt-1 text-muted">
+          Pick a map, timetable, bus, and livery in neoOMSI and start driving.
+          See the{" "}
+          <a class="link" href={docPath("USER_GUIDE")}>user guide</a>{" "}
+          for controller and wheel setup.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>

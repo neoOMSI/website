@@ -1,0 +1,17 @@
+{
+  "name": "@neoomsi/telemetry-schema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./validator": "./src/validator.ts",
+    "./example-report": "./src/example-report.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,224 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BrandText } from "../components/BrandText";
+import PageHeader from "../components/pages/PageHeader.astro";
+import Icon from "../components/Icon";
+import { FaqAccordion } from "../components/pages/FaqAccordion";
+import { OPENOMSI, OPENOMSI_FAQ } from "@neoomsi/brand";
+import { docPath, url } from "../lib/routes";
+
+export const prerender = true;
+
+const neoHighlights = [
+  "OMSI\u00a02.2.032 vehicle, script, and timetable parity",
+  "DirectX\u00a012, Metal, and Vulkan with DLSS and FSR",
+  "Steam Audio 3D cabin sound with occlusion and reverb",
+  "OpenXR PCVR on Windows",
+  "Headless Windows and Linux dedicated servers",
+];
+
+const openHighlights = [
+  "Open-source under the AGPL license",
+  "Android mobile builds alongside desktop",
+  "Experimental PBR lighting",
+  "New plugin and add-on formats",
+  "Community-maintained upstream Rust codebase",
+];
+
+const comparisonRows = [
+  {
+    aspect: "Primary focus",
+    neo: "Desktop simulation, OMSI\u00a02.2.032 parity",
+    open: "Open experimentation, Android builds, new formats",
+  },
+  {
+    aspect: "Source license",
+    neo: "Closed source (free binaries; upstream NOTICE kept)",
+    open: "Open source (AGPL)",
+  },
+  {
+    aspect: "Platforms",
+    neo: "Windows (x64, ARM64), macOS (Apple silicon, Intel), Linux (x64, ARM64)",
+    open: "Desktop and Android",
+  },
+  {
+    aspect: "Graphics & upscaling",
+    neo: "DirectX\u00a012, Metal, Vulkan; DLSS and FSR",
+    open: "Cross-platform rendering with experimental PBR",
+  },
+  {
+    aspect: "Audio",
+    neo: "Steam Audio 3D cabin occlusion and reverb",
+    open: "Standard spatial audio",
+  },
+  {
+    aspect: "Multiplayer",
+    neo: "Built-in sync + Windows & Linux dedicated servers",
+    open: "Separate protocol (incompatible with neoOMSI)",
+  },
+  {
+    aspect: "OMSI\u00a02 content",
+    neo: "Read-only OMSI\u00a02 mount + Mods/ folder",
+    open: "Read-only OMSI\u00a02 mount",
+  },
+];
+---
+
+<BaseLayout path="/openomsi">
+  <PageHeader title="neoOMSI and openOMSI">
+    Both projects rebuild OMSI{"\u00a0"}2 in Rust. neoOMSI forked from an earlier version of{" "}
+    <a href={OPENOMSI.site} target="_blank" rel="noopener noreferrer" class="link">
+      openOMSI
+    </a>{" "}
+    and is developed independently for desktop OMSI{"\u00a0"}2 parity and dedicated servers.
+    <Fragment slot="actions">
+      <a href={url("/download/")} class="btn gap-2 text-sm">
+        <Icon name="download" size={18} />
+        <span>Download neoOMSI</span>
+      </a>
+      <a
+        href={OPENOMSI.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-quiet gap-2 text-sm"
+      >
+        <Icon name="open_in_new" size={18} />
+        <span>openOMSI on GitHub</span>
+      </a>
+    </Fragment>
+  </PageHeader>
+
+  <div class="wrap pt-2 pb-20 md:pt-4 md:pb-24 space-y-16">
+    <section aria-label="Which engine fits best" class="grid gap-6 md:grid-cols-2">
+      <article class="card relative overflow-hidden p-6 sm:p-7 space-y-4">
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-[2px]"
+          style={{ backgroundImage: "var(--brand-gradient)" }}
+        />
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-xl font-semibold text-heading"><BrandText text="Choose neoOMSI if…" /></h2>
+          <span class="label brand-label">Desktop &amp; servers</span>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          You want desktop OMSI{"\u00a0"}2.2.032 parity with native graphics APIs, Steam Audio, OpenXR VR, and dedicated servers.
+        </p>
+        <ul class="space-y-2.5 pt-2 border-t border-line text-sm text-ink">
+          {neoHighlights.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="check_circle" size={18} gradient className="shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-xl font-semibold text-heading">Choose openOMSI if…</h2>
+          <span class="inline-flex items-center rounded-full bg-sunken px-2.5 py-0.5 text-[12px] font-semibold text-ink">
+            AGPL · Experimental
+          </span>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">
+          You want an AGPL codebase, Android builds, PBR lighting, or experimental plugin formats.
+        </p>
+        <ul class="space-y-2.5 pt-2 border-t border-line text-sm text-muted">
+          {openHighlights.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" size={18} className="shrink-0 mt-0.5 text-ink" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="compare-heading" class="space-y-5">
+      <div>
+        <h2 id="compare-heading" class="section-title font-semibold text-heading">
+          Technical comparison
+        </h2>
+        <p class="mt-1 text-sm text-muted">
+          Platform, rendering, audio, licensing, and multiplayer differences.
+        </p>
+      </div>
+
+      <div class="card overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-line bg-sunken/60">
+              <th class="px-5 py-3.5 text-sm font-semibold text-muted w-44">
+                Area
+              </th>
+              <th class="px-5 py-3.5 text-sm font-semibold text-heading">
+                <BrandText text="neoOMSI" />
+              </th>
+              <th class="px-5 py-3.5 text-sm font-semibold text-heading">
+                openOMSI
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {comparisonRows.map((row) => (
+              <tr class="even:bg-sunken/25">
+                <th scope="row" class="px-5 py-4 font-semibold text-heading align-top">
+                  {row.aspect}
+                </th>
+                <td class="px-5 py-4 text-ink align-top leading-relaxed">
+                  {row.neo}
+                </td>
+                <td class="px-5 py-4 text-muted align-top leading-relaxed">
+                  {row.open}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="both-heading"
+      class="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.5fr] lg:items-start"
+    >
+      <div class="space-y-2">
+        <h2 id="both-heading" class="section-title font-semibold text-heading">
+          Running both side by side
+        </h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Neither engine alters your OMSI{"\u00a0"}2 files, so both can share one content folder.
+        </p>
+      </div>
+
+      <ol class="route">
+        <li>
+          <h3 class="text-base font-semibold text-heading">Share one OMSI{"\u00a0"}2 folder</h3>
+          <p class="mt-1 text-sm text-muted leading-relaxed">
+            Point both engines to the same OMSI{"\u00a0"}2 folder (<code>maps</code> and <code>Vehicles</code>).
+          </p>
+        </li>
+        <li>
+          <h3 class="text-base font-semibold text-heading">Separate install folders</h3>
+          <p class="mt-1 text-sm text-muted leading-relaxed">
+            Install neoOMSI in its own folder so configs, logs, and <code>Mods/</code> stay separate.
+          </p>
+        </li>
+        <li>
+          <h3 class="text-base font-semibold text-heading">Import controller bindings</h3>
+          <p class="mt-1 text-sm text-muted leading-relaxed">
+            Import openOMSI wheel or gamepad bindings in <strong>Options → Controls</strong>. Check the{" "}
+            <a href={docPath("COMPATIBILITY")} class="link">compatibility guide</a> for differences.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="openomsi-faq-heading" class="space-y-5">
+      <h2 id="openomsi-faq-heading" class="section-title font-semibold text-heading">
+        Common questions
+      </h2>
+      <FaqAccordion list={OPENOMSI_FAQ} level={3} client:load />
+    </section>
+  </div>
+</BaseLayout>

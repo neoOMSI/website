@@ -1,33 +1,28 @@
 {
-  "name": "neoomsi-site",
+  "name": "neoomsi-website",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/server.tsx --outDir dist-server && node prerender.ts",
-    "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy",
-    "test:telemetry": "node --test telemetry/test.mjs"
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10"
   },
-  "dependencies": {
-    "@fontsource-variable/roboto": "^5.3.0",
-    "@fontsource-variable/rubik": "^5.3.0",
-    "@fontsource/barlow": "^5.3.0",
-    "marked": "^18.0.14",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "simple-icons": "^16.33.0"
+  "scripts": {
+    "dev:web": "pnpm --filter @neoomsi/web dev",
+    "dev:docs": "pnpm --filter @neoomsi/docs dev",
+    "build": "pnpm --filter @neoomsi/docs build && pnpm --filter @neoomsi/web build",
+    "build:web": "pnpm --filter @neoomsi/web build",
+    "build:docs": "pnpm --filter @neoomsi/docs build",
+    "check": "pnpm -r check",
+    "test": "pnpm --filter @neoomsi/telemetry test && pnpm --filter @neoomsi/web test",
+    "test:telemetry": "pnpm --filter @neoomsi/telemetry test",
+    "test:web": "pnpm --filter @neoomsi/web test",
+    "deploy:web": "pnpm --filter @neoomsi/web deploy",
+    "deploy:docs": "pnpm --filter @neoomsi/docs deploy",
+    "deploy:telemetry": "pnpm --filter @neoomsi/telemetry deploy",
+    "dry-run:all": "pnpm --filter @neoomsi/docs dry-run && pnpm --filter @neoomsi/web dry-run && pnpm --filter @neoomsi/telemetry dry-run"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.6.4",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.1",
-    "sharp": "^0.35.5",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.2",
-    "wrangler": "^4.147.0"
+    "typescript": "^6.0.3"
   }
 }

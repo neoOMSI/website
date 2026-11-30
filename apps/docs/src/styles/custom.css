@@ -1,0 +1,106 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@neoomsi/brand/tokens.css';
+
+:root {
+  --sl-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+
+  /* Warm obsidian surfaces (dark mode default) */
+  --sl-color-white: var(--heading);
+  --sl-color-gray-1: var(--heading);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #5a5349;
+  --sl-color-gray-5: #2d2923;
+  --sl-color-gray-6: var(--raised);
+  --sl-color-black: var(--page);
+
+  --sl-color-bg: var(--page);
+  --sl-color-bg-nav: var(--raised);
+  --sl-color-bg-sidebar: var(--raised);
+  --sl-color-bg-inline-code: var(--card);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: rgb(255 255 255 / 0.14);
+  --sl-color-backdrop-overlay: rgb(12 11 9 / 0.76);
+
+  /* Orange-amber accent */
+  --sl-color-accent-low: #3a1d06;
+  --sl-color-accent: var(--brand-start);
+  --sl-color-accent-high: var(--brand-middle);
+  --sl-color-text-accent: var(--brand-text-middle);
+  --sl-color-text-invert: var(--brand-foreground);
+  --sl-color-bg-accent: var(--brand-start);
+
+  --sl-color-orange-low: rgb(253 104 2 / 0.14);
+  --sl-color-orange: var(--brand-start);
+  --sl-color-orange-high: var(--brand-end);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  /* Warm editorial alabaster surfaces (light mode) */
+  --sl-color-white: var(--heading);
+  --sl-color-gray-1: var(--ink);
+  --sl-color-gray-2: var(--ink);
+  --sl-color-gray-3: var(--muted);
+  --sl-color-gray-4: #736b5f;
+  --sl-color-gray-5: #ded7ca;
+  --sl-color-gray-6: var(--sunken);
+  --sl-color-gray-7: var(--raised);
+  --sl-color-black: var(--page);
+
+  --sl-color-bg: var(--page);
+  --sl-color-bg-nav: var(--raised);
+  --sl-color-bg-sidebar: var(--sunken);
+  --sl-color-bg-inline-code: var(--sunken);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: rgb(24 20 14 / 0.14);
+  --sl-color-backdrop-overlay: rgb(37 33 28 / 0.45);
+
+  /* Accessible orange accent on warm alabaster */
+  --sl-color-accent-low: #fde8d7;
+  --sl-color-accent: var(--brand-start);
+  --sl-color-accent-high: #8c3400;
+  --sl-color-text-accent: var(--brand-text-start);
+  --sl-color-text-invert: var(--page);
+  --sl-color-bg-accent: var(--brand-start);
+
+  --sl-color-orange-low: rgb(224 90 0 / 0.1);
+  --sl-color-orange: var(--brand-start);
+  --sl-color-orange-high: #8c3400;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.site-title {
+  color: var(--heading);
+}
+
+.sl-markdown-content p {
+  text-wrap: pretty;
+}
+
+:root starlight-version-select select {
+  width: auto;
+  min-width: 8.5em;
+}
+
+.neo-brand {
+  color: transparent;
+  background-image: var(--brand-text-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

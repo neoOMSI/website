@@ -1,0 +1,21 @@
+{
+  "name": "@neoomsi/brand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./data": "./src/data.ts",
+    "./faq": "./src/faq.ts",
+    "./icons": "./src/icons.ts",
+    "./logos": "./src/logos.ts",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon";
+import IssueThread from "../../components/pages/IssueThread";
+import { REPO } from "@neoomsi/brand";
+import {
+  fetchGitHubDirect,
+  GitHubError,
+  type Comment,
+  type Issue,
+} from "../../lib/github";
+import { url } from "../../lib/routes";
+
+export const prerender = false;
+
+const rawNumber = Astro.params.number ?? "";
+const validNumber = /^\d+$/.test(rawNumber);
+
+let issue: Issue | null = null;
+let comments: Comment[] = [];
+let errorStatus: 404 | 502 | null = validNumber ? null : 404;
+let errorMessage = validNumber ? "" : "Invalid issue number.";
+
+if (validNumber) {
+  let token: string | undefined;
+  try {
+    const cf = await import("cloudflare:workers");
+    const cfEnv = cf.env as Record<string, unknown> | undefined;
+    if (typeof cfEnv?.GITHUB_TOKEN === "string" && cfEnv.GITHUB_TOKEN) {
+      token = cfEnv.GITHUB_TOKEN;
+    }
+  } catch {
+    // Local dev or non-Worker environment
+  }
+
+  try {
+    const [fetchedIssue, fetchedComments] = await Promise.all([
+      fetchGitHubDirect<Issue>(`issues/${rawNumber}`, token),
+      fetchGitHubDirect<Comment[]>(
+        `issues/${rawNumber}/comments?per_page=100`,
+        token,
+      ).catch(() => [] as Comment[]),
+    ]);
+    issue = fetchedIssue;
+    comments = fetchedComments;
+  } catch (err: unknown) {
+    if (err instanceof GitHubError && err.status === 404) {
+      errorStatus = 404;
+      errorMessage = `Issue #${rawNumber} was not found.`;
+    } else {
+      errorStatus = 502;
+      errorMessage =
+        err instanceof Error ? err.message : "Failed to load issue from GitHub.";
+    }
+  }
+}
+
+if (errorStatus !== null) {
+  Astro.response.status = errorStatus;
+}
+
+const pageTitle = issue
+  ? `${issue.title} (#${issue.number}) | neoOMSI`
+  : errorStatus === 404
+    ? "Issue not found | neoOMSI"
+    : "Issue unavailable | neoOMSI";
+---
+
+<BaseLayout
+  path={`/issues/${rawNumber}`}
+  title={pageTitle}
+  noindex={true}
+  type="article"
+>
+  <section class="wrap pt-28 pb-16 md:pt-32 md:pb-20">
+    {issue ? (
+      <IssueThread issue={issue} comments={comments} />
+    ) : (
+      <div class="card max-w-xl mx-auto p-8 sm:p-10 text-center space-y-5">
+        <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sunken border border-line-strong text-[var(--brand-middle)] mx-auto">
+          <Icon name="warning" size={24} />
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">
+            {errorStatus === 404 ? "Error 404" : "GitHub unavailable"}
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-heading">
+            {errorStatus === 404 ? "Issue not found" : "Unable to load issue"}
+          </h1>
+          <p class="text-sm text-muted leading-relaxed">{errorMessage}</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href={url("/issues/")} class="btn gap-2 text-sm">
+            <Icon name="arrow_back" size={16} />
+            <span>All issues</span>
+          </a>
+          {validNumber && (
+            <a
+              href={`https://github.com/${REPO}/issues/${rawNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-quiet gap-2 text-sm"
+            >
+              <Icon name="open_in_new" size={16} />
+              <span>View on GitHub</span>
+            </a>
+          )}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

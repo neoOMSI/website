@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/pages/PageHeader.astro";
+import IssuesApp from "../../components/pages/IssuesApp";
+import Icon from "../../components/Icon";
+import { REPO } from "@neoomsi/brand";
+
+export const prerender = true;
+---
+
+<BaseLayout path="/issues">
+  <PageHeader title="Issue tracker">
+    GitHub bug reports and compatibility notes. Filter by label or file a new report.
+    <a
+      slot="actions"
+      href={`https://github.com/${REPO}/issues/new/choose`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn gap-2 text-sm"
+    >
+      <Icon name="open_in_new" size={16} />
+      <span>New issue</span>
+    </a>
+  </PageHeader>
+
+  <section class="wrap py-10 md:py-14">
+    <IssuesApp client:load />
+  </section>
+</BaseLayout>

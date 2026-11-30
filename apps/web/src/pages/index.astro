@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import RoadHero from "../components/home/RoadHero";
+import FeatureGrid from "../components/home/FeatureGrid.astro";
+import GettingStarted from "../components/home/GettingStarted.astro";
+import TransitLine from "../components/home/TransitLine";
+import { FaqAccordion } from "../components/pages/FaqAccordion";
+import { HOME_FAQ } from "@neoomsi/brand";
+import { url } from "../lib/routes";
+
+export const prerender = true;
+---
+
+<BaseLayout path="/">
+  <RoadHero client:load />
+
+  <FeatureGrid />
+
+  <GettingStarted />
+
+  <section class="bg-page py-16 sm:py-20">
+    <div class="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="text-[2rem] leading-tight">Questions</h2>
+        <p class="mt-3 text-muted">
+          More in the <a class="link" href={url("/faq/")}>FAQ</a>.
+        </p>
+      </div>
+
+      <FaqAccordion list={HOME_FAQ} level={3} client:load />
+    </div>
+  </section>
+
+  <section class="bg-page pt-16 pb-20 sm:pt-20 sm:pb-28">
+    <div class="wrap">
+      <h2
+        class="max-w-[16em] text-[clamp(1.8rem,3.5vw,2.5rem)] leading-tight text-pretty"
+      >
+        Your maps, your buses, your mods.
+      </h2>
+      <p class="mt-3 text-muted">
+        Install neoOMSI, select your OMSI&nbsp;2 folder once, and drive.
+      </p>
+    </div>
+
+    <TransitLine client:idle />
+  </section>
+</BaseLayout>

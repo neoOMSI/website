@@ -1,0 +1,40 @@
+---
+import { BrandText } from "../BrandText";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+const hasBadge = Astro.slots.has("badge");
+---
+
+<header>
+  <div
+    class={`wrap pt-28 pb-10 sm:pt-36 sm:pb-12 ${
+      hasActions
+        ? "flex flex-col md:flex-row md:items-end justify-between gap-6"
+        : ""
+    }`}
+  >
+    <div class="max-w-3xl">
+      {hasBadge && (
+        <div class="mb-4">
+          <slot name="badge" />
+        </div>
+      )}
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-heading leading-[1.06]">
+        <BrandText text={title} />
+      </h1>
+      <p class="mt-4 max-w-3xl text-base sm:text-lg text-muted leading-relaxed text-pretty">
+        <slot />
+      </p>
+    </div>
+    {hasActions && (
+      <div class="flex flex-wrap gap-3 shrink-0 self-start md:self-auto">
+        <slot name="actions" />
+      </div>
+    )}
+  </div>
+</header>
