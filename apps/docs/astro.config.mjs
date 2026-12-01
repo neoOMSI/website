@@ -36,6 +36,7 @@ export default defineConfig({
         {
           label: 'Players',
           items: [
+            'installer',
             'player/user-guide',
             'player/controls',
             'player/options',

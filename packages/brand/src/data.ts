@@ -17,6 +17,12 @@ export interface DocEntry {
 
 export const DOCS: DocEntry[] = [
   {
+    file: "INSTALLER",
+    path: "/installer/",
+    title: "Installer guide",
+    source: "installer.md",
+  },
+  {
     file: "USER_GUIDE",
     path: "/player/user-guide/",
     title: "User guide",

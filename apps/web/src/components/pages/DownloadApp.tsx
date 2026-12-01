@@ -297,10 +297,9 @@ export default function DownloadApp() {
 
         <div class="mt-5 max-w-[54em] space-y-3 text-[15.5px] leading-relaxed text-muted">
           <p>
-            Open the installer, choose a game channel, and point it to your
-            OMSI{"\u00a0"}2 folder. On macOS, extract the <code>.zip</code>{" "}
-            download before opening it. Your OMSI{"\u00a0"}2 folder stays
-            read-only; add-ons go in <code>Mods/</code> next to neoOMSI.
+            See the{" "}
+            <a href={docPath("INSTALLER")} class="link">installer guide</a>{" "}
+            for setup, updates, repair, uninstall and logs.
           </p>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span>

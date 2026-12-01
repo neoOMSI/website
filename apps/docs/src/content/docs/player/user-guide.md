@@ -9,11 +9,9 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 
 ## Getting started
 
-1. Download the build for your operating system from the [Download page](https://neoomsi.com/download/) or GitHub [Releases](https://github.com/neoOMSI/neoOMSI/releases).
-2. Extract the archive into a dedicated folder with write permissions (e.g. inside your user directory, not `Program Files`).
-3. Launch `neoomsi` (`neoomsi.exe` on Windows).
-4. On first start, select your OMSI 2 installation folder (the directory containing `maps` and `Vehicles`). neoOMSI reads these files without modifying them.
-5. Select a map, vehicle, and timetable duty in the start menu, then start driving.
+1. Follow the [installer guide](/installer/) and select **Stable** to install the latest stable release.
+2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
+3. Select a map, vehicle and timetable duty in the start menu, then start driving.
 
 ## Keybindings
 

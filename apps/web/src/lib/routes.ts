@@ -5,6 +5,7 @@ export const GITHUB_RELEASES_URL = `https://github.com/${REPO}/releases`;
 
 export type DocKey =
   | "USER_GUIDE"
+  | "INSTALLER"
   | "LINUX_CONTROLLER_AXES"
   | "COMPATIBILITY"
   | "SERVER"

@@ -7,6 +7,7 @@
     {
       "label": "Players",
       "items": [
+        { "label": "Installer guide", "link": "https://docs.neoomsi.com/installer/" },
         "player/user-guide",
         "player/controls",
         "player/options",
