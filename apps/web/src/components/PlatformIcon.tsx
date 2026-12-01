@@ -34,7 +34,9 @@ export function PlatformIcon({
       fill="currentColor"
       aria-hidden="true"
       class={className}
-      style={{ width: size, height: size, flex: "none" }}
+      width={size}
+      height={size}
+      style={{ flex: "none" }}
     >
       <path d={path} />
     </svg>
