@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import wordmarkDark from "@neoomsi/brand/assets/logos/wordmark-gradient-dark.svg?url";
-import wordmarkLight from "@neoomsi/brand/assets/logos/wordmark-gradient-light.svg?url";
 import type { Build } from "@neoomsi/brand";
 import { Icon } from "../Icon";
 import { PlatformIcon } from "../PlatformIcon";
@@ -137,25 +135,11 @@ export function RoadHero() {
       />
 
       <div className="wrap relative z-10">
-        <div className="hero-enter">
-          <div className="w-[8.75rem] sm:w-[10.5rem]">
-            <img
-              className="logo-dark h-auto w-full"
-              src={wordmarkDark}
-              alt="neoOMSI"
-            />
-            <img
-              className="logo-light h-auto w-full"
-              src={wordmarkLight}
-              alt="neoOMSI"
-            />
-          </div>
-          <h1 className="display mt-5 text-heading">
-            OMSI&nbsp;2, rebuilt for
-            <br />
-            <span className="brand-accent sm:whitespace-nowrap">64-bit systems.</span>
-          </h1>
-        </div>
+        <h1 className="display hero-enter text-heading">
+          OMSI&nbsp;2, rebuilt for
+          <br />
+          <span className="brand-accent sm:whitespace-nowrap">64-bit systems.</span>
+        </h1>
 
         <p className="hero-enter hero-enter-2 mt-6 max-w-[36rem] text-[19px] leading-relaxed text-muted sm:text-[20px]">
           Run your existing OMSI&nbsp;2 maps, buses, scripts, and mods natively
