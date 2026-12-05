@@ -5,7 +5,7 @@ description: "Run a headless neoOMSI multiplayer server, configure ports and tun
 
 The dedicated server hosts a multiplayer world without opening a game window or requiring graphics hardware. Download the server package for your operating system from the [neoOMSI download page](https://neoomsi.com/download/).
 
-Use an OMSI 2 installation on the server that contains the maps, vehicles, and scenery you intend to use. neoOMSI reads that content; it does not distribute or modify it. Keep the server and players on the same neoOMSI release.
+Use an OMSI 2 installation on the server that contains the maps, vehicles, and scenery you intend to use. The server can share the map and resources that players need to join. Players still need their own copies of required buses. Keep the server and players on the same neoOMSI release.
 
 For playing together without a dedicated server, see [Multiplayer](/next/player/multiplayer/).
 
@@ -31,7 +31,7 @@ Extract the server package, then start it with the path to the server's OMSI 2 i
 start.cmd "C:\path\to\OMSI2"
 ```
 
-The first run creates `server.toml` beside the server executable. The server writes its log to `server.log` on Linux and macOS; on Windows, output stays in the console window. The package includes a short `README.md` with these offline startup instructions.
+The first run creates `server.toml` beside the server executable. Once the map loads, the console prints the join code, ports, log path, and local admin panel address. Add `--verbose` to the launch command to see detailed logs in the console. On Windows, the log files are under `%APPDATA%\neoOMSI\logs`.
 
 ### Using another configuration file
 
@@ -49,6 +49,16 @@ If the file does not exist, the server creates it with the default settings. The
 
 The folder that contains the configuration file also holds the server icon (see [Server icon](#server-icon)).
 
+### Checking the setup before launch
+
+Run preflight to check the configuration, map, and required bus files without starting a session:
+
+```sh
+./neoomsi --root "/path/to/OMSI2" --server server.toml --server-preflight
+```
+
+On Windows, run `.\neoomsi.exe --root "C:\path\to\OMSI2" --server server.toml --server-preflight`.
+
 ## Configuration (`server.toml`)
 
 `server.toml` is a [TOML](https://toml.io) file with one section per topic, such as `[world]` or `[network]`. Text goes in quotes (`name = "My server"`), switches are `true` or `false`, and lines starting with `#` are comments. The generated file has a comment for every setting. Restart the server after you change it.
@@ -58,7 +68,8 @@ For example, a server on another map and port, with a fixed bus list:
 ```toml
 [server]
 name = "Grundorf evenings"
-vehicles = ["Vehicles/MAN_SD200/MAN_SD77.bus", "Vehicles/MAN_NL202/MAN_NL202.bus"]
+allowed_buses = ["Vehicles/MAN_SD200/MAN_SD77.bus", "Vehicles/MAN_NL202/MAN_NL202.bus"]
+required_buses = "ailist"
 
 [network]
 port = 27016
@@ -85,7 +96,7 @@ These settings changed their names:
 | `voice` | `enabled` in `[voice]` |
 | `voice_range` | `range` in `[voice]` |
 
-All other settings keep their names and moved into the sections below.
+Existing `vehicles` settings are read as `allowed_buses` if the new setting is absent.
 
 ### `[server]`: server list and players
 
@@ -93,9 +104,11 @@ All other settings keep their names and moved into the sections below.
 | --- | --- | --- |
 | `name` | `"neoOMSI server"` | Name shown to players in the server status and when they join. |
 | `motd` | `"Welcome! Drive safely."` | Message of the day, shown with the name. |
-| `max_players` | `16` | The player limit shown in the server status, `1` to `64`. It is not enforced: a session accepts up to 32 connected players, whatever this says. |
-| `admin_password` | `""` | Password for the in-game server administration. Empty disables administration. |
-| `vehicles` | `[]` | Buses players may drive, as a list of vehicle files, for example `["Vehicles/MAN_SD200/MAN_SD77.bus"]`. Empty allows every bus installed on the server. |
+| `max_players` | `16` | Player limit advertised in the server status, from `1` to `64`. The session itself accepts up to 32 connected players. |
+| `join_password` | `""` | Password players enter when joining. Leave empty for public joins. |
+| `admin_password` | `""` | Password for in-game administration and the local gateway's `POST /admin` endpoint. |
+| `allowed_buses` | `[]` | Bus files the server can represent directly. An empty list allows every bus installed on the server. A bus outside the list uses a stand-in. |
+| `required_buses` | `"ailist"` | Bus files the server and players must have. Use the map's AI list with `"ailist"`, skip the check with `"none"`, or give a list such as `["Vehicles/MAN_SD200/MAN_SD77.bus"]`. |
 | `share_positions` | `false` | Allow `GET /players` to show names, buses, lines, and positions. |
 
 ### `[network]`: ports and tunnel
@@ -104,6 +117,7 @@ All other settings keep their names and moved into the sections below.
 | --- | --- | --- |
 | `port` | `27015` | UDP port for game traffic; TCP on the same number for map downloads. |
 | `web_port` | `27025` | TCP port for the status and WebSocket gateway. |
+| `admin_port` | `27035` | TCP port for the local admin panel. Set to `0` to disable it. |
 | `tunnel` | `true` | Start a temporary Cloudflare quick tunnel for the gateway. |
 
 ### `[world]`: map, traffic, and passengers
@@ -113,11 +127,25 @@ All other settings keep their names and moved into the sections below.
 | `map` | `"maps/Berlin-Spandau/global.cfg"` | Map path relative to the OMSI 2 folder. |
 | `date` | `""` | Start date as `"YYYY-MM-DD"`. Leave empty for the default date. |
 | `time` | `"08:00"` | Time of day at start, as `"HH:MM"`. |
-| `weather` | `""` | A weather file (`.owt`) from the OMSI 2 folder, for example `"Weather/Bodennebel.owt"`. Empty uses the map's default. `"cycle"` changes the weather through the day, as the month allows. |
+| `weather` | `""` | A preset, an OMSI 2 weather file such as `"Weather/Bodennebel.owt"`, or `"cycle"` to cycle through allowed weather. Empty uses the map's default. Use `weather list` to see the available presets. |
 | `traffic` | `30` | Random traffic level, `0` to `200`. |
 | `timetable` | `true` | Enable scheduled AI buses. |
 | `passengers` | `true` | Enable waiting and onboard passengers. |
 | `radius` | `0` | How many map tiles around the map's first entry point stay loaded. `0` loads all tiles. |
+
+### `[passengers]` and `[ai]`
+
+| Section | Setting | Default | Purpose |
+| --- | --- | --- | --- |
+| `[passengers]` | `density` | `1.0` | Multiplier for the map's passenger demand, from `0.0` to `3.0`. |
+| `[passengers]` | `max_humans` | `200` | Cap on simulated people. |
+| `[passengers]` | `models` | `"auto"` | Use Realistic Pax when installed and fall back to installed models. Set `"installed"` or `"realistic"` to select a model source. |
+| `[ai]` | `unsched_factor` | `1.0` | Multiplier for unscheduled traffic, from `0.0` to `3.0`. |
+| `[ai]` | `max_scheduled` | `0` | Cap on scheduled AI vehicles. `0` is unlimited and `-1` disables them. |
+| `[ai]` | `schedule_priority` | `0` | Highest timetable priority number. `0` uses the OMSI setting and `1` to `4` override it. |
+| `[ai]` | `max_parked` | `0` | Cap on parked vehicles. `0` is unlimited and `-1` disables them. |
+
+Settings controlled by the host, including passenger density and AI traffic, are read-only for players during the session.
 
 ### `[clock]`
 
@@ -146,16 +174,19 @@ The server passes voices on to the players; it does not record them. Voice packe
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `check` | `true` | Checks GitHub releases and logs when a newer version is available. |
-| `auto` | `false` | Automatically downloads, verifies SHA-256 checksums, installs the update, and restarts. |
+| `check` | `true` | Check Atlas and report when a newer version is available. |
+| `auto` | `false` | Download and stage updates automatically. The `when` setting controls when to install and restart. |
 | `channel` | `"auto"` | Release channel: `"auto"` follows the running build's channel (`stable`, `rc`, or `nightly`), or set `"stable"`, `"rc"`, or `"nightly"` explicitly. Automatic updates do not downgrade; explicit channel downgrades require `update now`. |
-| `interval_minutes` | `60` | Polling interval in minutes, clamped from `15` to `1440`. Uses HTTP ETag caching (`304 Not Modified`) and optional `GITHUB_TOKEN` or `GH_TOKEN` for higher GitHub API limits (the Bearer token is only sent to `api.github.com`). |
-| `when` | `"empty"` | When to install and restart once downloaded: `"empty"` waits until no players are connected, `"countdown"` warns players in chat then restarts, and `"now"` restarts immediately. |
+| `interval_minutes` | `60` | Time between checks in minutes, clamped from `15` to `1440`. |
+| `when` | `"empty"` | When to install and restart. `"empty"` waits for players to leave, `"countdown"` warns players before restarting, `"now"` restarts immediately, `"approval"` waits for `update install`, and `"scheduled"` waits for the configured UTC time. |
+| `install_at_utc` | `""` | Scheduled update time in UTC, for example `"03:00"`. An invalid or empty time requires approval. |
 | `countdown_seconds` | `300` | Warning countdown in seconds in chat before restarting with connected players, clamped from `0` to `3600`. |
 | `max_wait_minutes` | `0` | Maximum time in minutes to wait for an empty server before starting the countdown, clamped from `0` to `10080` (`0` waits indefinitely). |
 | `restart` | `"self"` | Restart method: `"self"` restarts in place (`exec` on Linux/Unix preserving PID, systemd/Docker supervision, and the `start.sh` log pipe; spawns the updated binary and exits on Windows), while `"exit"` stops cleanly after installing so an external supervisor (systemd, Docker, or Windows service) restarts the updated binary. |
 
-Set `OMSI_NO_UPDATE=1` in the environment to disable all update checks. Development builds under `target/` never self-replace, and loop protection stops repeated automatic restarts if a build version mismatches after restarting. Dedicated server archives are published for Windows (x64, ARM64) and Linux (x64, ARM64), while servers launched from a desktop installation update as desktop packages.
+Use **Check** or `update check` to check Atlas on demand, **Install** or `update install` to apply an update using your restart policy, and **Install now** or `update now` to restart as soon as the update is ready. Atlas downloads are checked against their published SHA-256 hashes. Dedicated server builds are published for Windows (x64, ARM64) and Linux (x64, ARM64).
+
+Set `OMSI_NO_UPDATE=1` in the environment to disable update checks. Development builds under `target/` never self-replace.
 
 ## Ports and firewall
 
@@ -175,7 +206,7 @@ Players who join by address from the game's **Multiplayer** page are checked aga
 
 `tunnel = true` in `[network]` starts a temporary Cloudflare quick tunnel and prints its `https://….trycloudflare.com` address in the log. The address changes every time the server starts. Players can join through it without any open ports on the server: the game traffic and the map downloads then go through the gateway. The server also publishes the address so that players who join with the invitation code can fall back to it.
 
-The tunnel needs `cloudflared`. If it is not installed, neoOMSI downloads a fixed release from Cloudflare's GitHub releases the first time it is needed, checks its SHA-256 checksum, and keeps it in `.neoomsi/bin` in the user's home folder. Set `tunnel = false` if you do not want to start a tunnel.
+The tunnel needs `cloudflared`. If it is not installed, neoOMSI downloads a fixed release from Cloudflare's GitHub releases the first time it is needed, checks its SHA-256 checksum, and keeps it in the user's neoOMSI data folder under `bin`. Set `tunnel = false` to disable the tunnel.
 
 ## Server icon
 
@@ -199,7 +230,21 @@ If you enable `share_positions`, tell players that the gateway can expose their 
 
 ## Administration
 
-Set a strong `admin_password` before sharing the server. With an empty password, nobody can administer the server.
+The console and local web panel are available on the server machine. Set a strong `admin_password` to enable in-game administration or `POST /admin`.
+
+### Local web panel and console
+
+On the server machine, open [http://127.0.0.1:27035](http://127.0.0.1:27035), or the address printed at startup. The local panel shows the session time, weather, players, buses, liveries, HOF files, and recent logs. Use the panel to change the time or weather, kick a player, teleport a driven bus to a map starting point or another player, and manage updates. Type `help` in the server console for the same commands. Keep the admin port local.
+
+### Changing files during maintenance
+
+Choose **Start maintenance** or run `maintenance on` before changing the configuration, map, or mods. This disconnects players and blocks new joins. When your changes are ready, choose **End maintenance and reload** or run `maintenance off`. The server checks the edited configuration and required files, then restarts and reopens. If validation fails, check the log, fix the problem, and try ending maintenance again.
+
+### Realistic Pax
+
+Use **Download** to install the pack from Atlas, **Update** to check for a newer pack and apply it when allowed, or **Verify** to check the local files. The panel shows the result beside the buttons. The same commands are available in the console as `pax download`, `pax update`, and `pax verify`.
+
+Start maintenance before replacing an installed pack, then end maintenance to reload the server. For packs downloaded by the server, verification checks the saved file hashes. For older packs without saved hashes, it checks the pack metadata and looks for passenger models. During a session, the server shares referenced passenger assets. Clients with matching files use their local copies.
 
 ### In the game
 
@@ -224,7 +269,7 @@ curl -X POST http://127.0.0.1:27025/admin \
   --data-binary 'say Server restart in 10 minutes'
 ```
 
-Commands include `say <text>`, `kick <id>`, `ban <id>`, `clock <seconds of the day>`, `speed <factor>`, `weather next`, and the update commands `update status`, `update check`, `update install`, `update now`, and `update cancel`. With `share_positions = true`, `GET /players` lists the player ids. `POST /admin` returns `202 Accepted` and writes `update status` and `update check` output to the server log (`server.log`) rather than the HTTP response body.
+Commands include `say <text>`, `kick <id>`, `ban <id>`, `clock <seconds of the day>`, `speed <factor>`, `weather next`, and the update commands `update status`, `update check`, `update install`, `update now`, and `update cancel`. With `share_positions = true`, `GET /players` lists the player IDs. `POST /admin` returns `202 Accepted`. Look in the server log for the result of `update status` or `update check`.
 
 For example, to check for or install an update from the server machine:
 
