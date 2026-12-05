@@ -7,7 +7,7 @@ In single player, you can design the front, side and rear signs on a supported b
 
 ## Set up your first display
 
-1. Take control of a bus and open **Pause menu > Vehicle > Display > Custom destination display**.
+1. Take control of a bus in single player. Press **Alt** to open the quick-access menu and select **Custom destination display**. You can also open the editor from **Pause menu > Vehicle > Display > Custom destination display**.
 2. Choose the front **Display output**. Under **Content**, enter the destination, for example `Wotton High Road`, and optional supporting text such as `via Bus Station`. Under **Route Number**, enter `402`. You can pick a separate number font and place the number on the left or right.
 3. Leave **Link all outputs** on to use the same pages around the bus. Switch it off to give the side or rear its own wording. The editor keeps the individual drafts when you link the outputs again.
 4. Select **Apply** and switch on the bus electrics. To give control back to the vehicle's own scripts, open the editor and choose **Presets and tools > Normal bus display > Restore**.
