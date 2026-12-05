@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "linked": false,
+  "panels": {
+    "front": [
+      {
+        "image_x": 0.5,
+        "image_y": 0.5,
+        "image_scale": 0.5,
+        "artwork_channel": 0,
+        "route": "000",
+        "destination": "Sorry",
+        "via": "NOT IN SERVICE",
+        "font": "SP_HAN_0908B2E1",
+        "route_font": "Blueprint_HAN_1912B3E1",
+        "via_font": "SP_HAN_0806C1E1",
+        "duration": 8.0,
+        "direction": 0,
+        "speed": 96.0,
+        "pause": 1.5,
+        "overflow_only": true,
+        "centred": true,
+        "route_right": false,
+        "route_centred": true,
+        "gap": 32.0
+      }
+    ],
+    "rear": [
+      {
+        "image_x": 0.5,
+        "image_y": 0.5,
+        "image_scale": 0.5,
+        "artwork_channel": 0,
+        "route": "000",
+        "destination": "",
+        "via": "",
+        "font": "Blueprint_HAN_1912B3E1",
+        "route_font": "Blueprint_HAN_1912B3E1",
+        "via_font": "",
+        "duration": 8.0,
+        "direction": 0,
+        "speed": 96.0,
+        "pause": 1.5,
+        "overflow_only": true,
+        "centred": true,
+        "route_right": true,
+        "route_centred": true,
+        "gap": 32.0
+      }
+    ],
+    "rear_number": [
+      {
+        "image_x": 0.5,
+        "image_y": 0.5,
+        "image_scale": 0.5,
+        "artwork_channel": 0,
+        "route": "000",
+        "destination": "",
+        "via": "",
+        "font": "Blueprint_HAN_1912B3E1",
+        "route_font": "Blueprint_HAN_1912B3E1",
+        "via_font": "",
+        "duration": 8.0,
+        "direction": 0,
+        "speed": 96.0,
+        "pause": 1.5,
+        "overflow_only": true,
+        "centred": true,
+        "route_right": true,
+        "route_centred": true,
+        "gap": 32.0
+      }
+    ],
+    "side": [
+      {
+        "image_x": 0.5,
+        "image_y": 0.5,
+        "image_scale": 0.5,
+        "artwork_channel": 0,
+        "route": "000",
+        "destination": "NOT IN SERVICE",
+        "via": "",
+        "font": "Blueprint_HAN_1912B3E1",
+        "route_font": "Blueprint_HAN_1912B3E1",
+        "via_font": "",
+        "duration": 8.0,
+        "direction": 0,
+        "speed": 96.0,
+        "pause": 1.5,
+        "overflow_only": true,
+        "centred": true,
+        "route_right": false,
+        "route_centred": true,
+        "gap": 32.0
+      }
+    ]
+  }
+}

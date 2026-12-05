@@ -54,6 +54,8 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 On Windows, paste `%AppData%\neoOMSI\storage\destination-displays` into the File Explorer address bar to find the JSON. You can send this one file to another driver. See [Share one named design](/next/creators/destination-display-presets/#share-one-named-design) for macOS and Linux paths, custom fonts and installation instructions.
 
+Try the [downloadable route 99 and Not in Service designs, plus a Bowdenham V5 route 402 map preset](/next/creators/destination-display-presets/#try-the-example-presets).
+
 ### Save and load designs by route
 
 - **Recall a design by route.** Select a timetable route or HOF destination under **Route slots > Choose a route or draft slot**. Edit the design and choose **Save for this route** under **Presets and tools**. For several routes, edit each slot and choose **Save all route slots** before closing the editor.

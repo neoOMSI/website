@@ -26,6 +26,29 @@ C:\Users\Tyler\AppData\Roaming\neoOMSI\storage\destination-displays\99 Adstow Ba
 
 The filename is the name shown in the picker. Naming a design after a route does not assign it to that service. To have the game select a design automatically when a driver starts a duty, create a map bundle.
 
+## Try the example presets
+
+| Download | What the front sign shows | How to use it |
+| --- | --- | --- |
+| <a href="/examples/destination-displays/99%20Adstow%20Bay.json" download>99 Adstow Bay.json</a> | **99** to **Adstow Bay**, with “Via Town Centre - Seafront - Harbourside” underneath. | Save it in your named preset folder. Choose **Load preset > 99 Adstow Bay**, then **Apply**. |
+| <a href="/examples/destination-displays/NIS.json" download>NIS.json</a> | **000**, **Sorry**, and **NOT IN SERVICE** on a static front page. | Save it alongside the 99 preset. Choose **Load preset > NIS**, then **Apply**. |
+| <a href="/examples/destination-displays/maps/Bowdenham%20V5/display-presets.json" download>Bowdenham V5 display-presets.json</a> | **402** to **Wotton High Road**, via Apsley Bus Station and St Kathryns Hospital. | Keep the filename `display-presets.json`. On Bowdenham V5, the bundle matches timetable trip `402 AS-WHR`. |
+
+All three examples include separate front, side, rear and rear-number designs. They reference installed display fonts. For the original lettering, check the font names in the JSON against your OMSI 2 `Fonts` folder.
+
+For a personal Windows install, paste `%AppData%\neoOMSI\storage\destination-displays` into File Explorer. Arrange the files like this:
+
+```text
+destination-displays/
+  99 Adstow Bay.json
+  NIS.json
+  maps/
+    Bowdenham V5/
+      display-presets.json
+```
+
+To test the map example, start the matching 402 duty in a compatible bus with **Auto-load custom display presets** on and switch on the electrics. If you already have a Bowdenham bundle, back it up before trying the example. To distribute the bundle with the map, place it beside Bowdenham V5's `global.cfg`.
+
 ## Build a map bundle
 
 1. Load the map and open the custom display editor on a representative bus. Under **Route slots > Choose a route or draft slot**, pick the timetable trip for the first direction. Timetable entries show the line, terminus and trip name. HOF destinations appear in the same picker with their numeric codes.

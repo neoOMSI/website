@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "map_route": "402 AS-WHR",
+      "design": {
+        "version": 1,
+        "linked": false,
+        "panels": {
+          "front": [
+            {
+              "image_x": 0.5,
+              "image_y": 0.5,
+              "image_scale": 0.5,
+              "artwork_channel": 0,
+              "route": "402",
+              "destination": "Wotton High Road",
+              "via": "Via Apsley Bus Station - St Kathryns Hospital",
+              "font": "SP_HAN_0908B2E1",
+              "route_font": "SP_HAN_1613B3E1",
+              "via_font": "SP_HAN_0705C1E1",
+              "duration": 8.0,
+              "direction": -1,
+              "speed": 150.0,
+              "pause": 0.0,
+              "overflow_only": true,
+              "centred": true,
+              "route_right": true,
+              "route_centred": true,
+              "gap": 512.0
+            }
+          ],
+          "rear": [
+            {
+              "image_x": 0.5,
+              "image_y": 0.5,
+              "image_scale": 0.5,
+              "artwork_channel": 0,
+              "route": "402",
+              "destination": "Wotton High Road",
+              "via": "Via Apsley Bus Station - St Kathryns Hospital",
+              "font": "SP_HAN_0908B2E1",
+              "route_font": "SP_HAN_1613B3E1",
+              "via_font": "SP_HAN_0705C1E1",
+              "duration": 8.0,
+              "direction": -1,
+              "speed": 150.0,
+              "pause": 1.5,
+              "overflow_only": true,
+              "centred": true,
+              "route_right": true,
+              "route_centred": true,
+              "gap": 512.0
+            }
+          ],
+          "rear_number": [
+            {
+              "image_x": 0.5,
+              "image_y": 0.5,
+              "image_scale": 0.5,
+              "artwork_channel": 0,
+              "route": "402",
+              "destination": "Wotton High Road",
+              "via": "Via Apsley Bus Station - St Kathryns Hospital",
+              "font": "SP_HAN_0908B2E1",
+              "route_font": "SP_HAN_1513B3E1",
+              "via_font": "SP_HAN_0705C1E1",
+              "duration": 8.0,
+              "direction": -1,
+              "speed": 150.0,
+              "pause": 1.5,
+              "overflow_only": true,
+              "centred": true,
+              "route_right": true,
+              "route_centred": true,
+              "gap": 512.0
+            }
+          ],
+          "side": [
+            {
+              "image_x": 0.5,
+              "image_y": 0.5,
+              "image_scale": 0.5,
+              "artwork_channel": 0,
+              "route": "402",
+              "destination": "Wotton High Road",
+              "via": "Via Apsley Bus Station - St Kathryns Hospital",
+              "font": "SP_HAN_0908B2E1",
+              "route_font": "SP_HAN_1613B3E1",
+              "via_font": "SP_HAN_0705C1E1",
+              "duration": 8.0,
+              "direction": -1,
+              "speed": 150.0,
+              "pause": 1.5,
+              "overflow_only": true,
+              "centred": true,
+              "route_right": false,
+              "route_centred": true,
+              "gap": 512.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
