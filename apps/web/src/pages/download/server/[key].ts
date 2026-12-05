@@ -1,12 +1,13 @@
 import type { APIRoute } from "astro";
 import { makeZip, predictLength } from "client-zip";
-import { ATLAS_ORIGIN } from "../../../lib/atlas";
 import {
   methodNotAllowed,
   respondHeadOrGet,
 } from "../../../lib/http";
 import {
   fetchServerManifest,
+  serverFilesAvailable,
+  serverFileUrl,
   SERVER_CHANNELS,
   SERVER_PLATFORMS,
   validServerVersion,
@@ -35,8 +36,12 @@ const handleServer: APIRoute = async ({ params, request }) => {
     if (!manifest) {
       return respondHeadOrGet(request, "No server build for this channel and platform.", { status: 404 });
     }
-    const { files, timestamp } = manifest;
-    const base = `${ATLAS_ORIGIN}/${channel.branch}/${encodeURIComponent(manifest.version)}/${platform}/download`;
+    const { files, timestamp, version: buildVersion } = manifest;
+    const storedFiles = files.filter(({ size }) => size > 0).map(({ name }) => name);
+    if (!(await serverFilesAvailable(channel, platform, manifest, storedFiles))) {
+      return respondHeadOrGet(request, "This server package is incomplete on Atlas.", { status: 404 });
+    }
+    const fileUrl = (name: string) => serverFileUrl(channel, platform, buildVersion, name);
     async function* inputs() {
       for (const file of files) {
         const entry = {
@@ -48,8 +53,7 @@ const handleServer: APIRoute = async ({ params, request }) => {
           yield { ...entry, input: new Uint8Array() };
           continue;
         }
-        const path = file.name.split("/").map(encodeURIComponent).join("/");
-        const response = await fetch(`${base}/${path}`, { signal: request.signal });
+        const response = await fetch(fileUrl(file.name));
         if (!response.ok || !response.body) {
           await response.body?.cancel();
           throw new Error(`Could not download ${file.name} from Atlas`);

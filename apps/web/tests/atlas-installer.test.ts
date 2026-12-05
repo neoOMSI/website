@@ -511,8 +511,9 @@ describe("astro server endpoints", () => {
     Response.json({ version, timestamp: "2026-12-05T00:00:00Z", files });
 
   it("streams a pinned Atlas ZIP and answers HEAD without fetching files", async () => {
-    const fetchMock = vi.fn(async (input: string) => {
+    const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
       if (!input.includes("/download/")) return serverManifest();
+      if (init?.method === "HEAD") return new Response(null);
       return new Response(input.endsWith(".neocontent") ? "" : "abc");
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -522,7 +523,8 @@ describe("astro server endpoints", () => {
       expect(head.status).toBe(200);
       expect(head.body).toBeNull();
       expect(head.headers.get("Content-Disposition")).toContain("neoOMSI-0.4.0+5-server-linux-x64.zip");
-      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+      expect(fetchMock.mock.calls.slice(1).every(([, init]) => init?.method === "HEAD")).toBe(true);
       expect(fetchMock.mock.calls[0][0]).toContain("/nightly/0.4.0%2B5/server_linux_x64");
 
       const download = await serverRoute.GET(routeCtx(serverUrl + query, "GET", { key: serverKey }));
@@ -542,6 +544,7 @@ describe("astro server endpoints", () => {
   it("lists published Atlas channels and omits RC if Atlas has no RC builds", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       if (input.includes("/rc/")) return new Response(null, { status: 404 });
+      if (input.includes("/download/")) return new Response(null);
       const files = input.includes("server_win_")
         ? serverFiles.map((entry) => ({...entry, name: entry.name === "neoomsi" ? "neoomsi.exe" : entry.name === "start.sh" ? "start.cmd" : entry.name}))
         : serverFiles;
@@ -560,11 +563,16 @@ describe("astro server endpoints", () => {
   it("rejects missing and unsafe packages and invalid download routes", async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(serverManifest("0.3.2"))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(new Response(null))
+      .mockResolvedValueOnce(new Response(null))
       .mockResolvedValueOnce(serverManifest("0.3.2", [...serverFiles, { name: "../outside", size: 3 }]))
       .mockRejectedValueOnce(new Error("Atlas unavailable"));
     vi.stubGlobal("fetch", fetchMock);
     try {
       const request = () => routeCtx(serverUrl, "GET", { key: serverKey });
+      expect((await serverRoute.GET(request())).status).toBe(404);
       expect((await serverRoute.GET(request())).status).toBe(404);
       expect((await serverRoute.GET(request())).status).toBe(503);
       expect((await serverRoute.GET(request())).status).toBe(503);

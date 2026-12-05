@@ -1,6 +1,6 @@
 import { compareIsoNewest } from "./format";
 import { ATLAS_ORIGIN } from "./atlas";
-import { fetchWithTimeout } from "./http";
+import { DEFAULT_FETCH_TIMEOUT_MS } from "./http";
 import { url } from "./routes";
 
 export const SERVER_CHANNELS = [
@@ -41,23 +41,62 @@ export function serverDownloadPath(key: string, release: ServerRelease): string 
   return `${url(`/download/server/${key}/`)}?${inputs}`;
 }
 
+export function serverFileUrl(channel: ServerChannel, platform: string, version: string, name: string): string {
+  const path = name.split("/").map(encodeURIComponent).join("/");
+  return `${ATLAS_ORIGIN}/${channel.branch}/${encodeURIComponent(version)}/${platform}/download/${path}`;
+}
+
+async function fileAvailable(
+  channel: ServerChannel,
+  platform: string,
+  manifest: ServerManifest,
+  name: string,
+): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DEFAULT_FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(serverFileUrl(channel, platform, manifest.version, name), {
+      method: "HEAD",
+      signal: controller.signal,
+    });
+    await response.body?.cancel();
+    if (response.status === 404) return false;
+    if (!response.ok) throw new Error(`Atlas returned HTTP ${response.status}`);
+    return true;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function readManifest(target: string): Promise<ServerManifest | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DEFAULT_FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(target, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      await response.body?.cancel();
+      if (response.status === 404) return null;
+      throw new Error(`Atlas returned HTTP ${response.status}`);
+    }
+    return await response.json() as ServerManifest;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchServerManifest(
   channel: ServerChannel,
   platform: string,
   version = "latest",
 ): Promise<ServerManifest | null> {
-  const response = await fetchWithTimeout(
+  const manifest = await readManifest(
     `${ATLAS_ORIGIN}/${channel.branch}/${encodeURIComponent(version)}/${platform}`,
-    { headers: { Accept: "application/json" } },
   );
-  if (!response.ok) {
-    await response.body?.cancel();
-    if (response.status === 404) return null;
-    throw new Error(`Atlas returned HTTP ${response.status}`);
-  }
-  const manifest = await response.json() as ServerManifest;
+  if (!manifest) return null;
   if (
-    !manifest ||
     typeof manifest.version !== "string" ||
     !validServerVersion(manifest.version) ||
     (version !== "latest" && version !== manifest.version) ||
@@ -96,17 +135,30 @@ export async function fetchServerManifest(
   return manifest;
 }
 
+export async function serverFilesAvailable(
+  channel: ServerChannel,
+  platform: string,
+  manifest: ServerManifest,
+  names: string[],
+): Promise<boolean> {
+  const available = await Promise.all(names.map((name) => fileAvailable(channel, platform, manifest, name)));
+  return available.every(Boolean);
+}
+
 export async function fetchServerReleases(): Promise<ServerRelease[]> {
   const results = await Promise.allSettled(
-    SERVER_CHANNELS.flatMap((channel) => Array.from(SERVER_PLATFORMS, async ([key, platform]) => ({
-      channel,
-      key,
-      manifest: await fetchServerManifest(channel, platform),
-    }))),
+    SERVER_CHANNELS.flatMap((channel) => Array.from(SERVER_PLATFORMS, async ([key, platform]) => {
+      const manifest = await fetchServerManifest(channel, platform);
+      const binary = manifest?.files.find(({ name }) => /^(neoomsi|neoomsi\.exe)$/i.test(name));
+      if (!manifest || !binary || !(await serverFilesAvailable(channel, platform, manifest, [binary.name]))) {
+        return null;
+      }
+      return { channel, key, manifest };
+    })),
   );
   const available = results.flatMap((item) =>
-    item.status === "fulfilled" && item.value.manifest
-      ? [{ ...item.value, manifest: item.value.manifest }]
+    item.status === "fulfilled" && item.value
+      ? [item.value]
       : [],
   );
   if (!available.length && results.some((item) => item.status === "rejected")) {
