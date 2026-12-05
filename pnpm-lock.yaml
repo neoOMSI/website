@@ -277,6 +277,9 @@ importers:
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      client-zip:
+        specifier: ^2.6.0
+        version: 2.6.0
       marked:
         specifier: ^18.3.0
         version: 18.3.0
@@ -1919,6 +1922,9 @@ packages:
   ci-info@4.5.0:
     resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
     engines: {node: '>=8'}
+
+  client-zip@2.6.0:
+    resolution: {integrity: sha512-+JDh9eDN24rK1Bk/5zR8jQsiHV7NODTBXgJlvZIdAHGQzZdx9YS3zQegT8i/0Enf0gYIoHABIoaq4FCZzf+/+g==}
 
   cliui@9.0.1:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
@@ -5002,6 +5008,8 @@ snapshots:
       readdirp: 5.1.1
 
   ci-info@4.5.0: {}
+
+  client-zip@2.6.0: {}
 
   cliui@9.0.1:
     dependencies:

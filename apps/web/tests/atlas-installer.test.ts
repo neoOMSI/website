@@ -10,13 +10,11 @@ import {
 } from "../src/lib/atlas";
 import {
   detectInstaller,
-  findServerBuild,
   INSTALLER_ORIGIN,
   INSTALLER_PLATFORMS,
   installerPath,
   isValidInstallerPlatform,
   resolveInstallerDownloadUrl,
-  resolveServerDownloadUrl,
 } from "../src/lib/installer";
 import {
   detectDesktopFamilyBuild,
@@ -25,7 +23,6 @@ import {
 } from "../src/lib/platform";
 import {
   docPath,
-  GITHUB_RELEASES_URL,
   isActiveRoute,
   normalizePathname,
   url,
@@ -33,6 +30,8 @@ import {
 import * as releaseNotesRoute from "../src/pages/api/release-notes";
 import * as installerRoute from "../src/pages/download/installer/[platform]";
 import * as serverRoute from "../src/pages/download/server/[key]";
+import * as serverBuildsRoute from "../src/pages/api/server-builds";
+import { SERVER_PLATFORMS, type ServerRelease } from "../src/lib/server-downloads";
 
 function makeAtlasRelease(overrides: Partial<AtlasRelease> = {}): AtlasRelease {
   return {
@@ -253,37 +252,8 @@ describe("installer helpers", () => {
     ).toBeNull();
   });
 
-  it("resolves server download redirects and falls back to GitHub releases", () => {
-    const linux = findServerBuild("server-linux-x64");
-    expect(linux).toBeDefined();
-    expect(findServerBuild("missing")).toBeUndefined();
-
-    expect(
-      resolveServerDownloadUrl(
-        linux!,
-        "https://github.com/neoOMSI/neoOMSI/releases/tag/v0.3.0",
-      ),
-    ).toBe(
-      `${GITHUB_RELEASES_URL}/download/v0.3.0/neoOMSI-0.3.0-server-linux-x64.zip`,
-    );
-
-    expect(
-      resolveServerDownloadUrl(
-        { ...SERVERS[0], ext: "tar.gz" },
-        "/neoOMSI/neoOMSI/releases/tag/0.4.1",
-      ),
-    ).toBe(
-      `${GITHUB_RELEASES_URL}/download/0.4.1/neoOMSI-0.4.1-server-windows-x64.tar.gz`,
-    );
-
-    expect(
-      resolveServerDownloadUrl(
-        linux!,
-        "https://github.com/neoOMSI/neoOMSI/releases/tag/0.4.0-rc.1",
-      ),
-    ).toBe(GITHUB_RELEASES_URL);
-
-    expect(resolveServerDownloadUrl(linux!, null)).toBe(GITHUB_RELEASES_URL);
+  it("maps every server card to an Atlas server platform", () => {
+    expect([...SERVER_PLATFORMS.keys()]).toEqual(SERVERS.map(({ key }) => key));
   });
 });
 
@@ -529,60 +499,84 @@ describe("astro server endpoints", () => {
     expect(methodNotAllowed.headers.get("Allow")).toBe("GET, HEAD");
   });
 
-  it("handles GET/HEAD redirect, GitHub fallback, 404, and 405 on server endpoint", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        new Response(null, {
-          status: 302,
-          headers: {
-            Location: "https://github.com/neoOMSI/neoOMSI/releases/tag/v0.3.2",
-          },
-        }),
-      )
-      .mockRejectedValueOnce(new Error("timeout"));
+  const serverKey = "server-linux-x64";
+  const serverUrl = `https://neoomsi.com/download/server/${serverKey}/`;
+  const serverFiles = [
+    { name: "neoomsi", size: 3 },
+    { name: "start.sh", size: 3 },
+    { name: ".neocontent", size: 0 },
+    { name: "LICENSES/third party.txt", size: 3 },
+  ];
+  const serverManifest = (version = "0.4.0+5", files = serverFiles) =>
+    Response.json({ version, timestamp: "2026-12-05T00:00:00Z", files });
 
+  it("streams a pinned Atlas ZIP and answers HEAD without fetching files", async () => {
+    const fetchMock = vi.fn(async (input: string) => {
+      if (!input.includes("/download/")) return serverManifest();
+      return new Response(input.endsWith(".neocontent") ? "" : "abc");
+    });
     vi.stubGlobal("fetch", fetchMock);
     try {
-      const headRes = await serverRoute.HEAD(
-        routeCtx(
-          "https://neoomsi.com/download/server/server-linux-x64/",
-          "HEAD",
-          { key: "server-linux-x64" },
-        ),
-      );
-      expect(headRes.status).toBe(302);
-      expect(headRes.headers.get("Location")).toBe(
-        `${GITHUB_RELEASES_URL}/download/v0.3.2/neoOMSI-0.3.2-server-linux-x64.zip`,
-      );
+      const query = "?channel=nightly&version=0.4.0%2B5";
+      const head = await serverRoute.HEAD(routeCtx(serverUrl + query, "HEAD", { key: serverKey }));
+      expect(head.status).toBe(200);
+      expect(head.body).toBeNull();
+      expect(head.headers.get("Content-Disposition")).toContain("neoOMSI-0.4.0+5-server-linux-x64.zip");
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock.mock.calls[0][0]).toContain("/nightly/0.4.0%2B5/server_linux_x64");
 
-      const fallbackRes = await serverRoute.GET(
-        routeCtx(
-          "https://neoomsi.com/download/server/server-linux-x64/",
-          "GET",
-          { key: "server-linux-x64" },
-        ),
+      const download = await serverRoute.GET(routeCtx(serverUrl + query, "GET", { key: serverKey }));
+      const bytes = new Uint8Array(await download.arrayBuffer());
+      expect(download.headers.get("Content-Type")).toBe("application/zip");
+      expect(head.headers.get("Content-Length")).toBe(String(bytes.length));
+      expect([...bytes.slice(0, 4)]).toEqual([0x50, 0x4b, 0x03, 0x04]);
+      expect(new TextDecoder().decode(bytes)).toContain("LICENSES/third party.txt");
+      expect(fetchMock.mock.calls.map(([target]) => target)).toContain(
+        "https://neo-atlas.tavaria.dev/nightly/0.4.0%2B5/server_linux_x64/download/LICENSES/third%20party.txt",
       );
-      expect(fallbackRes.status).toBe(302);
-      expect(fallbackRes.headers.get("Location")).toBe(GITHUB_RELEASES_URL);
-      expect(fallbackRes.headers.get("Cache-Control")).toBeNull();
     } finally {
       vi.unstubAllGlobals();
     }
+  });
 
-    const notFound = await serverRoute.HEAD(
-      routeCtx("https://neoomsi.com/download/server/nope/", "HEAD", {
-        key: "nope",
-      }),
-    );
-    expect(notFound.status).toBe(404);
-    expect(notFound.body).toBeNull();
+  it("lists published Atlas channels and omits RC if Atlas has no RC builds", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      if (input.includes("/rc/")) return new Response(null, { status: 404 });
+      const files = input.includes("server_win_")
+        ? serverFiles.map((entry) => ({...entry, name: entry.name === "neoomsi" ? "neoomsi.exe" : entry.name === "start.sh" ? "start.cmd" : entry.name}))
+        : serverFiles;
+      return serverManifest(input.includes("/release/") ? "0.3.2" : "0.4.0+5", files);
+    }));
+    try {
+      const response = await serverBuildsRoute.GET(routeCtx("https://neoomsi.com/api/server-builds/"));
+      const builds = await response.json() as ServerRelease[];
+      expect(builds.map(({ id, version }) => [id, version])).toEqual([["stable", "0.3.2"], ["nightly", "0.4.0+5"]]);
+      expect(Object.keys(builds[0].downloads)).toEqual(SERVERS.map(({ key }) => key));
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 
-    const methodNotAllowed = await serverRoute.ALL(
-      routeCtx("https://neoomsi.com/download/server/server-linux-x64/", "POST", {
-        key: "server-linux-x64",
-      }),
-    );
+  it("rejects missing and unsafe packages and invalid download routes", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(serverManifest("0.3.2", [...serverFiles, { name: "../outside", size: 3 }]))
+      .mockRejectedValueOnce(new Error("Atlas unavailable"));
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const request = () => routeCtx(serverUrl, "GET", { key: serverKey });
+      expect((await serverRoute.GET(request())).status).toBe(404);
+      expect((await serverRoute.GET(request())).status).toBe(503);
+      expect((await serverRoute.GET(request())).status).toBe(503);
+      expect(fetchMock.mock.calls[0][0]).toContain("/release/latest/server_linux_x64");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    const invalid = await serverRoute.HEAD(routeCtx(serverUrl + "?channel=unknown", "HEAD", { key: serverKey }));
+    expect(invalid.status).toBe(404);
+    expect(invalid.body).toBeNull();
+    expect((await serverRoute.HEAD(routeCtx(serverUrl, "HEAD", { key: "nope" }))).status).toBe(404);
+    const methodNotAllowed = await serverRoute.ALL(routeCtx(serverUrl, "POST", { key: serverKey }));
     expect(methodNotAllowed.status).toBe(405);
     expect(methodNotAllowed.headers.get("Allow")).toBe("GET, HEAD");
   });

@@ -2,25 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { PLATFORMS, SERVERS, type Build } from "@neoomsi/brand";
 import Icon from "../Icon";
 import PlatformIcon from "../PlatformIcon";
-import {
-  fetchReleases,
-  matchAsset,
-  megabytes,
-  newestRelease,
-  version,
-  type Release,
-  type ReleaseChannel,
-} from "../../lib/github";
+import { megabytes } from "../../lib/github";
 import { isAbortError } from "../../lib/http";
 import { detectInstaller, installerPath } from "../../lib/installer";
 import { detectVisitorDesktopFamily } from "../../lib/platform";
-import { docPath, GITHUB_RELEASES_URL, url } from "../../lib/routes";
-
-const CHANNELS: { id: ReleaseChannel; label: string }[] = [
-  { id: "stable", label: "Stable" },
-  { id: "rc", label: "Release candidate" },
-  { id: "nightly", label: "Nightly" },
-];
+import { docPath, url } from "../../lib/routes";
+import { serverDownloadPath, type ServerRelease } from "../../lib/server-downloads";
 
 interface DownloadFile {
   href: string;
@@ -191,9 +178,9 @@ export default function DownloadApp() {
   const [visitorFamily, setVisitorFamily] = useState<string | undefined>(
     undefined,
   );
-  const [releases, setReleases] = useState<Release[] | null>(null);
+  const [releases, setReleases] = useState<ServerRelease[] | null>(null);
   const [releaseError, setReleaseError] = useState(false);
-  const [channel, setChannel] = useState<ReleaseChannel | null>(null);
+  const [channel, setChannel] = useState<ServerRelease["id"] | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -211,7 +198,11 @@ export default function DownloadApp() {
       })
       .catch(() => {});
 
-    fetchReleases({ signal: controller.signal })
+    fetch(url("/api/server-builds/"), { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load server builds");
+        return (await response.json()) as ServerRelease[];
+      })
       .then((list) => {
         if (!controller.signal.aborted) setReleases(list);
       })
@@ -235,15 +226,7 @@ export default function DownloadApp() {
 
   const serverGroups = useMemo(() => groupByFamily(SERVERS), []);
 
-  const availableChannels = useMemo(() => {
-    if (!releases) return [];
-    return CHANNELS.flatMap((entry) => {
-      const release = newestRelease(releases, entry.id);
-      return release && SERVERS.some((srv) => matchAsset(release, srv))
-        ? [{ ...entry, release }]
-        : [];
-    });
-  }, [releases]);
+  const availableChannels = releases ?? [];
 
   const selectedServerChannel =
     availableChannels.find((entry) => entry.id === channel) ??
@@ -364,7 +347,7 @@ export default function DownloadApp() {
                             : "bg-sunken/60 text-muted"
                         }`}
                       >
-                        {version(entry.release)}
+                        {entry.version}
                       </span>
                     </button>
                   );
@@ -378,21 +361,18 @@ export default function DownloadApp() {
               {availableChannels.length === 1 && (
                 <p class="mb-4 text-sm text-muted tabular-nums">
                   {selectedServerChannel.label} ·{" "}
-                  {version(selectedServerChannel.release)}
+                  {selectedServerChannel.version}
                 </p>
               )}
               <div class="grid gap-3 sm:grid-cols-2">
                 <FamilyTiles
                   groups={serverGroups}
                   fileFor={(build) => {
-                    const matched = matchAsset(
-                      selectedServerChannel.release,
-                      build,
-                    );
-                    return matched
+                    const size = selectedServerChannel.downloads[build.key];
+                    return size !== undefined
                       ? {
-                          href: matched.browser_download_url,
-                          size: matched.size,
+                          href: serverDownloadPath(build.key, selectedServerChannel),
+                          size,
                         }
                       : undefined;
                   }}
@@ -400,35 +380,13 @@ export default function DownloadApp() {
                 />
               </div>
             </>
-          ) : releaseError ? (
-            <>
-              <p class="mb-4 text-sm text-muted">
-                Latest Stable on GitHub. For other channels, see{" "}
-                <a
-                  class="link"
-                  href={GITHUB_RELEASES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub releases
-                </a>
-                .
-              </p>
-              <div class="grid gap-3 sm:grid-cols-2">
-                <FamilyTiles
-                  groups={serverGroups}
-                  fileFor={(build) => ({
-                    href: url(`/download/server/${build.key}/`),
-                  })}
-                  noteFor={(build) => build.note}
-                />
-              </div>
-            </>
           ) : (
             <p class="text-sm text-muted">
-              {releases
-                ? "No server builds have been published yet."
-                : "Loading server builds…"}
+              {releaseError
+                ? "Could not load server downloads from Atlas. Try again shortly."
+                : releases
+                  ? "No server builds have been published yet."
+                  : "Loading server builds…"}
             </p>
           )}
         </div>

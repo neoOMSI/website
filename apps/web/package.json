@@ -22,6 +22,7 @@
     "@neoomsi/telemetry-schema": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "client-zip": "^2.6.0",
     "marked": "^18.3.0",
     "preact": "^11.2.0",
     "preact-render-to-string": "^6.8.3",

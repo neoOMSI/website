@@ -1,7 +1,6 @@
-import { SERVERS, type Build } from "@neoomsi/brand";
 import { ATLAS_ORIGIN } from "./atlas";
 import { detectDesktopOs, isUnsupportedDevice } from "./platform";
-import { GITHUB_RELEASES_URL, url } from "./routes";
+import { url } from "./routes";
 
 export const INSTALLER_ORIGIN = `${ATLAS_ORIGIN}/installer`;
 
@@ -17,7 +16,6 @@ export const INSTALLER_PLATFORMS: Readonly<Record<string, string>> = {
 const VALID_INSTALLER_PLATFORMS = new Set(Object.values(INSTALLER_PLATFORMS));
 const INSTALLER_FILE_RE = /^neoomsi-installer(?:\.exe|\.zip)?$/i;
 const INSTALLER_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9.+_-]*$/;
-const STABLE_TAG_RE = /^v?\d+\.\d+\.\d+$/;
 
 export interface InstallerNavigator {
   userAgent: string;
@@ -64,30 +62,6 @@ export function resolveInstallerDownloadUrl(
   if (!file) return null;
 
   return `${INSTALLER_ORIGIN}/${encodeURIComponent(manifest.version)}/${platform}/download/${encodeURIComponent(file.name)}`;
-}
-
-export function findServerBuild(key: string): Build | undefined {
-  return SERVERS.find((entry) => entry.key === key);
-}
-
-export function resolveServerDownloadUrl(
-  build: Build,
-  latestLocation: string | null,
-): string {
-  if (latestLocation) {
-    try {
-      const tag = new URL(latestLocation, GITHUB_RELEASES_URL).pathname
-        .split("/")
-        .pop();
-      if (tag && STABLE_TAG_RE.test(tag)) {
-        const version = tag.replace(/^v/, "");
-        return `${GITHUB_RELEASES_URL}/download/${tag}/neoOMSI-${version}-${build.key}.${build.ext ?? "zip"}`;
-      }
-    } catch {
-      // Fall back to GitHub releases if the redirect Location header is invalid.
-    }
-  }
-  return GITHUB_RELEASES_URL;
 }
 
 export async function detectInstaller({
