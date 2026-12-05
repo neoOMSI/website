@@ -33,7 +33,7 @@ const { hasStableEquivalent, stableHref } = isNext
 }
 {
   isNext && (
-    <aside class="neo-version-notice" aria-label="Documentation version">
+    <aside class="neo-version-notice" data-stable-href={stableHref} aria-label="Documentation version">
       <Icon name="warning" size="1em" />
       <span>
         <strong>0.4.0 RC:</strong> Release candidate documentation.{' '}
@@ -50,6 +50,16 @@ const { hasStableEquivalent, stableHref } = isNext
     </aside>
   )
 }
+
+<script>
+  const stableHref = document.querySelector<HTMLElement>('[data-stable-href]')?.dataset.stableHref;
+  if (stableHref) {
+    // Stable is the first option in both the desktop and mobile version selectors.
+    for (const option of document.querySelectorAll<HTMLOptionElement>('starlight-version-select option:first-child')) {
+      option.value = stableHref;
+    }
+  }
+</script>
 
 <style>
   .neo-version-notice {
