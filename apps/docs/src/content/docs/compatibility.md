@@ -180,4 +180,4 @@ search order and the limits in OMSI 2.
 <span id="spotlight-cookie"></span>
 
 `[spotlight_cookie]` headlamps are not part of 0.3.0. See the
-[0.4.0 Nightly guide](/next/creators/spotlight-cookies/) for the development line.
+[0.4.0 RC guide](/next/creators/spotlight-cookies/) for the release candidate.

@@ -1,13 +1,13 @@
 ---
 title: "neoOMSI documentation"
-description: "Guides for playing neoOMSI 0.4.0 Nightly, hosting multiplayer sessions, and creating content."
+description: "Guides for playing neoOMSI 0.4.0 RC, hosting multiplayer sessions, and creating content."
 ---
 
 Guides for playing neoOMSI, hosting multiplayer sessions, and creating content: HTML textures, trolleybuses, shared assets, and Lua plugins.
 
 neoOMSI is a 64-bit reimplementation of OMSI 2. It requires an installed copy of OMSI 2 and does not include the game's maps, vehicles, or other content.
 
-These pages describe **0.4.0 Nightly** (unreleased). Switch versions in the top menu for **0.3.0 Stable**.
+These pages describe the **0.4.0 release candidate (RC)**. Switch versions in the top menu for **0.3.0 Stable**.
 
 ## Choose a guide
 

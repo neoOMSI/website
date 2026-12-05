@@ -52,6 +52,15 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 To share a named design or publish a map with several route presets, see [Distribute destination display presets](/next/creators/destination-display-presets/).
 
+Open the folder for your platform, then open your map's folder to find `display-presets.json`.
+
+| Platform | Local route preset folder |
+| --- | --- |
+| Windows | Paste `%AppData%\neoOMSI\storage\destination-displays\maps` into the File Explorer address bar. `%AppData%` normally opens `C:\Users\<username>\AppData\Roaming`. |
+| macOS | In Finder, press **Shift+Command+G** and paste `~/Library/Application Support/neoOMSI/storage/destination-displays/maps`. |
+| Linux | Open `~/.local/share/neoOMSI/storage/destination-displays/maps`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/neoOMSI/storage/destination-displays/maps`. |
+
+
 ## Driving without a HOF
 
 Take a timetable duty. On at least one **front** page, set the **Route Number** to the duty's line and **Destination lettering** to its terminus. For a 402 duty to Wotton High Road, enter `402` and `Wotton High Road` on the same page. Apply the design and power the sign. With no HOF loaded, that match lets waiting passengers recognise the scheduled service. A logo, supporting text or a saved preset name alone cannot identify it. Switching off the electrics closes boarding through this mechanism while riders already aboard keep their trip.

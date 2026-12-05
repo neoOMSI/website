@@ -108,7 +108,7 @@ Seating, rear-door boarding, passenger models and movement are described in the
 
 Trams with pantograph data touch the map's overhead wires: they have power only while a
 raised pantograph touches a wire. A tram without such data keeps power everywhere, as in
-OMSI 2. Both options apply when a map is loaded. Available from the 0.4.0 Nightly line on;
+OMSI 2. Both options apply when a map is loaded. Available from the 0.4.0 RC line on;
 how it works and how to build vehicles and maps for it is on
 [Trams](/next/creators/trams/).
 

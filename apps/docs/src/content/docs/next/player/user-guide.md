@@ -9,7 +9,7 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 
 ## Getting started
 
-1. Follow the [installer guide](/installer/) and select **Nightly** to install the latest test build.
+1. Follow the [installer guide](/installer/) and select **RC** to install the 0.4.0 release candidate.
 2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
 3. Select a map, vehicle and timetable duty in the start menu, then start driving.
 

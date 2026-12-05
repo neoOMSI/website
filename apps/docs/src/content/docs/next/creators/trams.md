@@ -10,7 +10,7 @@ height). neoOMSI runs all of that as OMSI 2 does.
 
 On top of that, neoOMSI can give a tram **real wire contact**: a pantograph defined for the
 vehicle touches the map's wires, and its scripts are told the wire height, contact and
-voltage. This is a neoOMSI feature, not OMSI behaviour, available from the **0.4.0 Nightly**
+voltage. This is a neoOMSI feature, not OMSI behaviour, available from the **0.4.0 RC**
 line on. A vehicle without a pantograph definition is left exactly as it is, with power
 everywhere.
 

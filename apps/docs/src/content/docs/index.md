@@ -7,7 +7,7 @@ Guides for playing neoOMSI, hosting multiplayer sessions, and creating content: 
 
 neoOMSI is a 64-bit reimplementation of OMSI 2. It requires an installed copy of OMSI 2 and does not include the game's maps, vehicles, or other content.
 
-These pages describe **0.3.0 Stable**. Switch versions in the top menu for **0.4.0 Nightly**.
+These pages describe **0.3.0 Stable**. Switch versions in the top menu for **0.4.0 RC**.
 
 ## Choose a guide
 

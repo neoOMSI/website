@@ -18,7 +18,7 @@ The compatibility target is OMSI 2.2.032. This covers the behavior visible throu
 
 Start with a supported release and the content's required OMSI files installed. If the map or vehicle does not appear, check its loading messages for missing dependencies. A successful load does not guarantee that every feature has reached parity.
 
-This guide describes **0.4.0 Nightly**. Use the version menu to switch to **0.3.0 Stable**. Nightly builds may change before release.
+This guide describes **0.4.0 RC**. Use the version menu to switch to **0.3.0 Stable**. The release candidate may change before the stable release.
 
 ## How to report a mismatch
 

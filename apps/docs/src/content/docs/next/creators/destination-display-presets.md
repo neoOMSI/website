@@ -7,7 +7,7 @@ For a livery pack or a design that drivers choose themselves, share a named pres
 
 ## Share one named design
 
-Save the design with **Presets and tools > Save preset**. Copy its `<name>.json` from `storage/destination-displays/` inside your neoOMSI user data folder. The recipient places it in the same folder, chooses **Load preset** in the editor and selects **Apply**.
+Save the design with **Presets and tools > Save preset**. Copy its `<name>.json` from `%APPDATA%\neoOMSI\storage\destination-displays` on Windows. On macOS and Linux, open `storage/destination-displays` inside the user data folder listed below. The recipient places it in the same folder, chooses **Load preset** in the editor and selects **Apply**.
 
 | Platform | Default neoOMSI user data folder |
 | --- | --- |
@@ -33,7 +33,17 @@ OMSI 2/
   Fonts/ExampleMatrix.ttf
 ```
 
-**Save all route slots** saves your work locally under `storage/destination-displays/maps/<map folder>/display-presets.json`. It leaves the installed map available for testing against the published bundle. **Load saved design for this route** brings a matching rule back into the editor. **Discard draft** removes an editor slot and keeps previously saved rules.
+**Save all route slots** writes the local bundle to `%APPDATA%\neoOMSI\storage\destination-displays\maps\<map folder>\display-presets.json` on Windows.
+
+Open the folder for your platform, then open your map's folder to find `display-presets.json`.
+
+| Platform | Local route preset folder |
+| --- | --- |
+| Windows | Paste `%AppData%\neoOMSI\storage\destination-displays\maps` into the File Explorer address bar. `%AppData%` normally opens `C:\Users\<username>\AppData\Roaming`. |
+| macOS | In Finder, press **Shift+Command+G** and paste `~/Library/Application Support/neoOMSI/storage/destination-displays/maps`. |
+| Linux | Open `~/.local/share/neoOMSI/storage/destination-displays/maps`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/neoOMSI/storage/destination-displays/maps`. |
+
+**Load saved design for this route** brings a matching rule back into the editor. **Discard draft** removes an editor slot and keeps previously saved rules.
 
 ## How rules match
 

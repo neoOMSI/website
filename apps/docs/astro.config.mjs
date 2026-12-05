@@ -28,7 +28,7 @@ export default defineConfig({
       plugins: [
         starlightVersions({
           current: { label: '0.3.0 Stable' },
-          versions: [{ slug: 'next', label: '0.4.0 Nightly' }],
+          versions: [{ slug: 'next', label: '0.4.0 RC' }],
         }),
       ],
       sidebar: [

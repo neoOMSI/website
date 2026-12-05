@@ -5,7 +5,7 @@ description: "Assign depot-specific AI bus driver figures in ailists.cfg using [
 
 ## Assign drivers to AI bus depots
 
-Use `[neo_ai_driver]` in your map's `ailists.cfg` to give a depot its own set of driver figures. This neoOMSI extension is available in **0.4.0 Nightly** and applies to timetable AI buses assigned to that depot.
+Use `[neo_ai_driver]` in your map's `ailists.cfg` to give a depot its own set of driver figures. This neoOMSI extension is available in **0.4.0 RC** and applies to timetable AI buses assigned to that depot.
 
 ### Add the driver list
 
