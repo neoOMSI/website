@@ -12,7 +12,7 @@ import {
   SERVER_PLATFORMS,
   validServerVersion,
 } from "../../../lib/server-downloads";
-import { makeTar, tarLength } from "../../../lib/server-tar";
+import { linuxServerSetup } from "../../../lib/server-setup";
 
 export const prerender = false;
 
@@ -42,13 +42,24 @@ const handleServer: APIRoute = async ({ params, request }) => {
     if (!(await serverFilesAvailable(channel, platform, manifest, storedFiles))) {
       return respondHeadOrGet(request, "This server package is incomplete on Atlas.", { status: 404 });
     }
+    if (platform.startsWith("server_linux_")) {
+      const script = linuxServerSetup(channel, platform, manifest);
+      return respondHeadOrGet(request, script, {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Content-Disposition": `attachment; filename="neoOMSI-${buildVersion}-${key}.sh"`,
+          "Content-Length": new TextEncoder().encode(script).length.toString(),
+          "Cache-Control": "public, max-age=60",
+        },
+      });
+    }
     const fileUrl = (name: string) => serverFileUrl(channel, platform, buildVersion, name);
     async function* inputs() {
       for (const file of files) {
         const entry = {
           ...file,
           lastModified: timestamp,
-          mode: /^(neoomsi|start\.sh)$/i.test(file.name) ? 0o755 : 0o644,
+          mode: 0o644,
         };
         if (file.size === 0) {
           yield { ...entry, input: new Uint8Array() };
@@ -62,14 +73,12 @@ const handleServer: APIRoute = async ({ params, request }) => {
         yield { ...entry, input: response.body };
       }
     }
-    const linux = platform.startsWith("server_linux_");
-    const format = linux ? "tar" : "zip";
-    const body = request.method === "HEAD" ? null : linux ? makeTar(inputs()) : makeZip(inputs());
+    const body = request.method === "HEAD" ? null : makeZip(inputs());
     return respondHeadOrGet(request, body, {
       headers: {
-        "Content-Type": linux ? "application/x-tar" : "application/zip",
-        "Content-Disposition": `attachment; filename="neoOMSI-${manifest.version}-${key}.${format}"`,
-        "Content-Length": (linux ? tarLength(files) : predictLength(files)).toString(),
+        "Content-Type": "application/zip",
+        "Content-Disposition": `attachment; filename="neoOMSI-${manifest.version}-${key}.zip"`,
+        "Content-Length": predictLength(files).toString(),
         "Cache-Control": "public, max-age=60",
       },
     });

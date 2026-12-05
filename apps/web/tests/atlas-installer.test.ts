@@ -508,9 +508,9 @@ describe("astro server endpoints", () => {
     { name: "LICENSES/third party.txt", size: 3 },
   ];
   const serverManifest = (version = "0.4.0+5", files = serverFiles) =>
-    Response.json({ version, timestamp: "2026-12-05T00:00:00Z", files });
+    Response.json({ version, timestamp: "2026-12-05T00:00:00Z", files: files.map((file) => ({ ...file, sha256: "a".repeat(64) })) });
 
-  it("streams a pinned Linux tar and answers HEAD without fetching file bodies", async () => {
+  it("serves a pinned Linux setup script without proxying file bodies", async () => {
     const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
       if (!input.includes("/download/")) return serverManifest();
       if (init?.method === "HEAD") return new Response(null);
@@ -522,22 +522,19 @@ describe("astro server endpoints", () => {
       const head = await serverRoute.HEAD(routeCtx(serverUrl + query, "HEAD", { key: serverKey }));
       expect(head.status).toBe(200);
       expect(head.body).toBeNull();
-      expect(head.headers.get("Content-Disposition")).toContain("neoOMSI-0.4.0+5-server-linux-x64.tar");
+      expect(head.headers.get("Content-Disposition")).toContain("neoOMSI-0.4.0+5-server-linux-x64.sh");
       expect(fetchMock).toHaveBeenCalledTimes(4);
       expect(fetchMock.mock.calls.slice(1).every(([, init]) => init?.method === "HEAD")).toBe(true);
       expect(fetchMock.mock.calls[0][0]).toContain("/nightly/0.4.0%2B5/server_linux_x64");
 
       const download = await serverRoute.GET(routeCtx(serverUrl + query, "GET", { key: serverKey }));
-      const bytes = new Uint8Array(await download.arrayBuffer());
-      expect(download.headers.get("Content-Type")).toBe("application/x-tar");
-      expect(head.headers.get("Content-Length")).toBe(String(bytes.length));
-      const tar = new TextDecoder().decode(bytes);
-      expect(tar.slice(100, 107)).toBe("0000755");
-      expect(tar.slice(257, 265)).toBe("ustar\0" + "00");
-      expect(tar).toContain("LICENSES/third party.txt");
-      expect(fetchMock.mock.calls.map(([target]) => target)).toContain(
-        "https://neo-atlas.tavaria.dev/nightly/0.4.0%2B5/server_linux_x64/download/LICENSES/third%20party.txt",
-      );
+      const script = await download.text();
+      expect(download.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+      expect(head.headers.get("Content-Length")).toBe(String(new TextEncoder().encode(script).length));
+      expect(script).toContain("sha256sum");
+      expect(script).toContain("download '.neocontent' ''");
+      expect(script).toContain("download 'LICENSES/third party.txt' 'https://neo-atlas.tavaria.dev/nightly/0.4.0%2B5/server_linux_x64/download/LICENSES/third%20party.txt'");
+      expect(fetchMock).toHaveBeenCalledTimes(8);
     } finally {
       vi.unstubAllGlobals();
     }

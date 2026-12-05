@@ -24,7 +24,7 @@ export type ServerChannel = typeof SERVER_CHANNELS[number];
 export interface ServerManifest {
   version: string;
   timestamp: string;
-  files: { name: string; size: number }[];
+  files: { name: string; size: number; sha256?: string }[];
 }
 
 export interface ServerRelease {
@@ -129,7 +129,10 @@ export async function fetchServerManifest(
   const windows = platform.startsWith("server_win_");
   if (!names.has(windows ? "neoomsi.exe" : "neoomsi") ||
       !names.has(windows ? "start.cmd" : "start.sh") ||
-      !names.has(".neocontent")) {
+      !names.has(".neocontent") ||
+      (!windows && !["neoomsi", "start.sh", ".neocontent"].every((name) =>
+        manifest.files.some((file) => file.name === name)
+      ))) {
     throw new Error("Atlas server package is incomplete");
   }
   return manifest;

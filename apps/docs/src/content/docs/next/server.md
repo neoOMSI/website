@@ -19,10 +19,12 @@ The server prints its invitation in its log when it starts.
 
 ## Running the server
 
-Extract the server package, then start it with the path to the server's OMSI 2 installation:
+On Windows, extract the downloaded ZIP. On Linux, run the downloaded setup script with `sh <downloaded-file>.sh`. It downloads and verifies the server files from Atlas and saves them to a new `neoOMSI-server` folder. Run the script from the directory where you want that folder created.
+
+From the server folder, start it with the path to the server's OMSI 2 installation:
 
 ```sh
-# Linux and macOS
+# Linux
 ./start.sh /path/to/OMSI2
 ```
 

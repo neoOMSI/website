@@ -376,7 +376,9 @@ export default function DownloadApp() {
                         }
                       : undefined;
                   }}
-                  noteFor={(build) => build.note}
+                  noteFor={(build) => build.key.startsWith("server-linux-")
+                    ? "Setup script downloads the server from Atlas"
+                    : build.note}
                 />
               </div>
             </>
