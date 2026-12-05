@@ -45,7 +45,17 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 ## Save and load presets
 
-- **Reuse a design by name.** Under **Presets and tools**, choose **Save preset**, enter a name and save. On another drive, choose **Load preset**, pick it from the list, check the preview and select **Apply**.
+### Make and save an individual preset
+
+1. Take control of a supported bus in single player. Press **Alt** and choose **Custom destination display**.
+2. For a route 99 sign, select the front **Display output**. In **Content**, enter `Adstow Bay` as the destination lettering. In **Route Number**, enter `99`. Check the preview and adjust the lettering, colours or artwork.
+3. Under **Presets and tools**, choose **Save preset**, type `99 Adstow Bay` and save. The game adds the extension and writes **99 Adstow Bay.json**. Choose **Apply** to show the design on your current bus.
+4. To use it on another drive, open **Presets and tools > Load preset**, pick **99 Adstow Bay**, check the preview and choose **Apply**.
+
+On Windows, paste `%AppData%\neoOMSI\storage\destination-displays` into the File Explorer address bar to find the JSON. You can send this one file to another driver. See [Share one named design](/next/creators/destination-display-presets/#share-one-named-design) for macOS and Linux paths, custom fonts and installation instructions.
+
+### Save and load designs by route
+
 - **Recall a design by route.** Select a timetable route or HOF destination under **Route slots > Choose a route or draft slot**. Edit the design and choose **Save for this route** under **Presets and tools**. For several routes, edit each slot and choose **Save all route slots** before closing the editor.
 - **Load during a drive.** With a route or destination selected, choose **Pause menu > Vehicle > Display > Load map custom display preset**. The game checks the map bundle first, then your locally saved rules. If you load it with the electrics off, switch them on to see the sign.
 - **Load automatically.** **Auto-load custom display presets** in the same menu is on by default. A powered bus picks a matching design as the service changes. A manual design stays on its current selection when you turn auto-load on. With auto-load on, switching to a route with no matching preset restores the native display.

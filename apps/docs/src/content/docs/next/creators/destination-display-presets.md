@@ -7,15 +7,24 @@ For a livery pack or a design that drivers choose themselves, share a named pres
 
 ## Share one named design
 
-Save the design with **Presets and tools > Save preset**. Copy its `<name>.json` from `%APPDATA%\neoOMSI\storage\destination-displays` on Windows. On macOS and Linux, open `storage/destination-displays` inside the user data folder listed below. The recipient places it in the same folder, chooses **Load preset** in the editor and selects **Apply**.
+1. Create the sign on a supported bus. For example, set the route number to `99` and the destination lettering to `Adstow Bay`. Under **Presets and tools > Save preset**, enter `99 Adstow Bay` and save. The filename is `99 Adstow Bay.json`.
+2. Open the named preset folder below and copy **that JSON file** into your download or add-on ZIP. The artwork is embedded. If you used a custom font, include its redistributable `.ttf` or OMSI `.oft` and companion bitmaps for installation under `OMSI 2/Fonts`. List any separately licensed font as a dependency.
+3. Tell the recipient to extract `99 Adstow Bay.json` **directly into their own named preset folder**. They can create the folder if needed. The picker reads JSON files at this level only, so keeping the file inside a ZIP or an extra pack subfolder will hide it from the list.
+4. In single player, open **Alt > Custom destination display > Presets and tools > Load preset**, choose **99 Adstow Bay**, then **Apply**. Switch on the bus electrics to see the sign.
 
-| Platform | Default neoOMSI user data folder |
+| Platform | Named preset folder |
 | --- | --- |
-| Windows | `%APPDATA%\neoOMSI` |
-| macOS | `~/Library/Application Support/neoOMSI` |
-| Linux | `$XDG_DATA_HOME/neoOMSI`, or `~/.local/share/neoOMSI` by default |
+| Windows | Paste `%AppData%\neoOMSI\storage\destination-displays` into File Explorer. |
+| macOS | In Finder, press **Shift+Command+G** and paste `~/Library/Application Support/neoOMSI/storage/destination-displays`. |
+| Linux | Open `~/.local/share/neoOMSI/storage/destination-displays`, or `$XDG_DATA_HOME/neoOMSI/storage/destination-displays` if configured. |
 
-Artwork is embedded in the saved design. Font files are referenced separately. Include any redistributable custom fonts under the OMSI 2 `Fonts` folder in your package, retaining the TrueType filename or the OMSI font definition and its companion bitmaps. If a font comes from another add-on, list that dependency. Test with the fonts a recipient will actually have.
+For example, with a Windows profile called `Tyler`, the saved file would normally be:
+
+```text
+C:\Users\Tyler\AppData\Roaming\neoOMSI\storage\destination-displays\99 Adstow Bay.json
+```
+
+The filename is the name shown in the picker. Naming a design after a route does not assign it to that service. To have the game select a design automatically when a driver starts a duty, create a map bundle.
 
 ## Build a map bundle
 
