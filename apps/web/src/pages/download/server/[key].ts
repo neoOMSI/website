@@ -12,6 +12,7 @@ import {
   SERVER_PLATFORMS,
   validServerVersion,
 } from "../../../lib/server-downloads";
+import { makeTar, tarLength } from "../../../lib/server-tar";
 
 export const prerender = false;
 
@@ -61,11 +62,14 @@ const handleServer: APIRoute = async ({ params, request }) => {
         yield { ...entry, input: response.body };
       }
     }
-    return respondHeadOrGet(request, request.method === "HEAD" ? null : makeZip(inputs()), {
+    const linux = platform.startsWith("server_linux_");
+    const format = linux ? "tar" : "zip";
+    const body = request.method === "HEAD" ? null : linux ? makeTar(inputs()) : makeZip(inputs());
+    return respondHeadOrGet(request, body, {
       headers: {
-        "Content-Type": "application/zip",
-        "Content-Disposition": `attachment; filename="neoOMSI-${manifest.version}-${key}.zip"`,
-        "Content-Length": predictLength(files).toString(),
+        "Content-Type": linux ? "application/x-tar" : "application/zip",
+        "Content-Disposition": `attachment; filename="neoOMSI-${manifest.version}-${key}.${format}"`,
+        "Content-Length": (linux ? tarLength(files) : predictLength(files)).toString(),
         "Cache-Control": "public, max-age=60",
       },
     });
