@@ -40,3 +40,7 @@ neoOMSI skips missing or unloadable figures. When the depot has no usable driver
 ### Change drivers for a Chrono event
 
 Add a `[neo_ai_driver]` block under the matching depot in the event's `ailists_#upd.cfg` or `ailists.cfg`. A non-empty list replaces that depot's base driver list during the event. A Chrono depot entry with no driver list keeps the base list.
+
+## Ship destination signs with a map
+
+Place an exported `display-presets.json` beside your map's `global.cfg` to supply signs for its timetable routes. For bundle layout, matching rules and font dependencies, see [Distribute destination display presets](/next/creators/destination-display-presets/).

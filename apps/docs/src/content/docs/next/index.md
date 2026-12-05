@@ -14,12 +14,14 @@ These pages describe **0.4.0 Nightly** (unreleased). Switch versions in the top 
 - [Player guide](/next/player/user-guide/): installation, controls, gameplay options, and mods.
 - [Controls](/next/player/controls/): all default keys, changing keys, controllers, head tracking, VR, and triple screens.
 - [Options and features](/next/player/options/): language, updates, driver profiles, weather sync, the map, and photography mode.
+- [Custom destination displays](/next/player/custom-destination-displays/) covers lettering, artwork, scrolling and driving without a HOF.
 - [Passengers](/next/player/passengers/): how passengers choose stops, wait, and board.
 - [Multiplayer](/next/player/multiplayer/): host or join a session, downloads, chat, and voice chat.
 - [Command-line options](/next/player/command-line/): start options and environment variables.
 - [Troubleshooting](/next/player/troubleshooting/): log files, bug and performance reports, and common problems.
 - [Linux controller axes](/next/player/linux-controller-axes/): wheel, pedal, and gamepad axis settings.
 - [Dedicated server](/next/server/): run a headless server and configure multiplayer.
+- [Distribute destination display presets](/next/creators/destination-display-presets/) covers route matching, map bundles and font dependencies.
 - [Map Creators](/next/creators/map-creators/) covers assigning AI bus drivers by depot.
 - [HTML textures](/next/creators/html-textures/): create a vehicle or scenery dashboard in HTML, CSS, and JavaScript.
 - [Trolleybuses](/next/creators/trolleybuses/): configure TrolleyGrid buses, wires, and switches.
