@@ -10,6 +10,7 @@ import {
   isValidInstallerPlatform,
   resolveInstallerDownloadUrl,
 } from "../../../lib/installer";
+import { url } from "../../../lib/routes";
 
 export const prerender = false;
 
@@ -41,6 +42,14 @@ async function installerManifest(platform: string): Promise<Response | null> {
   );
 }
 
+async function installerAssetError(location: string): Promise<string | null> {
+  const response = await fetchWithTimeout(location, { method: "HEAD" });
+  await response.body?.cancel();
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  if (!response.ok) return String(response.status);
+  return /^attachment(?:;|$)/i.test(disposition) ? null : "invalid";
+}
+
 const handleInstaller: APIRoute = async ({ params, request }) => {
   const platform = params.platform ?? "";
   if (!isValidInstallerPlatform(platform)) {
@@ -49,6 +58,7 @@ const handleInstaller: APIRoute = async ({ params, request }) => {
     });
   }
 
+  let failure = "invalid";
   try {
     const response = await installerManifest(platform);
     if (response?.ok) {
@@ -57,7 +67,8 @@ const handleInstaller: APIRoute = async ({ params, request }) => {
         files?: unknown;
       };
       const location = resolveInstallerDownloadUrl(platform, manifest);
-      if (location) {
+      const assetError = location ? await installerAssetError(location) : "invalid";
+      if (location && assetError === null) {
         return new Response(null, {
           status: 302,
           headers: {
@@ -66,21 +77,32 @@ const handleInstaller: APIRoute = async ({ params, request }) => {
           },
         });
       }
+      failure = assetError ?? "invalid";
     } else if (response) {
+      failure = String(response.status);
       await response.body?.cancel();
     }
-  } catch {
-    // The caller can retry even if Atlas failed to answer or sent invalid JSON.
+  } catch (error) {
+    failure = error instanceof Error && error.name === "TimeoutError"
+      ? "timeout"
+      : "unavailable";
   }
 
-  return respondHeadOrGet(
-    request,
-    "The installer is temporarily unavailable. Try again shortly.",
-    {
+  if (request.method === "HEAD") {
+    return new Response(null, {
       status: 503,
-      headers: { "Retry-After": "60" },
+      headers: { "Cache-Control": "no-store", "Retry-After": "60" },
+    });
+  }
+
+  const query = new URLSearchParams({ installer_error: failure });
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: url(`/download/?${query}#installer-downloads`),
+      "Cache-Control": "no-store",
     },
-  );
+  });
 };
 
 export const GET = handleInstaller;

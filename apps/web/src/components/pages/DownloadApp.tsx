@@ -20,6 +20,16 @@ function installerNote(build: Build): string {
   return build.note;
 }
 
+function installerErrorMessage(code: string | null): string | undefined {
+  if (code === "404") return "Atlas couldn’t find this installer (HTTP 404).";
+  if (code && /^[45][0-9]{2}$/.test(code)) {
+    return `Atlas couldn’t serve this installer (HTTP ${code}).`;
+  }
+  if (code === "timeout") return "Atlas took too long to respond.";
+  if (code === "invalid") return "Atlas didn’t return a valid installer download.";
+  if (code === "unavailable") return "The installer could not be retrieved from Atlas.";
+}
+
 function groupByFamily(builds: Build[]) {
   const families = [...new Set(builds.map((b) => b.family))];
   return families.map((family) => ({
@@ -111,7 +121,6 @@ function BuildRow({
               : ""
           }`}
           href={file.href}
-          download
           aria-label={`Download ${build.family} ${build.arch}${file.size === undefined ? "" : `, ${megabytes(file.size)}`}`}
         >
           {body}
@@ -178,12 +187,16 @@ export default function DownloadApp() {
   const [visitorFamily, setVisitorFamily] = useState<string | undefined>(
     undefined,
   );
+  const [installerError, setInstallerError] = useState<string>();
   const [releases, setReleases] = useState<ServerRelease[] | null>(null);
   const [releaseError, setReleaseError] = useState(false);
   const [channel, setChannel] = useState<ServerRelease["id"] | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
+
+    const params = new URLSearchParams(window.location.search);
+    setInstallerError(installerErrorMessage(params.get("installer_error")));
 
     const familyMatch = detectVisitorDesktopFamily();
     if (familyMatch) setVisitorFamily(familyMatch.family);
@@ -237,7 +250,7 @@ export default function DownloadApp() {
       <div class="flex flex-wrap items-center gap-4">
         {recommended && recommendedHref ? (
           <>
-            <a href={recommendedHref} download class="btn gap-2">
+            <a href={recommendedHref} class="btn gap-2">
               <PlatformIcon build={recommended.key} size={20} />
               <span>
                 Download for {recommended.family} ({recommended.arch})
@@ -265,6 +278,12 @@ export default function DownloadApp() {
         <h2 id="installer-downloads" class="section-title scroll-mt-24">
           Installer downloads
         </h2>
+        {installerError && (
+          <div role="alert" class="card mt-4 border-l-4 border-l-[var(--brand-middle)] p-4 text-heading">
+            <p><strong>Installer download failed.</strong> {installerError}</p>
+            <p class="mt-1 text-sm text-muted">Choose your installer below to try again.</p>
+          </div>
+        )}
         <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           <FamilyTiles
             groups={platformGroups}

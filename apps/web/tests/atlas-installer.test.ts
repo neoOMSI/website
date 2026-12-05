@@ -438,7 +438,7 @@ describe("astro server endpoints", () => {
   });
 
   it("handles 404 catalog fallback, HEAD null body, and 405 Allow on installer endpoint", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const target = String(input);
       if (target === `${INSTALLER_ORIGIN}/latest/win_x64`) {
         return new Response("Not found", { status: 404 });
@@ -462,6 +462,9 @@ describe("astro server endpoints", () => {
           }),
           { status: 200 },
         );
+      }
+      if (target === `${INSTALLER_ORIGIN}/1.0.0/win_x64/download/neoOMSI-Installer.exe` && init?.method === "HEAD") {
+        return new Response(null, { headers: { "Content-Disposition": "attachment" } });
       }
       return new Response("Unexpected", { status: 500 });
     });
@@ -497,6 +500,33 @@ describe("astro server endpoints", () => {
     );
     expect(methodNotAllowed.status).toBe(405);
     expect(methodNotAllowed.headers.get("Allow")).toBe("GET, HEAD");
+  });
+
+  it.each([404, 503, 200])("returns to the download page when Atlas serves no attachment (HTTP %s)", async (status) => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({
+        version: "1.1.0",
+        files: [{ name: "neoOMSI-Installer.exe" }],
+      }))
+      .mockResolvedValueOnce(new Response(null, { status }));
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const res = await installerRoute.GET(
+        routeCtx("https://neoomsi.com/download/installer/win_x64/", "GET", { platform: "win_x64" }),
+      );
+      expect(res.status).toBe(303);
+      expect(res.headers.get("Location")).toBe(
+        `/download/?installer_error=${status === 200 ? "invalid" : status}#installer-downloads`,
+      );
+      expect(res.headers.get("Cache-Control")).toBe("no-store");
+      expect(res.body).toBeNull();
+      expect(fetchMock).toHaveBeenLastCalledWith(
+        `${INSTALLER_ORIGIN}/1.1.0/win_x64/download/neoOMSI-Installer.exe`,
+        expect.objectContaining({ method: "HEAD" }),
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   const serverKey = "server-linux-x64";
