@@ -108,7 +108,7 @@ Existing `vehicles` settings are read as `allowed_buses` if the new setting is a
 | `join_password` | `""` | Password players enter when joining. Leave empty for public joins. |
 | `admin_password` | `""` | Password for in-game administration and the local gateway's `POST /admin` endpoint. |
 | `allowed_buses` | `[]` | Bus files the server can represent directly. An empty list allows every bus installed on the server. A bus outside the list uses a stand-in. |
-| `required_buses` | `"ailist"` | Bus files the server and players must have. Use the map's AI list with `"ailist"`, skip the check with `"none"`, or give a list such as `["Vehicles/MAN_SD200/MAN_SD77.bus"]`. |
+| `required_buses` | `"ailist"` for new configs | Bus files the server and players must have. Use the map's AI list with `"ailist"`, skip the check with `"none"`, or give a list such as `["Vehicles/MAN_SD200/MAN_SD77.bus"]`. Existing configs without this setting skip the check. |
 | `share_positions` | `false` | Allow `GET /players` to show names, buses, lines, and positions. |
 
 ### `[network]`: ports and tunnel
@@ -242,7 +242,7 @@ Choose **Start maintenance** or run `maintenance on` before changing the configu
 
 ### Realistic Pax
 
-Use **Download** to install the pack from Atlas, **Update** to check for a newer pack and apply it when allowed, or **Verify** to check the local files. The panel shows the result beside the buttons. The same commands are available in the console as `pax download`, `pax update`, and `pax verify`.
+Use **Download** to install the pack from Atlas, **Update** to check for a newer pack, **Verify** to check the local files, or **Repair** to reinstall a damaged pack. The panel shows the result beside the buttons. The same commands are available in the console as `pax download`, `pax update`, `pax verify`, and `pax repair`.
 
 Start maintenance before replacing an installed pack, then end maintenance to reload the server. For packs downloaded by the server, verification checks the saved file hashes. For older packs without saved hashes, it checks the pack metadata and looks for passenger models. During a session, the server shares referenced passenger assets. Clients with matching files use their local copies.
 
