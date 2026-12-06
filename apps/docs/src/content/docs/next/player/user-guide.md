@@ -15,6 +15,16 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 
 To set the lettering on your bus or load a saved sign for a timetable duty, see [Custom destination displays](/next/player/custom-destination-displays/).
 
+### Favourite buses and maps
+
+In the start menu, open the map list or expand a manufacturer in the bus list.
+Hover over a map or bus variant and click the star on its row. A filled star
+marks a favourite. Click it again to remove it. Favourites are saved between drives.
+
+To show just your favourites, click the **Favourites only** star beside the map
+picker or bus search box. Click it again to show the full list. You can still
+search by name while filtering your favourite buses.
+
 ## Keybindings
 
 neoOMSI uses OMSI 2's key layout: it reads `Inputs/keyboard.cfg` from your OMSI 2
