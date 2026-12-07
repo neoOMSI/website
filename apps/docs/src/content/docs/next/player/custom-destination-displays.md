@@ -3,16 +3,20 @@ title: Custom destination displays
 description: Set up destination lettering, scrolling text, artwork and faults on a bus, and save the design for your next drive.
 ---
 
-In single player, you can design the front, side and rear signs on a supported bus. The editor uses the screens fitted to the vehicle. A small rear sign may have room for just the number. Roller blinds and multiplayer displays are outside the scope of the 0.4.0 editor.
+In single player, you can design the electronic destination signs fitted to your bus. The changes below are available in builds with the **Single presets** and **Route presets** tabs. Supported buses include digital variants of the Digibus Mirage, MB C2 EN BVG, Citaro Facelift UK and MAN NL/NG. On edited V3D Enviro200 MMCs with a choice of EJ or Krüger equipment, the editor follows the fitted sign. The MB O305 with roller blinds uses its normal blind controls.
+
+On the Mirage 850 and 920, the large side and rear signs repeat the front design. The small signs repeat the route number. If a Mirage SPDisplays variant reports an unsupported sign, check that its required Studio Polygon Renown display scripts are installed.
 
 ## Set up your first display
 
 1. Take control of a bus in single player. Press **Alt** to open the quick-access menu and select **Custom destination display**. You can also open the editor from **Pause menu > Vehicle > Display > Custom destination display**.
 2. Choose the front **Display output**. Under **Content**, enter the destination, for example `Wotton High Road`, and optional supporting text such as `via Bus Station`. Under **Route Number**, enter `402`. You can pick a separate number font and place the number on the left or right.
 3. Leave **Link all outputs** on to use the same pages around the bus. Switch it off to give the side or rear its own wording. The editor keeps the individual drafts when you link the outputs again.
-4. Select **Apply** and switch on the bus electrics. To give control back to the vehicle's own scripts, open the editor and choose **Presets and tools > Normal bus display > Restore**.
+4. Select **Apply to bus** and switch on the bus electrics. To return to the vehicle's own sign, open **Animation > Normal bus display > Restore**.
 
-Some buses draw their native sign directly into a texture. You may see lettering on the windscreen display while the editor opens with empty text fields. Enter the lettering yourself or load a saved preset. **Esc** cancels the edit. **Apply** puts the design on the bus. To keep it for another drive, save a preset.
+Some buses draw their native sign directly into a texture. You may see lettering on the windscreen display while the editor opens with empty text fields. Enter the lettering yourself or load a saved preset. **Esc** cancels the edit. To keep a design for another drive, export it before applying it.
+
+**Reset** sits beside **Apply to bus** on every tab. Click it once to reset the current page's draft. Double-click it to restore the bus's native display. The **Display output**, **Page** and **Link all outputs** controls are on the editing tabs. Both preset tabs work with the whole design.
 
 ## Scrolling text and alternating pages
 
@@ -21,17 +25,24 @@ For a fixed number with a sliding destination or via line, open **Animation**, s
 | Control | What it changes |
 | --- | --- |
 | Scroll speed | Movement in reference pixels per second, from 8 to 1,024. |
-| Pause before scrolling | How long the line holds before moving, from 0 to 10 seconds. |
-| Scrolling gap | Space between the end of the text and its next copy, from 8 to 512 reference pixels. |
-| Page duration | How long a page remains on a multi-page sign, from 1 to 120 seconds. |
+| Scroll repeat | **Continuous** repeats the line with a gap. **Finish line, pause and reset** lets the last character leave, waits, then starts again at the original position. **Finish line before looping** brings the line back from the opposite edge as soon as the last character leaves. |
+| Pause before scrolling | Holds the line for 0 to 10 seconds before it moves. **Finish line, pause and reset** also uses this pause before resetting. **Finish line before looping** disables the pause control. |
+| Scrolling gap | Sets the gap between copies in **Continuous**, from 8 to 1,024 reference pixels. The other repeat modes disable this control. |
+| Page duration | Sets how long a page stays up, from 1 to 120 seconds. This control becomes available when the selected output has more than one page. |
 
 Use **Add page** on the Content or Route Number tab to alternate messages. Select the page before changing its wording, artwork or timing. You can reorder pages and keep up to 16 per output. Allow enough time for a long line to finish before the next page appears.
+
+### Flipdot signs
+
+On a flipdot sign the text stays still. Applying a design or switching pages can trigger the fitted sign's redraw sweep. Split a long destination or via line across timed pages. Hover over a disabled scrolling control to see why it is unavailable.
+
+You can load the same scrolling preset on a flipdot and an LED bus. On the flipdot, a notification explains that the text stays still, and the same warning appears beneath the editor preview alongside the font warnings. The preset keeps its scrolling settings for the LED bus.
 
 ## Fonts and artwork
 
 **Fonts.** Choose the destination and supporting-text fonts under **Content**, and the number font under **Route Number**. **Automatic fit** lets the game choose a face for the space available. To add a font, put the `.ttf` file directly in your OMSI 2 `Fonts` folder, or install an OMSI `.oft` with its companion bitmap files. Then choose **Images & fonts > Rescan installed fonts**. TrueType files can be up to 16 MiB. Pick the filename and pixel height in the font list.
 
-A second line leaves less height for each row. If the editor warns that a face is too tall, choose a smaller size or remove the supporting line. For a wide route number, choose a narrower face. Scrolling helps with long destination lettering. A missing-glyph warning means the font lacks a character in your text.
+A second line leaves less height for each row. If the editor warns that a face is too tall, choose a smaller size or remove the supporting line. For a wide route number, choose a narrower face. For long destination lettering, try scrolling on an LED sign or split the text across pages on a flipdot. A missing-glyph warning means the font lacks a character in your text.
 
 **Artwork.** Under **Images & fonts**, import a PNG, JPEG or single 2D DDS onto the selected page. Each side must be between 1 and 1,024 pixels, and the file can be up to 8 MiB. For a logo, a transparent PNG makes it easy to leave the text around it visible. Drag the image in the preview to move it and drag the corner to resize it. Its proportions stay the same. **Reset to centre** restores its position and size.
 
@@ -49,18 +60,24 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 1. Take control of a supported bus in single player. Press **Alt** and choose **Custom destination display**.
 2. For a route 99 sign, select the front **Display output**. In **Content**, enter `Adstow Bay` as the destination lettering. In **Route Number**, enter `99`. Check the preview and adjust the lettering, colours or artwork.
-3. Under **Presets and tools**, choose **Save preset**, type `99 Adstow Bay` and save. The game adds the extension and writes **99 Adstow Bay.json**. Choose **Apply** to show the design on your current bus.
-4. To use it on another drive, open **Presets and tools > Load preset**, pick **99 Adstow Bay**, check the preview and choose **Apply**.
+3. Under **Single presets**, choose **Export single preset**, enter `99 Adstow Bay` and confirm. This saves every screen and page together in `99 Adstow Bay.json`. Choose **Apply to bus** to show the design on your current bus.
+4. To use it on any route, open **Single presets > Load single preset**, pick **99 Adstow Bay**, check the preview and choose **Apply to bus**.
 
-On Windows, paste `%AppData%\neoOMSI\storage\destination-displays` into the File Explorer address bar to find the JSON. You can send this one file to another driver. See [Share one named design](/next/creators/destination-display-presets/#share-one-named-design) for macOS and Linux paths, custom fonts and installation instructions.
+On Windows, paste `%AppData%\neoOMSI\storage\destination-displays\single` into the File Explorer address bar to find the JSON. You can send this file to another driver. The picker also finds older named presets in the parent folder. For other platforms and custom fonts, see [Share one named design](/next/creators/destination-display-presets/#share-one-named-design).
 
 Try the [downloadable route 99 and Not in Service designs, plus a Bowdenham V5 route 402 map preset](/next/creators/destination-display-presets/#try-the-example-presets).
 
 ### Save and load designs by route
 
-- **Recall a design by route.** Select a timetable route or HOF destination under **Route slots > Choose a route or draft slot**. Edit the design and choose **Save for this route** under **Presets and tools**. For several routes, edit each slot and choose **Save all route slots** before closing the editor.
-- **Load during a drive.** With a route or destination selected, choose **Pause menu > Vehicle > Display > Load map custom display preset**. The game checks the map bundle first, then your locally saved rules. If you load it with the electrics off, switch them on to see the sign.
-- **Load automatically.** **Auto-load custom display presets** in the same menu is on by default. A powered bus picks a matching design as the service changes. A manual design stays on its current selection when you turn auto-load on. With auto-load on, switching to a route with no matching preset restores the native display.
+1. Open **Route presets > Choose route or draft** and select the timetable trip or HOF destination. Edit the design, then return to **Route presets**.
+2. Choose **Preset compatibility** and select **Export as route preset**. Each export updates that route and compatibility setting in the map's `display-presets.json`. Export each direction separately.
+3. To edit a saved design, select its route and choose **Load route preset**. It opens in the preview. **Copy route draft** gives you a second design for the same route, useful when a different sign needs different wording. **Discard draft** clears the working copy. Previously exported presets stay available.
+
+**During a drive**, switch on the electrics and select the service. **Auto-load custom display presets** is on by default. When you switch to a service with no matching preset, an automatically applied design gives way to the native sign. To load a matching design yourself, choose **Pause menu > Vehicle > Display > Load map custom display preset**.
+
+**Which preset loads?** A matching timetable trip takes priority over a HOF destination. For the same trip or destination, the order is **This bus folder and display system**, **This bus folder**, **This display system**, then **All compatible displays**. For example, export a Mirage design with **This bus folder**. On the Mirage flipdot, export a second design for the same trip with **This bus folder and display system**. The Mirage LED gets the folder design. The Mirage flipdot gets its own design. Either can be saved first.
+
+The game checks both your local presets and the map's presets. If two matches are equally specific, automatic loading and the route editor prefer your local copy. The pause menu's manual command prefers the map's copy on a tie.
 
 To share a named design or publish a map with several route presets, see [Distribute destination display presets](/next/creators/destination-display-presets/).
 
