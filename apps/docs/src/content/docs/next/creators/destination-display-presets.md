@@ -10,7 +10,7 @@ For a livery pack or a design that drivers choose themselves, share a named pres
 1. Create the sign on a supported bus. For example, set the route number to `99` and the destination lettering to `Adstow Bay`. Under **Single presets > Export single preset**, enter `99 Adstow Bay` and confirm. The filename is `99 Adstow Bay.json`.
 2. Open the named preset folder below and copy **that JSON file** into your download or add-on ZIP. The artwork is embedded. If you used a custom font, include its redistributable `.ttf` or OMSI `.oft` and companion bitmaps for installation under `OMSI 2/Fonts`. List any separately licensed font as a dependency.
 3. Tell the recipient to extract `99 Adstow Bay.json` **directly into their own named preset folder**. They can create the folder if needed. The picker also finds older named presets in the parent folder.
-4. In single player, open **Alt > Custom destination display > Single presets > Load single preset**, choose **99 Adstow Bay**, then **Apply to bus**. Switch on the bus electrics to see the sign.
+4. Open **Alt > Custom destination display > Single presets > Load single preset**, choose **99 Adstow Bay**, then **Apply to bus**. Switch on the bus electrics to see the sign.
 
 | Platform | Named preset folder |
 | --- | --- |
@@ -70,13 +70,15 @@ Open the folder for your platform, then open your map's folder to find `display-
 
 **Load route preset** brings the best match for the selected route back into the editor. **Discard draft** removes its working copy and keeps previously exported rules.
 
+You can also give the exported `display-presets.json` to a multiplayer host. Drivers choose **Load MP preset** to preview the server's design for their selected route. For the filename and location to use, see [Dedicated server setup](/next/server/#share-route-display-presets) or [Hosting from the game](/next/player/multiplayer/#hosting-from-the-game).
+
 ## How rules match
 
 A **timetable route** rule matches the trip name on the current map. Two buses can use different HOF files, or one can run without a HOF, and both can use this rule. Choose separate trip names for directions that share a public line number. The operational-number field is disabled for a timetable rule because the trip already identifies the service.
 
 A **HOF destination** rule matches the destination code. Set **Match HOF route number** to restrict it to a line as well. A blank number matches any line serving that code. This number is a matching condition. Changing the number drawn on a page changes the artwork.
 
-All three loading methods check the local and map files for the most specific match. A timetable trip takes priority over a HOF destination. Within either type, the order is bus folder and display system together, folder alone, system alone, then all compatible displays. A bus folder covers the variants inside it. Auto-load and the route editor prefer the local file on a tie. The pause menu's **Load map custom display preset** prefers the map file on a tie.
+Auto-load, **Load route preset** and the pause menu's **Load map custom display preset** check the local and map files for the most specific match. A timetable trip takes priority over a HOF destination. Within either type, the order is bus folder and display system together, folder alone, system alone, then all compatible displays. A bus folder covers the variants inside it. Auto-load and the route editor prefer the local file on a tie. The pause menu's **Load map custom display preset** prefers the map file on a tie. **Load MP preset** checks only the server bundle for the selected trip or HOF destination and uses the same bus compatibility order.
 
 The version 1 bundle contains a `rules` array. Each rule pairs a portable `design` with a timetable `map_route` or HOF `display_code`, plus optional `route_number`, `system` and `vehicle_folder` restrictions. Outputs are stored by role, such as `front`, `side`, `rear` and `rear_number`. A missing output design can fall back to the front design when adapting to another bus. Export through the editor to preserve embedded media and matching fields. A bundle can hold up to 512 rules and 32 MiB of JSON.
 

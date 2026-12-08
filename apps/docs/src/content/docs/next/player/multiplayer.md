@@ -34,6 +34,8 @@ Open **Multiplayer** in the start menu. It has:
 
 Your friends drive in your world: you set the map, the clock, and the weather. Your game also offers the map's files to joining players.
 
+To offer destination signs for your map, copy the exported route bundle beside the map's `global.cfg` and name the copy `mp-display-presets.json` before hosting. Drivers can then choose a sign for their selected route. Dedicated servers use the [server preset folder](/next/server/#share-route-display-presets).
+
 As the host, you can manage the session from **Administration** in the game menu (`Esc`): send players away, bring them to you, repair their vehicles, mute their microphones, and change the clock, the time speed, the weather, and the traffic. The [server administration](/next/server/#administration) section describes the same menu in more detail.
 
 ### Ports for hosting
@@ -115,6 +117,12 @@ Select **Missing assets** in the game menu (`Esc`) to see which content of the s
 - Traffic and timetable buses follow the host's game. Only the host can take over an AI bus from the map; for other players, **Take over bus** is unavailable.
 - The trip evaluation does not pause the session.
 - The host sets the track switches. A switch you click, or that your tram sets, is asked of the host. The host refuses it while a vehicle stands on it or an AI train is setting it.
+
+### Destination displays
+
+On a supported bus, choose **Apply to bus** in the custom display editor to show your sign to other players, including those who join later. They need the supported bus installed to see its sign. The artwork and lettering travel with the applied display, so viewers do not need your images or fonts. Restoring the normal display also updates it for everyone.
+
+If the host offers route presets, you can [preview a sign for your selected route](/next/player/custom-destination-displays/#use-a-server-preset). The bundle follows the same encrypted storage and **Keep downloaded assets** setting as the map. Your personal preset library stays local.
 
 ## Chat
 

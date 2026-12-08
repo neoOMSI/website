@@ -3,13 +3,13 @@ title: Custom destination displays
 description: Set up destination lettering, scrolling text, artwork and faults on a bus, and save the design for your next drive.
 ---
 
-In single player, you can design the electronic destination signs fitted to your bus. The changes below are available in builds with the **Single presets** and **Route presets** tabs. Supported buses include digital variants of the Digibus Mirage, MB C2 EN BVG, Citaro Facelift UK and MAN NL/NG. On edited V3D Enviro200 MMCs with a choice of EJ or Krüger equipment, the editor follows the fitted sign. The MB O305 with roller blinds uses its normal blind controls.
+You can design the electronic destination signs fitted to your bus in single player and multiplayer. Supported buses include digital variants of the Digibus Mirage, MB C2 EN BVG, Citaro Facelift UK and MAN NL/NG. On edited V3D Enviro200 MMCs with a choice of EJ or Krüger equipment, the editor follows the fitted sign. The MB O305 with roller blinds uses its normal blind controls.
 
 On the Mirage 850 and 920, the large side and rear signs repeat the front design. The small signs repeat the route number. If a Mirage SPDisplays variant reports an unsupported sign, check that its required Studio Polygon Renown display scripts are installed.
 
 ## Set up your first display
 
-1. Take control of a bus in single player. Press **Alt** to open the quick-access menu and select **Custom destination display**. You can also open the editor from **Pause menu > Vehicle > Display > Custom destination display**.
+1. Take control of a bus. Press **Alt** to open the quick-access menu and select **Custom destination display**. You can also open the editor from **Pause menu > Vehicle > Display > Custom destination display**.
 2. Choose the front **Display output**. Under **Content**, enter the destination, for example `Wotton High Road`, and optional supporting text such as `via Bus Station`. Under **Route Number**, enter `402`. You can pick a separate number font and place the number on the left or right.
 3. Leave **Link all outputs** on to use the same pages around the bus. Switch it off to give the side or rear its own wording. The editor keeps the individual drafts when you link the outputs again.
 4. Select **Apply to bus** and switch on the bus electrics. To return to the vehicle's own sign, open **Animation > Normal bus display > Restore**.
@@ -58,7 +58,7 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 ### Make and save an individual preset
 
-1. Take control of a supported bus in single player. Press **Alt** and choose **Custom destination display**.
+1. Take control of a supported bus. Press **Alt** and choose **Custom destination display**.
 2. For a route 99 sign, select the front **Display output**. In **Content**, enter `Adstow Bay` as the destination lettering. In **Route Number**, enter `99`. Check the preview and adjust the lettering, colours or artwork.
 3. Under **Single presets**, choose **Export single preset**, enter `99 Adstow Bay` and confirm. This saves every screen and page together in `99 Adstow Bay.json`. Choose **Apply to bus** to show the design on your current bus.
 4. To use it on any route, open **Single presets > Load single preset**, pick **99 Adstow Bay**, check the preview and choose **Apply to bus**.
@@ -89,6 +89,14 @@ Open the folder for your platform, then open your map's folder to find `display-
 | macOS | In Finder, press **Shift+Command+G** and paste `~/Library/Application Support/neoOMSI/storage/destination-displays/maps`. |
 | Linux | Open `~/.local/share/neoOMSI/storage/destination-displays/maps`. If you set `XDG_DATA_HOME`, use `$XDG_DATA_HOME/neoOMSI/storage/destination-displays/maps`. |
 
+
+### Use a server preset
+
+1. In a multiplayer session, open **Route presets > Choose route or draft** and select the timetable trip or HOF destination you want.
+2. Choose **Load MP preset** to preview the server's design for that selection. If the server has no compatible preset for it, your current draft stays in place.
+3. Check the preview and choose **Apply to bus** when you're happy with it. Other players with the bus installed can now see the sign. You can also press **Esc** to leave the sign everyone sees as it was.
+
+Server presets are optional and load only when you choose one. You can still use your own designs. To offer a bundle yourself, see [Hosting from the game](/next/player/multiplayer/#hosting-from-the-game) or [Share route display presets](/next/server/#share-route-display-presets).
 
 ## Driving without a HOF
 
