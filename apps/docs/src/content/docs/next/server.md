@@ -116,11 +116,13 @@ Existing `vehicles` settings are read as `allowed_buses` if the new setting is a
 
 ### Share route display presets
 
-Drivers can see each other's applied destination displays on supported buses even if you leave this setting empty. To give drivers a set of signs they can choose from, export the routes in the display editor or use the [Bowdenham V5 example bundle](/next/creators/destination-display-presets/#try-the-example-presets).
+Drivers can see each other's applied destination displays on supported buses even if you leave this setting empty. To offer presets for the map you host, use the display editor to [export that map's routes into a bundle](/next/creators/destination-display-presets/#build-a-map-bundle).
 
 1. In the existing `[server]` section of `server.toml`, set `display_presets_folder = "display-presets"`.
-2. Beside `server.toml`, create the `display-presets` folder. Inside it, create a folder with the same name as the active map's installation folder and put the exported `display-presets.json` inside. For `maps/Bowdenham V5/global.cfg`, the file goes at `display-presets/Bowdenham V5/display-presets.json`.
+2. Beside `server.toml`, place the exported file at `display-presets/<map folder>/display-presets.json`. Replace `<map folder>` with the name of the folder containing the active map's `global.cfg`. Create the folders if needed.
 3. Run the [server preflight](#checking-the-setup-before-launch) to check that the configured map's bundle exists and can be read. Restart the server after adding or replacing the bundle. If you switch maps, supply a bundle for the new map or clear the setting.
+
+For example, if your server runs `maps/Bowdenham V5/global.cfg`, the [Bowdenham V5 example bundle](/next/creators/destination-display-presets/#try-the-example-presets) goes at `display-presets/Bowdenham V5/display-presets.json`.
 
 Players receive the active map's bundle through the encrypted multiplayer map transfer. To try it, select a matching route under **Route presets** and choose **Load MP preset**. The preview is private until the driver chooses **Apply to bus**.
 
