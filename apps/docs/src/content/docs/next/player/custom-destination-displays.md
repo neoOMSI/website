@@ -40,11 +40,11 @@ You can load the same scrolling preset on a flipdot and an LED bus. On the flipd
 
 ## Fonts and artwork
 
-**Fonts.** Choose the destination and supporting-text fonts under **Content**, and the number font under **Route Number**. **Automatic fit** lets the game choose a face for the space available. To add a font, put the `.ttf` file directly in your OMSI 2 `Fonts` folder, or install an OMSI `.oft` with its companion bitmap files. Then choose **Images & fonts > Rescan installed fonts**. TrueType files can be up to 16 MiB. Pick the filename and pixel height in the font list.
+**Fonts.** Choose the destination and supporting-text fonts under **Content**, and the number font under **Route Number**. **Automatic fit** lets the game choose a face for the space available. To add a font, put the `.ttf` file directly in your OMSI 2 `Fonts` folder, or install an OMSI `.oft` with its companion bitmap files. Then choose **Images & fonts > Rescan installed fonts**. TrueType files can be up to 16 MiB. Type part of a font name to search, or use **Previous page** and **Next page** to browse 15 choices at a time. Fonts are alphabetical, with each TrueType face’s sizes listed from smallest to largest. Selecting a font returns you to the preview.
 
 On a two-line sign, the destination and supporting text can use different font heights. If the editor warns that a face is too tall, try a shorter face for that row and check the preview on the selected output. For a wide route number, choose a narrower face. For long destination lettering, try scrolling on an LED sign or split the text across pages on a flipdot. A missing-glyph warning means the font lacks a character in your text.
 
-Under **Content**, **Centre destination lettering** and **Centre supporting text** work independently on each page. For a centred destination above a left-aligned via line, turn the first on and the second off. Alignment applies while the line is stationary. Older presets open with their previous alignment on both lines.
+Under **Content**, **Destination alignment** and **Supporting text alignment** each cycle through **Left**, **Centre** and **Right**. For a centred destination above a right-aligned via line, set the first to **Centre** and the second to **Right**. Alignment applies while the line is stationary. Older presets open with their previous alignment on both lines.
 
 **Artwork.** A full-size display supports up to three images per page. Under **Images & fonts**, choose an **Image slot** and import a PNG, JPEG or single 2D DDS. Each side must be between 1 and 1,024 pixels, and the file can be up to 8 MiB. For a logo, a transparent PNG makes it easy to leave the text around it visible. Drag the selected image in the preview to move it and drag the corner to resize it. Choose an empty slot to add the next image. Higher-numbered slots draw on top. **Reset to centre** restores the selected image's position and size.
 
@@ -56,7 +56,7 @@ The sign uses the image as a mask. **Colour brightness + opacity** lights dots a
 
 Select an output, then open **Appearance**. Set **Screen colour** with a hex value such as `#FFB000`. The route number, destination, supporting text and artwork can each have their own colour. Clear a section colour to inherit the screen colour. Clear the screen colour to use the bus material. These settings belong to the selected output even when its text is linked. Glass and display materials can change how the result looks on the bus.
 
-**Invert display** lights the background and leaves the lettering dark. **Display fault** defaults to **Follow electrical damage** on buses that report an electrical failure. To stage a specific fault, choose **Dead pixels**, **Dead area** or **Dead horizontal line**. **Always healthy** removes the simulated fault for that screen. The screen still needs power.
+**Invert display** lights the background and leaves the lettering dark. With the default artwork channel, a transparent logo appears as dark dots too. Its transparent areas show the sign underneath, and partially transparent edges give a softer outline. **Display fault** defaults to **Follow electrical damage** on buses that report an electrical failure. To stage a specific fault, choose **Dead pixels**, **Dead area** or **Dead horizontal line**. **Always healthy** removes the simulated fault for that screen. The screen still needs power.
 
 ## Save and load presets
 
