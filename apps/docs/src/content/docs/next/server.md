@@ -126,6 +126,12 @@ For example, if your server runs `maps/Bowdenham V5/global.cfg`, the [Bowdenham 
 
 Players receive the active map's bundle through the encrypted multiplayer map transfer. To try it, select a matching route under **Route presets** and choose **Load MP preset**. The preview is private until the driver chooses **Apply to bus**.
 
+**What to put on the server.** The preset folder only needs the exported JSON for each map. It contains the original images and animated GIFs. Fonts are referenced by name, so placing font files in this folder will not install them for players. List any required bus or font pack in your setup instructions. You can also [supply redistributable fonts separately](/next/creators/destination-display-presets/#artwork-and-fonts).
+
+**What other players see.** The driver's game uses locally installed fonts when loading a preset. If it chooses a replacement, everyone sees that replacement once the driver applies the sign. The live display transfer includes the shapes of the characters used, the processed artwork and GIF timings. Viewers need no separate font or image download.
+
+**Size limits.** The server accepts up to 512 rules, 32 MiB of JSON and 128 MiB of decoded artwork per map bundle. Each applied sign has its own limits of 32 MiB for the transfer and 64 MiB for decoded artwork across all its images and GIF frames. If a sign previews correctly but the driver gets a sharing warning in chat, try a smaller image or fewer GIF frames and export the bundle again.
+
 The server bundle is an optional library for drivers. For custom signs on scheduled traffic, clients with **Auto-load custom display presets** enabled use the timetable presets installed locally or supplied alongside the map's `global.cfg`. See [Build a map bundle](/next/creators/destination-display-presets/#build-a-map-bundle).
 
 ### `[network]`: ports and tunnel

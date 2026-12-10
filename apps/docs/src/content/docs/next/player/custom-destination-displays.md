@@ -62,6 +62,14 @@ Select an output, then open **Appearance**. Set **Screen colour** with a hex val
 
 ## Save and load presets
 
+### What comes with a preset?
+
+**Logos and GIFs travel with the sign.** If you make a `Not in Service` sign with a Stagecoach logo, you can send another driver just the exported JSON file. It contains a copy of the picture, so they can see the logo even if they have never had the original image on their computer. This works for both single and route presets.
+
+**Fonts usually come with the bus.** A preset saves the names of the fonts you chose. If you're both using the same bus, you'll often have the same fonts already. If a font is missing, neoOMSI tries to find a suitable replacement. The lettering may look different or take up more space.
+
+If you see a font warning under the preview, check that you installed the fonts supplied with the bus or preset. Choose **Images & fonts > Rescan installed fonts**, then load the preset again. You can also choose **Automatic fit** or pick another font and check the result before applying it.
+
 ### Make and save an individual preset
 
 1. Take control of a supported bus. Press **Alt** and choose **Custom destination display**.

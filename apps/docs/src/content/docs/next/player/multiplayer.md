@@ -122,7 +122,9 @@ Select **Missing assets** in the game menu (`Esc`) to see which content of the s
 
 On a supported bus, choose **Apply to bus** in the custom display editor to show your sign to other players, including those who join later. They need the supported bus installed to see its sign. The artwork and lettering travel with the applied display, so viewers do not need your images or fonts. Restoring the normal display also updates it for everyone.
 
-If the host offers route presets, you can [preview a sign for your selected route](/next/player/custom-destination-displays/#use-a-server-preset). The bundle follows the same encrypted storage and **Keep downloaded assets** setting as the map. Your personal preset library stays local.
+If the host offers route presets, you can [preview a sign for your selected route](/next/player/custom-destination-displays/#use-a-server-preset). When you load one on your own bus, the pictures come with it and the game uses [fonts installed on your computer](/next/player/custom-destination-displays/#what-comes-with-a-preset). If a font is missing, check the lettering in the preview. Other players will see the lettering you apply, including any replacement font.
+
+The bundle follows the same encrypted storage and **Keep downloaded assets** setting as the map. Your personal preset library stays local.
 
 ## Chat
 

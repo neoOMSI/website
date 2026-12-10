@@ -8,7 +8,7 @@ For a livery pack or a design that drivers choose themselves, share a named pres
 ## Share one named design
 
 1. Create the sign on a supported bus. For example, set the route number to `99` and the destination lettering to `Adstow Bay`. Under **Single presets > Export single preset**, enter `99 Adstow Bay` and confirm. The filename is `99 Adstow Bay.json`.
-2. Open the named preset folder below and copy **that JSON file** into your download or add-on ZIP. The artwork is embedded. If you used a custom font, include its redistributable `.ttf` or OMSI `.oft` and companion bitmaps for installation under `OMSI 2/Fonts`. List any separately licensed font as a dependency.
+2. Open the named preset folder below and copy **that JSON file** into your download or add-on ZIP. Check [which fonts to supply](#artwork-and-fonts) before publishing.
 3. Tell the recipient to extract `99 Adstow Bay.json` **directly into their own named preset folder**. They can create the folder if needed. The picker also finds older named presets in the parent folder.
 4. Open **Alt > Custom destination display > Single presets > Load single preset**, choose **99 Adstow Bay**, then **Apply to bus**. Switch on the bus electrics to see the sign.
 
@@ -19,6 +19,16 @@ For a livery pack or a design that drivers choose themselves, share a named pres
 | Linux | Open `~/.local/share/neoOMSI/storage/destination-displays/single`, or `$XDG_DATA_HOME/neoOMSI/storage/destination-displays/single` if configured. |
 
 The filename is the name shown in the picker. Naming a design after a route does not assign it to that service. To have the game select a design automatically when a driver starts a duty, create a map bundle.
+
+## Artwork and fonts
+
+Single presets and map bundles store a copy of each imported image in the JSON. The `artwork` field holds the original file as a list of bytes. neoOMSI reads those bytes to reconstruct the image, including transparency and GIF animation. You can leave the source images out of the download. To reduce the size of a bundle, resize large images before importing them. Scaling a logo down in the editor only changes how large it appears on the sign.
+
+For the destination, supporting text and route number, the JSON stores font names. Check all three when preparing a download.
+
+- **Fonts supplied with the bus.** List the bus or add-on that provides them. Drivers who installed its fonts already have what they need.
+- **Extra fonts.** If you can redistribute them, include the `.ttf` file or the OMSI `.oft` file and its companion bitmaps in your package under `OMSI 2/Fonts`. Otherwise, tell drivers where to get them. After installation, drivers can choose **Images & fonts > Rescan installed fonts** and reload the preset.
+- **Designs for several buses.** For a missing Hanover font, neoOMSI first looks for another font with the same code after `_HAN_` in its name. If it finds no match, it tries to fit the text using an available display font. Check the preview on each target bus, especially two-line signs and small route numbers.
 
 ## Try the example presets
 
