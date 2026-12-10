@@ -5,7 +5,7 @@ description: Set up destination lettering, scrolling text, artwork and faults on
 
 You can design the electronic destination signs fitted to your bus in single player and multiplayer. Supported buses include digital variants of the Digibus Mirage, MB C2 EN BVG, Citaro Facelift UK and MAN NL/NG. On edited V3D Enviro200 MMCs with a choice of EJ or Krüger equipment, the editor follows the fitted sign. The MB O305 with roller blinds uses its normal blind controls.
 
-On the Mirage 850 and 920, the large side and rear signs repeat the front design. The small signs repeat the route number. If a Mirage SPDisplays variant reports an unsupported sign, check that its required Studio Polygon Renown display scripts are installed.
+On the Mirage 850 and 920, the large side and rear signs repeat the front design. The small side and rear signs share the same layout, so changing one changes both. If a Mirage SPDisplays variant reports an unsupported sign, check that its required Studio Polygon Renown display scripts are installed.
 
 ## Set up your first display
 
@@ -17,6 +17,15 @@ On the Mirage 850 and 920, the large side and rear signs repeat the front design
 Some buses draw their native sign directly into a texture. You may see lettering on the windscreen display while the editor opens with empty text fields. Enter the lettering yourself or load a saved preset. **Esc** cancels the edit. To keep a design for another drive, export it before applying it.
 
 **Reset** sits beside **Apply to bus** on every tab. Click it once to reset the current page's draft. Double-click it to restore the bus's native display. The **Display output**, **Page** and **Link all outputs** controls are on the editing tabs. Both preset tabs work with the whole design.
+
+## Add a line below the rear number
+
+1. Under **Content**, select **Display output > Small rear atlas** and turn off **Link all outputs**. If a logo fills the sign, remove it under **Images & fonts** first.
+2. Set **Rear layout** to **Number + supporting text**. Enter **Supporting text** such as `via Central Station` and choose its font and alignment.
+3. Under **Route Number**, enter the number and choose its font. It stays fixed in roughly the top two thirds of the sign.
+4. Under **Animation**, adjust the scrolling speed and direction for the lower line. Choose **Overflowing lines** to keep short messages still, or **Stationary** to stop scrolling. Flipdots always keep the text still.
+
+Check the preview before choosing **Apply to bus**. A short sign may need a smaller font. Leave the supporting text empty to use the full height for the number, or switch back to **Number only** to keep the text for later.
 
 ## Scrolling text and alternating pages
 
