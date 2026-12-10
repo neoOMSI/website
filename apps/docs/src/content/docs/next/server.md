@@ -126,6 +126,8 @@ For example, if your server runs `maps/Bowdenham V5/global.cfg`, the [Bowdenham 
 
 Players receive the active map's bundle through the encrypted multiplayer map transfer. To try it, select a matching route under **Route presets** and choose **Load MP preset**. The preview is private until the driver chooses **Apply to bus**.
 
+The server bundle is an optional library for drivers. For custom signs on scheduled traffic, clients with **Auto-load custom display presets** enabled use the timetable presets installed locally or supplied alongside the map's `global.cfg`. See [Build a map bundle](/next/creators/destination-display-presets/#build-a-map-bundle).
+
 ### `[network]`: ports and tunnel
 
 | Setting | Default | Purpose |

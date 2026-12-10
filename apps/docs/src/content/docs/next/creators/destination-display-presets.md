@@ -74,7 +74,9 @@ You can also give the exported `display-presets.json` to a multiplayer host. Dri
 
 ## How rules match
 
-A **timetable route** rule matches the trip name on the current map. Two buses can use different HOF files, or one can run without a HOF, and both can use this rule. Choose separate trip names for directions that share a public line number. The operational-number field is disabled for a timetable rule because the trip already identifies the service.
+A **timetable route** rule matches the trip name on the current map. Two buses can use different HOF files, or one can run without a HOF, and both can use this rule. Export a rule for each direction or variant you want to cover, including Sunday trips that share the weekday line and destination. The selected trip identifies the service for boarding, so you can use abbreviated lettering or artwork alone. The operational-number field is disabled for a timetable rule.
+
+Scheduled traffic can use these rules from a map bundle or a driver's local route presets when **Auto-load custom display presets** is on. To supply signs for traffic with a map, ship `display-presets.json` beside `global.cfg`. A multiplayer server's optional preset bundle is a separate download for drivers to preview and apply.
 
 A **HOF destination** rule matches the destination code. Set **Match HOF route number** to restrict it to a line as well. A blank number matches any line serving that code. This number is a matching condition. Changing the number drawn on a page changes the artwork.
 
@@ -84,6 +86,6 @@ The version 1 bundle contains a `rules` array. Each rule pairs a portable `desig
 
 ## Check the package as a recipient
 
-Use a clean user profile or a second tester so personal map rules and fonts cannot mask a missing file. Start a fresh drive after installing the bundle. Pick the duty, power the bus, and check the outward and return signs using auto-load. Try the manual map-load command too. If you target several bus families, inspect the smallest side or rear sign for clipped lettering and artwork. For a HOF-independent route, repeat the boarding check with no HOF loaded, using the scheduled line and terminus on the front sign.
+Use a clean user profile or a second tester so personal map rules and fonts cannot mask a missing file. Start a fresh drive after installing the bundle. Pick the duty, power the bus, and check the outward and return signs using auto-load. Try the manual map-load command too. If you target several bus families, inspect the smallest side or rear sign for clipped lettering and artwork. For a timetable preset, repeat the boarding check on its assigned trip with no HOF loaded. For a named preset, check how the same front page behaves on duty and in free drive. See [Passenger boarding](/next/player/custom-destination-displays/#passenger-boarding).
 
 If a specific vehicle fails discovery, collect the report from **Appearance > Discovery report** or the path in the unsupported-display message. The report identifies the loaded vehicle and fitted display. Keep it separate from the preset bundle.

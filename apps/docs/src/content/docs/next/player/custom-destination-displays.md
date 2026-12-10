@@ -42,11 +42,15 @@ You can load the same scrolling preset on a flipdot and an LED bus. On the flipd
 
 **Fonts.** Choose the destination and supporting-text fonts under **Content**, and the number font under **Route Number**. **Automatic fit** lets the game choose a face for the space available. To add a font, put the `.ttf` file directly in your OMSI 2 `Fonts` folder, or install an OMSI `.oft` with its companion bitmap files. Then choose **Images & fonts > Rescan installed fonts**. TrueType files can be up to 16 MiB. Pick the filename and pixel height in the font list.
 
-A second line leaves less height for each row. If the editor warns that a face is too tall, choose a smaller size or remove the supporting line. For a wide route number, choose a narrower face. For long destination lettering, try scrolling on an LED sign or split the text across pages on a flipdot. A missing-glyph warning means the font lacks a character in your text.
+On a two-line sign, the destination and supporting text can use different font heights. If the editor warns that a face is too tall, try a shorter face for that row and check the preview on the selected output. For a wide route number, choose a narrower face. For long destination lettering, try scrolling on an LED sign or split the text across pages on a flipdot. A missing-glyph warning means the font lacks a character in your text.
 
-**Artwork.** Under **Images & fonts**, import a PNG, JPEG or single 2D DDS onto the selected page. Each side must be between 1 and 1,024 pixels, and the file can be up to 8 MiB. For a logo, a transparent PNG makes it easy to leave the text around it visible. Drag the image in the preview to move it and drag the corner to resize it. Its proportions stay the same. **Reset to centre** restores its position and size.
+Under **Content**, **Centre destination lettering** and **Centre supporting text** work independently on each page. For a centred destination above a left-aligned via line, turn the first on and the second off. Alignment applies while the line is stationary. Older presets open with their previous alignment on both lines.
 
-The sign uses the image as a mask. **Colour brightness + opacity** lights dots according to brightness and transparency. Choose **Red**, **Green** or **Blue** to use that channel with opacity, or **Alpha mask** to use transparency alone. Choose the lit colour under **Appearance**. A fully opaque JPEG in Alpha mask mode lights the whole image rectangle. Number-only screens have no artwork controls.
+**Artwork.** A full-size display supports up to three images per page. Under **Images & fonts**, choose an **Image slot** and import a PNG, JPEG or single 2D DDS. Each side must be between 1 and 1,024 pixels, and the file can be up to 8 MiB. For a logo, a transparent PNG makes it easy to leave the text around it visible. Drag the selected image in the preview to move it and drag the corner to resize it. Choose an empty slot to add the next image. Higher-numbered slots draw on top. **Reset to centre** restores the selected image's position and size.
+
+For a logo in place of a small rear or side route number, select that number-only output, turn off **Link all outputs**, and import one image. Removing the image brings the route number back. Signs that share one physical output repeat the same design.
+
+The sign uses the image as a mask. **Colour brightness + opacity** lights dots according to brightness and transparency. Choose **Red**, **Green** or **Blue** to use that channel with opacity, or **Alpha mask** to use transparency alone. Choose the lit colour under **Appearance**. A fully opaque JPEG in Alpha mask mode lights the whole image rectangle.
 
 ## Colour, inversion and faults
 
@@ -79,6 +83,8 @@ Try the [downloadable route 99 and Not in Service designs, plus a Bowdenham V5 r
 
 The game checks both your local presets and the map's presets. If two matches are equally specific, automatic loading and the route editor prefer your local copy. The pause menu's manual command prefers the map's copy on a tie.
 
+With **Auto-load custom display presets** on, scheduled traffic on your map also uses matching local or map-bundled timetable presets. When a bus changes trips, it switches to the next trip's design or returns to its native sign. This also works for traffic you see in multiplayer. Presets offered through **Load MP preset** are for drivers to choose manually.
+
 To share a named design or publish a map with several route presets, see [Distribute destination display presets](/next/creators/destination-display-presets/).
 
 Open the folder for your platform, then open your map's folder to find `display-presets.json`.
@@ -98,10 +104,18 @@ Open the folder for your platform, then open your map's folder to find `display-
 
 Server presets are optional and load only when you choose one. You can still use your own designs. To offer a bundle yourself, see [Hosting from the game](/next/player/multiplayer/#hosting-from-the-game) or [Share route display presets](/next/server/#share-route-display-presets).
 
-## Driving without a HOF
+## Passenger boarding
 
-Take a timetable duty. On at least one **front** page, set the **Route Number** to the duty's line and **Destination lettering** to its terminus. For a 402 duty to Wotton High Road, enter `402` and `Wotton High Road` on the same page. Apply the design and power the sign. With no HOF loaded, that match lets waiting passengers recognise the scheduled service. A logo, supporting text or a saved preset name alone cannot identify it. Switching off the electrics closes boarding through this mechanism while riders already aboard keep their trip.
+Preview a design, then choose **Apply to bus** to select its service. A **route preset** uses the timetable trip you selected, even if the sign shows only a logo. A preset saved against a HOF destination uses the selected depot destination code. On a duty, the selected service must agree with the trip you are driving for passengers to board.
 
-If a HOF is loaded, the vehicle's operational destination still governs boarding. Set the controller as usual. Buses that read stop lists or announcements from the HOF still need that file for those functions.
+### Driving without a HOF
+
+For a **single preset**, put the route number and destination together on one front page. On duty, the game checks your current trip first. On Bowdenham V5, `421` and `Apsley Bus Station` select the regular 421 when you drive that duty and the Sunday variant when you drive the Sunday duty.
+
+In free drive, or if the lettering differs from your duty, the game checks the whole map timetable. One match selects that service. On Bowdenham V5, `402` and `Wotton High Road` select trip `402 AS-WHR`. Zero or multiple matches show a boarding warning when you apply the design. For the 421 in free drive, choose the intended variant under **Route presets** and apply it. Keep the electrics on for boarding on buses with display power controls.
+
+### Driving with a HOF
+
+A single preset can set the controller destination when exactly one timetable trip matches and the HOF contains its terminus. If zero or several trips match, the controller keeps its current destination and the game skips the boarding warning. This also applies on the 421 duty with a HOF loaded. Buses that read stop lists or announcements from the HOF still need that file for those functions.
 
 If the editor reports an unsupported display, note the exact bus variant and fitted sign, then use the discovery report path shown in the message. Include it when reporting the issue.
