@@ -20,7 +20,21 @@ Some buses draw their native sign directly into a texture. You may see lettering
 
 ## Scrolling text and alternating pages
 
-For a fixed number with a sliding destination or via line, open **Animation**, set **Text scrolling** to **Scroll left** or **Scroll right**, and check the preview. With **Scroll only overflowing text** on, a short destination stays still while a longer supporting line moves. Turn it off if you want short lines to move as well. The route number stays in place.
+Open **Animation**, set **Text scrolling** to **Scroll left** or **Scroll right**, then choose **Scroll lines**. The route number stays in place.
+
+- Choose **Overflowing lines** to scroll each line only when its text and attached images are too wide to fit.
+- Choose **Destination only** or **Supporting text only** to scroll one line even when it fits. The other line stays still.
+- Choose **Both lines** to scroll both lines even when they fit.
+
+### Scroll a rail icon with the text
+
+1. Under **Content**, enter a destination and add `via Central Station` as the supporting text.
+2. Under **Images & fonts**, select an empty **Image slot**, import the rail icon and set **Image placement** to **After supporting text**.
+3. Under **Animation**, choose **Scroll left** and **Supporting text only**. The station name and icon now move together below the fixed destination.
+
+You can put each image before or after either line. It keeps its proportions and automatically fits the lettering height. If you clear the line, the attached image disappears until you enter text again. Choose **Fixed position** to return the image to its previous position and size, then drag it as usual.
+
+### Animation controls
 
 | Control | What it changes |
 | --- | --- |
