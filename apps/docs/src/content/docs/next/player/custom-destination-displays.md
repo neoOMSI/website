@@ -116,6 +116,8 @@ A **route preset** uses its selected timetable trip for boarding, even if the de
 
 For a **single preset**, put the route number and destination together on one front page. On duty, the game checks your current trip first. On Bowdenham V5, `421` and `Apsley Bus Station` select the regular 421 when you drive that duty and the Sunday variant when you drive the Sunday duty.
 
-In free drive, or if the lettering differs from your duty, the game checks the whole map timetable. One match selects that service. On Bowdenham V5, `402` and `Wotton High Road` select trip `402 AS-WHR`. Zero or multiple matches show a boarding warning when you apply the design. For the 421 in free drive, choose the intended variant under **Route presets** and apply it. Keep the electrics on for boarding on buses with display power controls.
+In free drive, or if the lettering differs from your duty, the game checks the whole map timetable. One match selects that service. On Bowdenham V5, `402` and `Wotton High Road` select trip `402 AS-WHR`.
+
+If nothing matches and you have an active duty, passengers board for the trip you're driving. For example, you can show a personal message while driving the 402 and still pick up passengers for Wotton High Road. In free drive, a missing match gives you a boarding warning. If the map search finds several matches, choose the intended variant under **Route presets** when prompted. Keep the electrics on for boarding on buses with display power controls.
 
 If the editor reports an unsupported display, note the exact bus variant and fitted sign, then use the discovery report path shown in the message. Include it when reporting the issue.
