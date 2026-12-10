@@ -74,7 +74,7 @@ You can also give the exported `display-presets.json` to a multiplayer host. Dri
 
 ## How rules match
 
-A **timetable route** rule matches the trip name on the current map. Two buses can use different HOF files, or one can run without a HOF, and both can use this rule. Export a rule for each direction or variant you want to cover, including Sunday trips that share the weekday line and destination. The selected trip identifies the service for boarding, so you can use abbreviated lettering or artwork alone. The operational-number field is disabled for a timetable rule.
+A **timetable route** rule matches the trip name on the current map. Two buses can use different HOF files, or one can run without a HOF, and both can use this rule. Export a rule for each direction or variant you want to cover, including Sunday trips that share the weekday line and destination. With a HOF loaded, the cab controller determines boarding. Without a HOF, the selected trip supplies the boarding service. In either case the design can use abbreviated lettering or artwork alone. The operational-number field is disabled for a timetable rule.
 
 Scheduled traffic can use these rules from a map bundle or a driver's local route presets when **Auto-load custom display presets** is on. To supply signs for traffic with a map, ship `display-presets.json` beside `global.cfg`. A multiplayer server's optional preset bundle is a separate download for drivers to preview and apply.
 

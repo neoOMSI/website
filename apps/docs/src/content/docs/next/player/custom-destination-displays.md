@@ -106,16 +106,16 @@ Server presets are optional and load only when you choose one. You can still use
 
 ## Passenger boarding
 
-Preview a design, then choose **Apply to bus** to select its service. A **route preset** uses the timetable trip you selected, even if the sign shows only a logo. A preset saved against a HOF destination uses the selected depot destination code. On a duty, the selected service must agree with the trip you are driving for passengers to board.
+### Driving with a HOF
+
+Set the line and destination on the cab controller as usual. If you select **402 Wotton High Road**, passengers can board for the 402 even if the custom sign shows a personal message, a different destination or just a logo. Single and route presets change what people see on the sign. The controller keeps the service you selected, including when a preset loads automatically. If the controller is set to out of service, changing the lettering cannot open boarding.
 
 ### Driving without a HOF
+
+A **route preset** uses its selected timetable trip for boarding, even if the design contains only artwork. On duty, choose the direction you are driving.
 
 For a **single preset**, put the route number and destination together on one front page. On duty, the game checks your current trip first. On Bowdenham V5, `421` and `Apsley Bus Station` select the regular 421 when you drive that duty and the Sunday variant when you drive the Sunday duty.
 
 In free drive, or if the lettering differs from your duty, the game checks the whole map timetable. One match selects that service. On Bowdenham V5, `402` and `Wotton High Road` select trip `402 AS-WHR`. Zero or multiple matches show a boarding warning when you apply the design. For the 421 in free drive, choose the intended variant under **Route presets** and apply it. Keep the electrics on for boarding on buses with display power controls.
-
-### Driving with a HOF
-
-A single preset can set the controller destination when exactly one timetable trip matches and the HOF contains its terminus. If zero or several trips match, the controller keeps its current destination and the game skips the boarding warning. This also applies on the 421 duty with a HOF loaded. Buses that read stop lists or announcements from the HOF still need that file for those functions.
 
 If the editor reports an unsupported display, note the exact bus variant and fitted sign, then use the discovery report path shown in the message. Include it when reporting the issue.
