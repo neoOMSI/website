@@ -1,15 +1,15 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { isNextDoc, normalizeDocId, resolveStableEquivalent } from '../lib/version';
+import { isArchivedDoc, normalizeDocId, resolveStableEquivalent } from '../lib/version';
 
 const { entry } = Astro.locals.starlightRoute;
 const { title } = entry.data;
 const normalizedId = normalizeDocId(entry.id);
-const isNext = isNextDoc(normalizedId);
+const isArchived = isArchivedDoc(normalizedId);
 const titleParts = title.includes('neoOMSI') ? title.split(/(neoOMSI)/g) : null;
 
-const { hasStableEquivalent, stableHref } = isNext
+const { hasStableEquivalent, stableHref } = isArchived
   ? await resolveStableEquivalent(normalizedId)
   : { hasStableEquivalent: true, stableHref: '/' };
 ---
@@ -32,18 +32,18 @@ const { hasStableEquivalent, stableHref } = isNext
   )
 }
 {
-  isNext && (
+  isArchived && (
     <aside class="neo-version-notice" data-stable-href={stableHref} aria-label="Documentation version">
       <Icon name="warning" size="1em" />
       <span>
-        <strong>0.4.0 RC:</strong> Release candidate documentation.{' '}
+        <strong>0.3.0 archive.</strong>{' '}
         {hasStableEquivalent ? (
           <>
-            Switch to <a href={stableHref}>0.3.0 Stable</a>.
+            Switch to <a href={stableHref}>0.4.0 Stable</a>.
           </>
         ) : (
           <>
-            View <a href="/">0.3.0 Stable</a>.
+            View <a href="/">0.4.0 Stable</a>.
           </>
         )}
       </span>

@@ -1,25 +1,28 @@
 ---
 title: "neoOMSI documentation"
-description: "Guides for playing neoOMSI, hosting multiplayer sessions, and creating content for OMSI 2."
+description: "Guides for playing neoOMSI 0.4.0 Stable, hosting multiplayer sessions, and creating content."
 ---
 
 Guides for playing neoOMSI, hosting multiplayer sessions, and creating content: HTML textures, trolleybuses, shared assets, and Lua plugins.
 
 neoOMSI is a 64-bit reimplementation of OMSI 2. It requires an installed copy of OMSI 2 and does not include the game's maps, vehicles, or other content.
 
-These pages describe **0.3.0 Stable**. Switch versions in the top menu for **0.4.0 RC**.
+These pages cover **neoOMSI 0.4.0 Stable**. For an older installation, see the [0.3.0 documentation](/v0-3/).
 
 ## Choose a guide
 
 - [Player guide](/player/user-guide/): installation, controls, gameplay options, and mods.
 - [Controls](/player/controls/): all default keys, changing keys, controllers, head tracking, VR, and triple screens.
 - [Options and features](/player/options/): language, updates, driver profiles, weather sync, the map, and photography mode.
+- [Custom destination displays](/player/custom-destination-displays/) covers [two-line rear signs](/player/custom-destination-displays/#add-a-line-below-the-rear-number), [scrolling icons](/player/custom-destination-displays/#scroll-a-rail-icon-with-the-text) and [passenger boarding](/player/custom-destination-displays/#passenger-boarding).
 - [Passengers](/player/passengers/): how passengers choose stops, wait, and board.
 - [Multiplayer](/player/multiplayer/): host or join a session, downloads, chat, and voice chat.
 - [Command-line options](/player/command-line/): start options and environment variables.
 - [Troubleshooting](/player/troubleshooting/): log files, bug and performance reports, and common problems.
 - [Linux controller axes](/player/linux-controller-axes/): wheel, pedal, and gamepad axis settings.
 - [Dedicated server](/server/): run a headless server and configure multiplayer.
+- [Distribute destination display presets](/creators/destination-display-presets/) covers route matching, map bundles and font dependencies.
+- [Map Creators](/creators/map-creators/) covers assigning AI bus drivers by depot.
 - [HTML textures](/creators/html-textures/): create a vehicle or scenery dashboard in HTML, CSS, and JavaScript.
 - [Trolleybuses](/creators/trolleybuses/): configure TrolleyGrid buses, wires, and switches.
 - [Shared assets](/creators/shared-assets/): reuse textures, scripts, and models from other installed content packs.

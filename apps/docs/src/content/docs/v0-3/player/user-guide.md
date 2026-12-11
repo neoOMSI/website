@@ -9,21 +9,9 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 
 ## Getting started
 
-1. Follow the [installer guide](/installer/) and select **RC** to install the 0.4.0 release candidate.
+1. Follow the [installer guide](/v0-3/installer/) for installation. The **Stable** channel now installs the current release.
 2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
 3. Select a map, vehicle and timetable duty in the start menu, then start driving.
-
-To set the lettering on your bus or load a saved sign for a timetable duty, see [Custom destination displays](/next/player/custom-destination-displays/).
-
-### Favourite buses and maps
-
-In the start menu, open the map list or expand a manufacturer in the bus list.
-Hover over a map or bus variant and click the star on its row. A filled star
-marks a favourite. Click it again to remove it. Favourites are saved between drives.
-
-To show just your favourites, click the **Favourites only** star beside the map
-picker or bus search box. Click it again to show the full list. You can still
-search by name while filtering your favourite buses.
 
 ## Keybindings
 
@@ -44,10 +32,10 @@ keyboard and named as on a US QWERTY keyboard. The most important defaults:
 
 Change keys under **Options → Controls → Key bindings**. Configure wheels, pedals, and
 gamepads under **Options → Controls → Controllers**. Linux also offers native axis modes;
-see the [Linux controller axis guide](/next/player/linux-controller-axes/).
+see the [Linux controller axis guide](/v0-3/player/linux-controller-axes/).
 
 All keys, the Quick Access menu, controllers, head tracking and VR are described in
-[Controls](/next/player/controls/).
+[Controls](/v0-3/player/controls/).
 
 ### Camera & cockpit
 
@@ -117,12 +105,6 @@ the puddles (see [Graphics and frame rate](#graphics-and-frame-rate)).
 Puddle reflections remain visible from inside the bus through its windows and rain
 films. Glass tint and raindrops affect the view, including the reflections outside.
 
-The same reflections also show on glossy paint and chrome, in any weather: a bus or car
-mirrors the street and the vehicles around it, not only the sky. **Options → Graphics →
-Paint reflections** (`paint_reflections`, on by default) turns this off. It shows only what
-is on screen; elsewhere the paint keeps the sky's reflection. Paint that shows an envmap
-picture keeps that picture (see [Envmap pictures](/next/player/options/#graphics)).
-
 ## Graphics and frame rate
 
 neoOMSI draws one picture: physically based lighting with a computed sky and automatic
@@ -145,7 +127,6 @@ tune further, change these first, roughly by what they save:
 | **Ambient occlusion**                   | A depth-based pass over the whole picture              |
 | **Cloud detail**, **Clouds**            | The clouds' ray march (*Automatic* lowers it by itself) |
 | **Puddle reflections**                  | A second look at the scene in rain                     |
-| **Paint reflections**                   | Street reflections on glossy paint, also when dry      |
 | **Rain on the windows**                 | Redrawing the street behind the drops in rain          |
 | **Mirrors**, **Dynamic window reflections** | Drawing the scene again for each mirror or pane    |
 | **Bloom**, **Soft smoke**, **Road spray**, **Indirect light** | Smaller costs, on the graphics card or the processor |
@@ -224,7 +205,7 @@ neoomsi --map maps/Grundorf/global.cfg --bus Vehicles/MAN_SD200/MAN_SD80.bus
 | `--date <YYYY-MM-DD>` | Initial simulation date                                      |
 
 All command-line options and environment variables are listed in
-[Command-line options and environment variables](/next/player/command-line/).
+[Command-line options and environment variables](/v0-3/player/command-line/).
 
 ## Modding
 
@@ -250,7 +231,7 @@ Set `OMSI_NO_SURF=1` before starting neoOMSI to disable OMSI `.surf` height maps
 
 ## Passenger models and movement
 
-How passengers choose stops, wait and board is described in [Passengers](/next/player/passengers/).
+How passengers choose stops, wait and board is described in [Passengers](/v0-3/player/passengers/).
 
 > **New in 0.3.0:** with **Procedural passenger animation**, passengers duck under a path
 > link's `[next_roomheight]` since `0.3.0-rc.2`; `0.3.0-rc.4` also covers sitting down under a

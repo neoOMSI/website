@@ -106,9 +106,9 @@ If you see a font warning under the preview, check that you installed the fonts 
 3. Under **Single presets**, choose **Export single preset**, enter `99 Adstow Bay` and confirm. This saves every screen and page together in `99 Adstow Bay.json`. Choose **Apply to bus** to show the design on your current bus.
 4. To use it on any route, open **Single presets > Load single preset**, pick **99 Adstow Bay**, check the preview and choose **Apply to bus**.
 
-On Windows, paste `%AppData%\neoOMSI\storage\destination-displays\single` into the File Explorer address bar to find the JSON. You can send this file to another driver. The picker also finds older named presets in the parent folder. For other platforms and custom fonts, see [Share one named design](/next/creators/destination-display-presets/#share-one-named-design).
+On Windows, paste `%AppData%\neoOMSI\storage\destination-displays\single` into the File Explorer address bar to find the JSON. You can send this file to another driver. The picker also finds older named presets in the parent folder. For other platforms and custom fonts, see [Share one named design](/creators/destination-display-presets/#share-one-named-design).
 
-Try the [downloadable route 99 and Not in Service designs, plus a Bowdenham V5 route 402 map preset](/next/creators/destination-display-presets/#try-the-example-presets).
+Try the [downloadable route 99 and Not in Service designs, plus a Bowdenham V5 route 402 map preset](/creators/destination-display-presets/#try-the-example-presets).
 
 ### Save and load designs by route
 
@@ -124,7 +124,7 @@ The game checks both your local presets and the map's presets. If two matches ar
 
 With **Auto-load custom display presets** on, scheduled traffic on your map also uses matching local or map-bundled timetable presets. When a bus changes trips, it switches to the next trip's design or returns to its native sign. This also works for traffic you see in multiplayer. Presets offered through **Load MP preset** are for drivers to choose manually.
 
-To share a named design or publish a map with several route presets, see [Distribute destination display presets](/next/creators/destination-display-presets/).
+To share a named design or publish a map with several route presets, see [Distribute destination display presets](/creators/destination-display-presets/).
 
 Open the folder for your platform, then open your map's folder to find `display-presets.json`.
 
@@ -141,7 +141,7 @@ Open the folder for your platform, then open your map's folder to find `display-
 2. Choose **Load MP preset** to preview the server's design for that selection. If the server has no compatible preset for it, your current draft stays in place.
 3. Check the preview and choose **Apply to bus** when you're happy with it. Other players with the bus installed can now see the sign. You can also press **Esc** to leave the sign everyone sees as it was.
 
-Server presets are optional and load only when you choose one. You can still use your own designs. To offer a bundle yourself, see [Hosting from the game](/next/player/multiplayer/#hosting-from-the-game) or [Share route display presets](/next/server/#share-route-display-presets).
+Server presets are optional and load only when you choose one. You can still use your own designs. To offer a bundle yourself, see [Hosting from the game](/player/multiplayer/#hosting-from-the-game) or [Share route display presets](/server/#share-route-display-presets).
 
 ## Passenger boarding
 

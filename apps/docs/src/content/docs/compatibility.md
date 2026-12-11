@@ -18,7 +18,7 @@ The compatibility target is OMSI 2.2.032. This covers the behavior visible throu
 
 Start with a supported release and the content's required OMSI files installed. If the map or vehicle does not appear, check its loading messages for missing dependencies. A successful load does not guarantee that every feature has reached parity.
 
-This guide describes **0.3.0 Stable**. Use the version menu to switch to the nightly guide.
+This guide covers **neoOMSI 0.4.0 Stable**. See [compatibility in 0.3.0](/v0-3/compatibility/) for older installations.
 
 ## How to report a mismatch
 
@@ -87,6 +87,31 @@ default. It is stored as `ai_strict_stops` under `[gameplay]` in
 
 Either way, a bus within 5 m of the stop object has arrived. Maps are built around the
 OMSI 2 behavior.
+
+### Track switches
+
+As in OMSI 2.2.032, an AI train sets the `Switch` variable of a switch object for the
+lanes just ahead of it, and the player can click a switch in the free camera or on foot.
+
+The player's tram or train also sets switches, by its route or by key. This is the neoOMSI
+setting **Options → Gameplay → Switches by route** (`tram_points_by_route` under
+`[gameplay]` in [`settings.toml`](/player/user-guide/#settings-file), on by default; see
+[Switches by route](/player/options/#switches-by-route)). How a switch object is set by
+the player's vehicle:
+
+| Switch object | What the player's vehicle does |
+| :-- | :-- |
+| Has a `[mouseevent]` | Runs that event, as a click does, so the script's `{trigger:...}` runs (a spring-back timer restarts, an interlocking locks itself). |
+| Its script reads `TrafficLightPhase` | Leaves `Switch` alone and asks for the traffic light of its branch, as an AI train asks for the lights on its route. |
+| Has no `[mouseevent]`, or a `[switchdir]` other than 0 and 1 | Writes `Switch` directly, as an AI train does. |
+| Its script turns it back after three clicks in a row | Leaves it to the script for 30 seconds. |
+
+A switch is found by its tile and its map id. Objects on other tiles with the same id are
+separate switches, for AI trains too. In a multiplayer session, where switches are sent by
+id, the switch with that id nearest the player is meant.
+
+A rail vehicle put onto a two-way track (two lanes on one line) stands on the lane that
+runs its way, so it asks for the traffic lights of its own direction.
 
 ### Vehicle draw order
 
@@ -168,6 +193,37 @@ light map or night map when it has one. Materials without the setting keep the a
 detection used before: a script-masked material (`\S:n`) with a white light map is treated
 as an LED.
 
+### PBR maps
+
+<span id="pbr-maps"></span>
+
+Any texture can bring PBR maps: files beside it with the texture's name and a suffix. For
+`bus.dds`:
+
+| Map | Suffixes |
+| :-- | :-- |
+| Normal map (Direct3D, green down) | `bus_nn`, `bus_normal`, `bus_nrm` |
+| Normal map (OpenGL, green up) | `bus_nn_gl`, `bus_normal_gl`, `bus_nrm_gl` |
+| Roughness | `bus_rr`, `bus_rough`, `bus_roughness` |
+| Gloss (inverted roughness) | `bus_gg`, `bus_gloss`, `bus_glossiness` |
+| Metalness | `bus_mm`, `bus_metal`, `bus_metallic`, `bus_metalness` |
+| Ambient occlusion | `bus_aa`, `bus_ao`, `bus_occlusion` |
+| Packed maps (the letters give the red, green and blue channel) | `bus_orm`, `bus_arm`, `bus_mra`, `bus_rma` |
+
+- Each can be `.png`, `.tga`, `.dds`, `.bmp` or `.jpg`, and `-` works in place of `_`.
+- Single-letter suffixes such as `_n` or `_r` are not read: OMSI mods use them for night
+  maps and other textures.
+- A roughness, metalness or occlusion map must be grey. A normal map must look like one.
+  Other files are left alone.
+- Roughness and metalness maps give the surface a real-time reflection. With **Envmap
+  pictures** on, a material's `[matl_envmap]` picture is shown instead.
+
+A repaint that brings only its colour texture uses the PBR maps of the model's texture it
+replaces. This works for a file of the same name in the repaint's folder and for a
+differently named file in a `.cti`. As soon as the repaint has one map of its own, it uses
+only its own maps. A repaint that moves paint, chrome or stickers to other places should
+bring its own roughness and metalness maps.
+
 ### Shared texture references
 
 `[neo_texturepath]` and `[neo_texture]` are opt-in neoOMSI extensions for sharing texture
@@ -179,5 +235,6 @@ search order and the limits in OMSI 2.
 
 <span id="spotlight-cookie"></span>
 
-`[spotlight_cookie]` headlamps are not part of 0.3.0. See the
-[0.4.0 RC guide](/next/creators/spotlight-cookies/) for the release candidate.
+Vehicles that declare their headlamps with `[spotlight_cookie]`, such as newer Sobol3D buses,
+get their light from a picture of the beam. See [Beam cookie headlamps](/creators/spotlight-cookies/)
+for the entry and the picture format.

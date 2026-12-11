@@ -10,7 +10,7 @@ neoOMSI lets several players drive on the same map together. One game hosts the 
 | Way | Who hosts | Good for |
 | --- | --- | --- |
 | Host from the game | A player's own game, while that player drives. | Driving with friends. The session ends when the host leaves. |
-| Dedicated server | A separate server program without a game window. | A world that stays online. See [Dedicated server](/next/server/). |
+| Dedicated server | A separate server program without a game window. | A world that stays online. See [Dedicated server](/v0-3/server/). |
 
 Before hosting or joining, the game shows a short notice about sharing map content. The host is responsible for having permission to share the map and its contents with other players.
 
@@ -34,9 +34,7 @@ Open **Multiplayer** in the start menu. It has:
 
 Your friends drive in your world: you set the map, the clock, and the weather. Your game also offers the map's files to joining players.
 
-To offer destination signs for your map, copy the exported route bundle beside the map's `global.cfg` and name the copy `mp-display-presets.json` before hosting. Drivers can then choose a sign for their selected route. Dedicated servers use the [server preset folder](/next/server/#share-route-display-presets).
-
-As the host, you can manage the session from **Administration** in the game menu (`Esc`): send players away, bring them to you, repair their vehicles, mute their microphones, and change the clock, the time speed, the weather, and the traffic. The [server administration](/next/server/#administration) section describes the same menu in more detail.
+As the host, you can manage the session from **Administration** in the game menu (`Esc`): send players away, bring them to you, repair their vehicles, mute their microphones, and change the clock, the time speed, the weather, and the traffic. The [server administration](/v0-3/server/#administration) section describes the same menu in more detail.
 
 ### Ports for hosting
 
@@ -46,7 +44,7 @@ You usually do not need to open ports yourself:
 
 - The game asks your router to forward the game port for UDP and TCP (UPnP), if the router allows it.
 - With an invitation code, both games try to reach each other through their routers.
-- The game also starts a temporary Cloudflare quick tunnel, so players can still join when a direct connection fails. If `cloudflared` is not installed, the game downloads it the first time you host. See [Cloudflare quick tunnel](/next/server/#cloudflare-quick-tunnel).
+- The game also starts a temporary Cloudflare quick tunnel, so players can still join when a direct connection fails. If `cloudflared` is not installed, the game downloads it the first time you host. See [Cloudflare quick tunnel](/v0-3/server/#cloudflare-quick-tunnel).
 
 ## Joining a session
 
@@ -67,7 +65,7 @@ After you connect, the game downloads the host's map files if needed and opens t
 
 An invitation code contains a fingerprint of the host's identity for this session and a typo check. Most typos are caught by the check before the game tries to connect. Your game finds the host's addresses through a public relay on the internet, so both games need an internet connection, even on the same network. Only addresses go through the relay, never the game itself. Codes from older releases are not accepted; ask the host for a new `NEO` code.
 
-The fingerprint lets your game check that the host's first answer comes from the right host, also through a tunnel. Later game traffic is not signed or encrypted. Joining by address does not include this check. See [Session invitations and host identity](/next/server/#session-invitations-and-host-identity) for details.
+The fingerprint lets your game check that the host's first answer comes from the right host, also through a tunnel. Later game traffic is not signed or encrypted. Joining by address does not include this check. See [Session invitations and host identity](/v0-3/server/#session-invitations-and-host-identity) for details.
 
 ### Joining by address
 
@@ -116,15 +114,6 @@ Select **Missing assets** in the game menu (`Esc`) to see which content of the s
 - The host sets the clock and the weather. Your own time and weather settings do not apply.
 - Traffic and timetable buses follow the host's game. Only the host can take over an AI bus from the map; for other players, **Take over bus** is unavailable.
 - The trip evaluation does not pause the session.
-- The host sets the track switches. A switch you click, or that your tram sets, is asked of the host. The host refuses it while a vehicle stands on it or an AI train is setting it.
-
-### Destination displays
-
-On a supported bus, choose **Apply to bus** in the custom display editor to show your sign to other players, including those who join later. They need the supported bus installed to see its sign. The artwork and lettering travel with the applied display, so viewers do not need your images or fonts. Restoring the normal display also updates it for everyone.
-
-If the host offers route presets, you can [preview a sign for your selected route](/next/player/custom-destination-displays/#use-a-server-preset). When you load one on your own bus, the pictures come with it and the game uses [fonts installed on your computer](/next/player/custom-destination-displays/#what-comes-with-a-preset). If a font is missing, check the lettering in the preview. Other players will see the lettering you apply, including any replacement font.
-
-The bundle follows the same encrypted storage and **Keep downloaded assets** setting as the map. Your personal preset library stays local.
 
 ## Chat
 
@@ -163,7 +152,7 @@ In `settings.toml`, these are stored under `[voice]`. The host or server decides
 | "both players need the same version" | Host and players must run the same neoOMSI release. |
 | The code is rejected | Copy the whole code. A typo fails the check; old codes are not accepted. |
 | The host does not answer | Check the code. Make sure the host is still driving with **Host my next drive** on. A firewall may block UDP port `27015`. |
-| Joining by code fails over the internet | Both games need internet access. Some routers and mobile networks cannot be passed; the game then tries the host's tunnel. Otherwise use a [dedicated server](/next/server/) or a VPN. |
+| Joining by code fails over the internet | Both games need internet access. Some routers and mobile networks cannot be passed; the game then tries the host's tunnel. Otherwise use a [dedicated server](/v0-3/server/) or a VPN. |
 | **Server not reachable** | The server's web port (normally `27025`) must be reachable when you join by address. |
 | The map files do not download | The host's TCP port (same number as the UDP port) must be reachable. After joining with an invitation code, the game retries through the host's tunnel when there is one. |
 | Searching finds nothing | The host must be on the same network and on port `27015`. Use the invitation code instead. |

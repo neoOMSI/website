@@ -5,12 +5,12 @@ description: "Locate log files, report bugs and frame-rate issues, switch graphi
 
 This page shows where neoOMSI writes its logs, how to report a problem, and how to fix common
 start problems. For setting environment variables, see
-[Command-line options and environment variables](/next/player/command-line/#setting-environment-variables).
+[Command-line options and environment variables](/v0-3/player/command-line/#setting-environment-variables).
 
 ## Log files
 
 Each start writes a new log file into the `logs` folder next to the
-[settings file](/next/player/user-guide/#settings-file):
+[settings file](/v0-3/player/user-guide/#settings-file):
 
 | System  | Folder                                                                                |
 | :------ | :------------------------------------------------------------------------------------ |
@@ -55,7 +55,7 @@ Report bugs on GitHub [Issues](https://github.com/neoOMSI/neoOMSI/issues). Attac
 Remove personal information from logs and screenshots, and do not upload OMSI game files.
 
 If the game behaves differently from OMSI 2, follow
-[How to report a mismatch](/next/compatibility/#how-to-report-a-mismatch).
+[How to report a mismatch](/v0-3/compatibility/#how-to-report-a-mismatch).
 
 ## Reporting low frame rates
 
@@ -104,7 +104,7 @@ These switches help narrow it down:
 distributions, frame stage timings, GPU adapter and pass timings when supported, graphics
 settings and basic system specs after each session. It does not send logs, map or vehicle
 names, file paths or account IDs. It is off by default and stored as `performance_reports`
-under `[privacy]` in the [settings file](/next/player/user-guide/#settings-file). GPU timings may start
+under `[privacy]` in the [settings file](/v0-3/player/user-guide/#settings-file). GPU timings may start
 only at the next launch. See the [privacy notice](https://neoomsi.com/privacy/telemetry/).
 
 ## Graphics API
@@ -114,7 +114,7 @@ On Windows, **Options → Graphics → Graphics API** chooses **Automatic**, **V
 DirectX 12 first. If the chosen API cannot start, the game tries the other one.
 
 If the game does not start at all, choose the API for one start with `OMSI_BACKEND=vulkan` or
-`OMSI_BACKEND=dx12` (see [environment variables](/next/player/command-line/#environment-variables)).
+`OMSI_BACKEND=dx12` (see [environment variables](/v0-3/player/command-line/#environment-variables)).
 Linux always uses Vulkan, macOS Metal.
 
 ## Common problems
@@ -143,15 +143,15 @@ folder when the program lies directly in the OMSI 2 folder. When it cannot write
 example in `Program Files`, it uses `.neoomsi/content` in your home folder instead
 (`%USERPROFILE%\.neoomsi\content` on Windows, `~/.neoomsi/content` on Linux and macOS). The log
 names the folder in use in a line starting with `content folder (mods):`. See
-[Modding](/next/player/user-guide/#modding).
+[Modding](/v0-3/player/user-guide/#modding).
 
 To avoid this, extract neoOMSI into a folder of your own, as the
-[user guide](/next/player/user-guide/#getting-started) suggests. The same applies to updates: an update
+[user guide](/v0-3/player/user-guide/#getting-started) suggests. The same applies to updates: an update
 fails with *the folder … cannot be written. Put neoOMSI in a folder of yours (or start it once
 as administrator) and update again* when the game folder is not writable.
 
 `OMSI_CONTENT` can point at another content folder, but not at one inside the OMSI 2
-installation (see [environment variables](/next/player/command-line/#environment-variables)).
+installation (see [environment variables](/v0-3/player/command-line/#environment-variables)).
 
 ### Missing content
 
@@ -166,9 +166,9 @@ In multiplayer, the pause menu has **Missing assets** with the files the session
 ### DLSS or FSR cannot be chosen
 
 The game keeps *Render scale (previous)* and says why. See
-[Upscaling (DLSS and FSR)](/next/player/user-guide/#upscaling-dlss-and-fsr).
+[Upscaling (DLSS and FSR)](/v0-3/player/user-guide/#upscaling-dlss-and-fsr).
 
 ### A plugin causes problems
 
 Start once with `OMSI_NO_PLUGINS=1` to load no OMSI 2 plugins. If the problem is gone, turn the
-plugins off one at a time in the settings file (see [Modding](/next/player/user-guide/#modding)).
+plugins off one at a time in the settings file (see [Modding](/v0-3/player/user-guide/#modding)).

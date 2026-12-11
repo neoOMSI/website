@@ -1,6 +1,6 @@
 # neoOMSI Docs (`docs.neoomsi.com`)
 
-Astro + Starlight documentation site for neoOMSI, with versioned guides for **0.3.0 Stable** (`/`) and **0.4.0 RC** (`/next/`).
+Astro + Starlight documentation site for neoOMSI, with versioned guides for **0.4.0 Stable** (`/`) and an archive of **0.3.0** (`/v0-3/`).
 
 ## Commands
 
@@ -16,8 +16,9 @@ pnpm --filter @neoomsi/docs dry-run
 
 ## Content layout
 
-- `src/content/docs/` — **0.3.0 Stable** documentation (default version at `/`)
-- `src/content/docs/next/` — **0.4.0 RC** documentation (`/next/`)
-- `src/content/versions/next.json` — sidebar configuration for `0.4.0 RC`
+- `src/content/docs/` — **0.4.0 Stable** documentation (default version at `/`)
+- `src/content/docs/v0-3/` — archived **0.3.0** documentation (`/v0-3/`)
+- `src/content/versions/v0-3.json` — sidebar configuration for the 0.3.0 archive
 - `public/examples/html-texture.html` — runnable HTML texture dashboard example
 - `public/LICENSE.txt` — Creative Commons Attribution-ShareAlike 4.0 license
+- `public/_redirects` — sends old `/next/` links to the corresponding stable page

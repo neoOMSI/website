@@ -3,9 +3,10 @@ title: "Options and features"
 description: "Reference for neoOMSI gameplay, graphics, interface, updates, driver profiles, navigator map, and photography mode."
 ---
 
-This page describes neoOMSI's own options and features, grouped as in **Options**. **Options**
-is a tab of the start menu and of the in-game menu (`Esc`). Most changes apply at once; options
-marked "next start" apply the next time the game starts.
+This page describes neoOMSI's own options and features, grouped as in **Options**. Open
+**Options** from the navigation rail on the left of the start menu, or from the in-game menu
+(`Esc`). Most changes apply at once; options marked "next start" apply the next time the game
+starts. Each option's description also shows its default.
 
 Each option is saved in [`settings.toml`](/player/user-guide/#settings-file). The tables give the
 TOML section and key, so you can also set an option by hand. Keys and controllers are on
@@ -20,9 +21,37 @@ evaluation are in the [User guide](/player/user-guide/).
 | **Passengers pay the exact fare** | Passengers pay the exact amount, so you give no change at the cash desk | `exact_fare` | on |
 | **Boarding** | How passengers get their tickets: **Pay and take the ticket**, **The driver sells the ticket** or **Just walk in** | `boarding` | `auto` |
 | **Automatic IBIS** | Enters the selected tour into the IBIS for you | `auto_ibis` | off |
+| **Switches by route** | A tram sets the switches ahead for the route its IBIS is set to. You can still set them by key or with the mouse (see [Switches by route](#switches-by-route)) | `tram_points_by_route` | on |
 | **Strict AI stop positions** | AI buses held short of a stop by a red light or traffic wait until they reach the stop before opening their doors. Behind another bus at a stop they may still open up to 10 m short. Off is the OMSI 2 behaviour that maps are built around | `ai_strict_stops` | off |
 | **Torch** | **Head torch** or **Portable torch** (see [Torch](#torch)) | `torch_mode` | `head` |
 | **Collisions with objects**, **Collisions with vehicles**, **Collisions with pedestrians** | Switch each kind of collision on or off | `collision_objects`, `collision_vehicles`, `collision_pedestrians` | on |
+
+### Switches by route
+
+With **Switches by route** on, a tram or train sets the switches ahead of it, about 30 m
+before its front reaches them, for its route:
+
+- The route is the one typed into the IBIS (the route of the bus's depot file). The switches
+  follow a timetable trip of that line that runs this route to its destination.
+- Without a route in the IBIS, or when no trip of the timetable runs it, the switches
+  follow the trip of your duty. On a duty, a route of another line than your duty's does
+  not count.
+- Without a duty and without a route the timetable knows, nothing is set for you.
+
+Each switch is set the way you would set it, by clicking it, so the map's switch scripts
+treat it as the driver's choice. A switch whose script sets it from a traffic light is not
+touched: your vehicle asks for the light of its branch, and the switch turns when the light
+changes. If a switch's script turns it back after three clicks, it is left to the script
+for 30 seconds. A switch that a vehicle stands on, or that an AI train is setting, is not
+changed.
+
+On a map without `[realrail]`, whose switch objects do not steer the vehicle, the tram takes
+the branch of its route at a fork, unless your indicator picks a branch whose path has a
+matching `[blinker]`.
+
+To set the next switch yourself, use the keys in [Trams and trains](/player/controls/#trams-and-trains).
+That works with **Switches by route** off too. OMSI 2 itself has neither: there, only AI
+trains set switches and the driver clicks them.
 
 ### Torch
 
@@ -75,14 +104,39 @@ Seating, rear-door boarding, passenger models and movement are described in the
 | **Classic keyboard steering** | The wheel stays where the keys left it; you steer back yourself | `[controls]` `old_steering` | off |
 | **Speed-dependent keyboard steering** | The steering keys act more slowly at higher speeds | `[controls]` `red_steer_spd` | off |
 
+### Tram overhead wires
+
+Trams with pantograph data touch the map's overhead wires: they have power only while a
+raised pantograph touches a wire. A tram without such data keeps power everywhere, as in
+OMSI 2. Both options apply when a map is loaded. See how it works and how to build vehicles and maps for it in
+[Trams](/creators/trams/).
+
+| Option | What it does | `[gameplay]` key | Default |
+| --- | --- | --- | --- |
+| **Tram pantographs touch the wires** | Off, a raised pantograph always has power | `catenary` | on |
+| **Staggered tram wires** | The wires run from side to side above the track, as on real lines. OMSI 2 maps lay them straight | `catenary_zigzag` | off |
+
 ## Camera
 
 Most camera options are self-explanatory in the game. Head tracking and free look are
 described on [Controls](/player/controls/#head-tracking).
 
+### Seat and mirrors
+
 **Adjust the seat in the cockpit...** (also **Seat and mirrors** in the in-game menu) sets the
 seat, the mirrors and the field of view of the current vehicle with a live preview. You can
 save the result for this vehicle only or as a named preset.
+
+- **Seat**, **Mirrors** and **Presets** are the panel's three tabs.
+- Click a slider's track to move it there, or drag from its name to move it from where it is.
+  The mouse wheel and the arrow keys change it in steps, finer with `Shift`.
+- A changed value gets a small reset button at the end of its row. It puts that value back to
+  the default.
+- The round reset button at the top (or `R`) goes back to your **saved** seat and mirrors for
+  the open tab.
+
+The field of view set here is a setting of the seat. It is separate from the zoom of the mouse
+wheel, which [the camera reset](/player/controls/#views-and-camera) puts back.
 
 ## Graphics
 
@@ -93,6 +147,7 @@ upscaling. These options are neoOMSI's own:
 | --- | --- | --- | --- |
 | **Smoke** | **All vehicles**, **Own vehicle only** or **Off**. As in OMSI, *Own vehicle only* also hides the smoke of map objects | `smoke` | `all` |
 | **Envmap pictures** | Shows the reflection pictures that vehicles and objects bring (OMSI's envmaps). Off: paint, chrome and glass reflect only the real-time surroundings | `envmaps` | on |
+| **Paint reflections** | Glossy paint and chrome mirror the street and nearby vehicles, not only the sky. Not where an envmap picture is shown instead (see **Envmap pictures**). Off in the *Low* preset | `paint_reflections` | on |
 | **Texture memory** | How much memory textures may use: **Automatic**, or 500 MB to 24 GB. *Automatic* takes a share of the system and graphics memory | `texture_memory` | `0` (Automatic) |
 
 ### Mirrors
@@ -114,6 +169,11 @@ restart.
 | --- | --- | --- | --- |
 | **Language** | The language of the game interface | `language` | English |
 | **Units** | **Metric (km/h, km, °C)**, **UK (mph, miles, °C)** or **Imperial (mph, miles, °F)** | `units` | `metric` |
+| **Game interface size** | The size of the texts, the menu, the timetable and the navigator | `scale` | `1.0` (100 %) |
+| **Interface opacity** | How opaque the backgrounds of the interface are | `opacity` | `0.85` (85 %) |
+| **Corner rounding** | How round the corners of menus, panels and buttons are. 0 % makes them square | `corners` | `0.8` (80 %) |
+| **Panel spacing** | The space between the menu panels and the edge of the window. 0 % puts them edge to edge | `spacing` | `1.0` (100 %) |
+| **Background blur** | How much of the blurred picture behind the menus shows through. 0 % makes them solid | `see_through` | `1.0` (100 %) |
 | **Discord status** | Shows on Discord what you are playing: the map, line or tour, and the bus | `[discord]` `status` | on |
 
 neoOMSI comes with ten languages: English, Deutsch, Français, Čeština, Türkçe, Polski,
@@ -121,8 +181,23 @@ Nederlands, Português (Portugal), Português (Brasil) and 简体中文. The lis
 each is translated; untranslated texts appear in English. In the file, a language is stored by
 its code: `en`, `de`, `fr`, `cs`, `tr`, `pl`, `nl`, `pt-pt`, `pt-br` or `zh-cn`.
 
-Under **Info bar**, **Tour** shows the number or name of the tour you are driving
-(`info_tour`, on by default).
+### Info bar and timetable window
+
+The info bar along the top shows the time with seconds, your delay, the next stop and its
+departure, a stop request, the line and destination, the tour, speed, passengers, fuel and
+temperature. Each can be switched off under **Info bar**; for example **Tour** (`info_tour`, on
+by default) shows the number or name of the tour you are driving.
+
+The timetable window lists the stops of your trip with the next one marked, and the next trip
+at its foot. It has its own options under **Info bar**:
+
+| Option | What it does | `[ui]` key | Default |
+| --- | --- | --- | --- |
+| **Timetable window with the timetable view** | The timetable view key (`Insert`) also opens the window. Off, the key only switches to the bus's timetable camera; the window then opens with **Show/hide timetable window** or the **Timetable** button in Quick Access | `timetable_with_view` | on |
+| **IBIS codes in the timetable window** | Shows what to type into the IBIS for this trip and the next: the line and its route, or the destination | `timetable_ibis` | off |
+
+The IBIS codes come from the bus's depot file (`.hof`), so a special IBIS may want them typed
+differently. Nothing is shown when the depot file has no match for the trip.
 
 ## Game & Updates
 
@@ -145,6 +220,53 @@ is a downgrade.
 **Coming from openOMSI** (shown when openOMSI is installed) takes its gamepads, steering wheels
 and key bindings. Mods and plugins are described under [Modding](/player/user-guide/#modding).
 
+### HOF Organiser
+
+Open **Options → Game & Updates → HOF Organiser** to organise depot files (`.hof`)
+from your OMSI 2 installation. The organiser scans the `Vehicles` folders, suggests which
+maps each HOF belongs to, and copies the reviewed files into neoOMSI's library. You can
+import files from several buses and maps in one batch.
+
+#### Scan and assign HOFs
+
+1. Select **Scan OMSI 2** to find HOF files in your OMSI 2 vehicle folders.
+2. Review each file's suggested map assignment and the destination filename before importing.
+   Exact map-name matches take precedence over depot references found in other maps.
+3. Change an assignment if needed. Choose **All Maps** for a HOF that should be available
+   on every map, or leave a file unassigned to skip it.
+4. Select **Run import plan**, then **Import files** to copy the assigned HOFs. The import
+   processes assignments across all pages, not just the page currently shown.
+
+Identical HOFs can share one imported file; bus-specific variants are retained. Skipped
+and unassigned originals are not removed. Use the **HOF file filter** to review files
+without an assignment, including unreadable files, or return to **Show all HOFs**.
+
+#### Keep, back up or remove originals
+
+After a successful import, choose what to do with the original HOFs in OMSI 2:
+
+- **Keep originals** leaves the source files in their vehicle folders.
+- **Remove originals** removes eligible originals only after the corresponding imports
+  have been verified.
+- **Back up to ZIP and remove** creates and verifies a ZIP backup before removing
+  eligible originals.
+
+Only verified imports are eligible for removal. Files that were skipped or left
+unassigned remain in their original locations.
+
+#### Restore a backup
+
+Choose **Restore HOF backup**, select the ZIP file with **Choose ZIP**, and restore its
+HOFs to their original OMSI 2 vehicle folders. **Existing files are kept**, not
+replaced. Run **Scan OMSI 2** again afterwards to refresh the organiser's results.
+
+#### New maps and updated files
+
+When a new map is installed, neoOMSI can prompt you to scan for its HOFs. After a scan,
+**Show new and updated HOFs** filters for new files, changed files, and files whose
+suggested map assignment has changed since the previous scan. If a bus's imported HOFs
+change, neoOMSI can offer to **Copy updates** into its library.
+
 ## OMSI parity
 
 | Option | What it does | `[parity]` key | Default |
@@ -152,7 +274,8 @@ and key bindings. Mods and plugins are described under [Modding](/player/user-gu
 | **Passengers as in OMSI** | Fills stops and pavements exactly as OMSI 2 does. Off uses neoOMSI's own rules: people gather over each line's interval, interchanges fill with every line due, running buses already carry riders, and nobody appears in view | `passengers` | off |
 
 With it off, **neoOMSI passenger rules** fine-tune those rules: **Boarders per bus**, **Riders
-changing lines**, **Pedestrians out in heavy rain** and **Longest arrival time**.
+changing lines**, **Passers-by who wait**, **Pedestrians out in heavy rain** and **Longest
+arrival time**.
 
 ## Privacy and diagnostics
 
@@ -182,7 +305,7 @@ updates (every 10 minutes)**.
 Your driver profile records your drives: level and XP, **Hours driven**, **Distance**, **Stops
 served** and **On time**, ratings for **Driving**, **Comfort** and **Ticket selling**, and a
 **Trip history** with details for each trip. Choose
-the profile from the driver button at the top of the start menu, or with **Driver** on the
+the profile from the driver button at the bottom of the start menu's navigation rail, or with **Driver** on the
 in-game menu's **Vehicle** page. The chosen profile stays selected.
 
 - **New driver** creates a profile.
@@ -194,6 +317,16 @@ folder and saves to the `Drivers` folder of its content folder; OMSI 2's own fil
 changed.
 
 ## Start menu
+
+The navigation rail on the left leads to **Start**, **Multiplayer** and **Options**, and holds
+the update button, your driver and **Quit**. A waiting update also shows as a banner at the top
+right.
+
+The **Start** page shows your drive on one card: the destination, then **Route**, **Vehicle**
+and **Time & weather** as rows that each open their step, then **Drive** and **Continue where
+you left off**. Beside it stands the bus, with its name above it and **Driver**, **Passenger**
+and **External** at the foot to look at it from inside or outside. From inside the bus, the card
+gets smaller and moves to the bottom left to leave the view free.
 
 Choose a map, a vehicle and how the drive starts:
 
@@ -217,6 +350,22 @@ Quick Access. The map, minimap and navigator also work on foot without a bus, fo
 
 Buttons on the map show your position, zoom, switch the AI bus and bus-stop markers, and
 search streets: type a name and pick a result to centre the map on that street.
+
+The minimap has these options under **Options → Interface → Map**. The defaults keep its
+usual look:
+
+| Option | What it does | `[navigator]` key | Default |
+| --- | --- | --- | --- |
+| **Minimap background blur** | Blurs the picture behind the minimap. Off, the picture shows through as the interface opacity lets it, so a mirror behind stays readable | `blur` | on |
+| **Buildings on the minimap** | Shows the buildings on the minimap | `buildings` | on |
+| **More road ahead** | Places your bus lower on the minimap, so more of the road ahead shows | `ahead` | off |
+
+### Side mirrors on screen
+
+**Side mirrors on screen** (**Options → Interface → Map**, off by default) shows your bus's
+outside mirrors at the sides of the screen, wherever you look. The **Side mirrors** button in
+Quick Access switches the left and right mirror separately and sets their **Opacity**, **Size**
+and **Height on screen**.
 
 Right-click on the map for:
 
@@ -260,6 +409,8 @@ The panels offer:
   **Focus distance**, **Depth of field**, camera roll and movement speed, and three
   **Positions** to save and restore a camera position during the session.
 - **Time & weather**: time of day, **Weather preset**, **Visibility** and **Cloud cover**.
+  **Street lights**, **Other vehicles' lights** and **Your bus's lights** can each be **Auto**
+  (following the photo's time of day), **On** or **Off**.
 - **Image** and **Colour**: exposure, **Brightness**, **Contrast**, **Saturation**, **White
   balance**, **Tint**, **Vignette**, and a **Filter** (**Monochrome**, **Warm**, **Cool**,
   **Vintage**).

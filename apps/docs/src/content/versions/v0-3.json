@@ -7,11 +7,10 @@
     {
       "label": "Players",
       "items": [
-        { "label": "Installer guide", "link": "https://docs.neoomsi.com/installer/" },
+        "installer",
         "player/user-guide",
         "player/controls",
         "player/options",
-        "player/custom-destination-displays",
         "player/passengers",
         "player/multiplayer",
         "player/command-line",
@@ -21,24 +20,25 @@
     },
     {
       "label": "Server owners",
-      "items": ["server"]
+      "items": [
+        "server"
+      ]
     },
     {
       "label": "Content creators",
       "items": [
-        "creators/destination-display-presets",
-        "creators/map-creators",
         "creators/html-textures",
         "creators/trolleybuses",
-        "creators/trams",
         "creators/shared-assets",
-        "creators/lua-plugins",
-        "creators/spotlight-cookies"
+        "creators/ticket-functions",
+        "creators/lua-plugins"
       ]
     },
     {
       "label": "Compatibility",
-      "items": ["compatibility"]
+      "items": [
+        "compatibility"
+      ]
     }
   ],
   "excluded": []

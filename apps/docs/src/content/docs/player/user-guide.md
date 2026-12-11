@@ -9,9 +9,21 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 
 ## Getting started
 
-1. Follow the [installer guide](/installer/) and select **Stable** to install the latest stable release.
+1. Follow the [installer guide](/installer/) and select **Stable** to install neoOMSI 0.4.0.
 2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
 3. Select a map, vehicle and timetable duty in the start menu, then start driving.
+
+To set the lettering on your bus or load a saved sign for a timetable duty, see [Custom destination displays](/player/custom-destination-displays/).
+
+### Favourite buses and maps
+
+In the start menu, open the map list or expand a manufacturer in the bus list.
+Hover over a map or bus variant and click the star on its row. A filled star
+marks a favourite. Click it again to remove it. Favourites are saved between drives.
+
+To show just your favourites, click the **Favourites only** star beside the map
+picker or bus search box. Click it again to show the full list. You can still
+search by name while filtering your favourite buses.
 
 ## Keybindings
 
@@ -105,6 +117,12 @@ the puddles (see [Graphics and frame rate](#graphics-and-frame-rate)).
 Puddle reflections remain visible from inside the bus through its windows and rain
 films. Glass tint and raindrops affect the view, including the reflections outside.
 
+The same reflections also show on glossy paint and chrome, in any weather: a bus or car
+mirrors the street and the vehicles around it, not only the sky. **Options → Graphics →
+Paint reflections** (`paint_reflections`, on by default) turns this off. It shows only what
+is on screen; elsewhere the paint keeps the sky's reflection. Paint that shows an envmap
+picture keeps that picture (see [Envmap pictures](/player/options/#graphics)).
+
 ## Graphics and frame rate
 
 neoOMSI draws one picture: physically based lighting with a computed sky and automatic
@@ -127,6 +145,7 @@ tune further, change these first, roughly by what they save:
 | **Ambient occlusion**                   | A depth-based pass over the whole picture              |
 | **Cloud detail**, **Clouds**            | The clouds' ray march (*Automatic* lowers it by itself) |
 | **Puddle reflections**                  | A second look at the scene in rain                     |
+| **Paint reflections**                   | Street reflections on glossy paint, also when dry      |
 | **Rain on the windows**                 | Redrawing the street behind the drops in rain          |
 | **Mirrors**, **Dynamic window reflections** | Drawing the scene again for each mirror or pane    |
 | **Bloom**, **Soft smoke**, **Road spray**, **Indirect light** | Smaller costs, on the graphics card or the processor |

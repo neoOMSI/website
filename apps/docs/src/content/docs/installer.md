@@ -14,7 +14,7 @@ You need OMSI 2 installed before you start. neoOMSI uses its maps, buses and oth
    - On **Linux**, open a terminal in your download folder. Run `chmod +x ./neoOMSI-Installer`, then `./neoOMSI-Installer`. Use the actual filename if your download has a different name.
 3. Choose a **neoOMSI install folder** separate from OMSI 2. Windows defaults to `C:\Program Files\neoOMSI`. Select **Just for me** to use `%LOCALAPPDATA%\neoOMSI` for your Windows account, or **Everyone** to return to the previous folder. On macOS the default is `~/Applications/neoOMSI`. On Linux it’s `$XDG_DATA_HOME/neoOMSI`, usually `~/.local/share/neoOMSI`.
 4. Check the **OMSI 2 folder**. If it’s empty or points at the wrong copy, choose **Detect** or **Browse…** and select the folder containing `Omsi.exe`, `maps`, and `Vehicles`.
-5. Select a **Release channel**. **Stable** is the regular release. **Release candidate** is for testing an upcoming release and may be unavailable between releases. **Nightly** is experimental and can contain serious bugs or broken features.
+5. Select a **Release channel**. Choose **Stable** to install neoOMSI 0.4.0. **Release candidate** is for testing an upcoming release and may be unavailable between releases. **Nightly** is experimental and can contain serious bugs or broken features.
 6. Choose any shortcuts and **Include Realistic Pax** if you want the optional passenger pack. Click **Install**, approve Windows permission if prompted, and choose **Launch** when setup finishes.
 
 ## Update an existing install

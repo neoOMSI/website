@@ -10,7 +10,7 @@ are drawn exactly as the author painted them.
 
 The keyword is not part of OMSI 2. Newer Sobol3D vehicles, such as the Solaris Urbino III
 (3.02sE) and the MAN NL Enhanced V4, declare their headlamps only this way. neoOMSI reads it
-from the 0.4.0 RC line on; OMSI 2 ignores it, so such a lamp is dark there.
+from 0.4.0 onwards. OMSI 2 ignores it, so such a lamp is dark there.
 
 ## The entry
 

@@ -5,7 +5,7 @@ description: "Assign depot-specific AI bus driver figures in ailists.cfg using [
 
 ## Assign drivers to AI bus depots
 
-Use `[neo_ai_driver]` in your map's `ailists.cfg` to give a depot its own set of driver figures. This neoOMSI extension is available in **0.4.0 RC** and applies to timetable AI buses assigned to that depot.
+Use `[neo_ai_driver]` in your map's `ailists.cfg` to give a depot its own set of driver figures. This neoOMSI extension is available in **0.4.0 Stable** and applies to timetable AI buses assigned to that depot.
 
 ### Add the driver list
 
@@ -43,4 +43,4 @@ Add a `[neo_ai_driver]` block under the matching depot in the event's `ailists_#
 
 ## Ship destination signs with a map
 
-Place an exported `display-presets.json` beside your map's `global.cfg` to supply signs for its timetable routes. For bundle layout, matching rules and font dependencies, see [Distribute destination display presets](/next/creators/destination-display-presets/).
+Place an exported `display-presets.json` beside your map's `global.cfg` to supply signs for its timetable routes. For bundle layout, matching rules and font dependencies, see [Distribute destination display presets](/creators/destination-display-presets/).

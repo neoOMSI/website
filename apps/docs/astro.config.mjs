@@ -27,8 +27,8 @@ export default defineConfig({
       },
       plugins: [
         starlightVersions({
-          current: { label: '0.3.0 Stable' },
-          versions: [{ slug: 'next', label: '0.4.0 RC' }],
+          current: { label: '0.4.0 Stable', redirect: 'same-page' },
+          versions: [{ slug: 'v0-3', label: '0.3.0 (archive)', redirect: 'root' }],
         }),
       ],
       sidebar: [
@@ -40,6 +40,7 @@ export default defineConfig({
             'player/user-guide',
             'player/controls',
             'player/options',
+            'player/custom-destination-displays',
             'player/passengers',
             'player/multiplayer',
             'player/command-line',
@@ -54,7 +55,11 @@ export default defineConfig({
         {
           label: 'Content creators',
           items: [
+            'creators/destination-display-presets',
+            'creators/map-creators',
             'creators/html-textures',
+            'creators/trams',
+            'creators/spotlight-cookies',
             'creators/trolleybuses',
             'creators/shared-assets',
             'creators/ticket-functions',

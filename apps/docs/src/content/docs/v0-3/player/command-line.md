@@ -75,7 +75,7 @@ neoomsi --map maps/<map>/global.cfg --bus Vehicles/<bus>/<file>.bus --schedule -
 | `--entry <index>`            | Entry point (from the map's `global.cfg`) where your vehicle is placed. Default: `0`.                               |
 | `--view <view>`              | Starting view: `driver`, `pax`, `outside` or `free`. Default: `driver`.                                             |
 | `--on-foot`                  | Start as a pedestrian where the bus would stand, without a bus.                                                     |
-| `--view-distance <metres>`   | How far around the camera map tiles stay loaded. Overrides `view_distance` in the [settings file](/next/player/user-guide/#settings-file); default 900 m. |
+| `--view-distance <metres>`   | How far around the camera map tiles stay loaded. Overrides `view_distance` in the [settings file](/v0-3/player/user-guide/#settings-file); default 900 m. |
 | `--pax-ik <true\|false>`     | Turn procedural passenger animation on or off for this start. Overrides `ik` under `[passengers]`. Needs `--passengers`. |
 
 ## Menus and tutorials
@@ -88,7 +88,7 @@ neoomsi --map maps/<map>/global.cfg --bus Vehicles/<bus>/<file>.bus --schedule -
 
 ## Multiplayer
 
-See [Multiplayer](/next/player/multiplayer/) for playing together and [Dedicated server](/next/server/) for
+See [Multiplayer](/v0-3/player/multiplayer/) for playing together and [Dedicated server](/v0-3/server/) for
 running a server.
 
 | Option                 | Description                                                                                                              |
@@ -96,7 +96,7 @@ running a server.
 | `--lan-host <port>`    | Host a session on this UDP port. `0` uses port 27015, or the next free one.                                              |
 | `--lan-join <address>` | Join a host at `ip[:port]` (port 27015 when left out), `auto` to find one on the local network, or `neoomsi` for the official server. |
 | `--lan-name <name>`    | Your name as the other players see it. Default: `Driver`.                                                                |
-| `--server <file>`      | Run a dedicated server from this `server.toml` (created with the defaults when missing), with no window, sound or graphics card. |
+| `--server <file>`      | Run a dedicated server from this `server.cfg` (created with the defaults when missing), with no window, sound or graphics card. |
 
 ## Export and automated runs
 
@@ -104,7 +104,7 @@ running a server.
 | :--------------------------- | :----------------------------------------------------------------------------------------------------------- |
 | `--export-glb <file>`        | Write your vehicle (with `--bus` and `--paint`) as a binary glTF file (`.glb`), then quit.                   |
 | `--export-glb-full-textures` | With `--export-glb`: keep textures at full size as PNG instead of shrinking them.                            |
-| `--exit-after <seconds>`     | Quit after this many seconds. Useful for [performance reports](/next/player/troubleshooting/#reporting-low-frame-rates). |
+| `--exit-after <seconds>`     | Quit after this many seconds. Useful for [performance reports](/v0-3/player/troubleshooting/#reporting-low-frame-rates). |
 
 ## Environment variables
 
@@ -114,7 +114,7 @@ it exists, even when it is set to `0`. Remove it to go back to normal.
 | Variable                 | Value                     | Effect                                                                                                                                                                                                 |
 | :----------------------- | :------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `OMSI_ROOT`              | folder                    | The OMSI 2 folder, tried first when `--root` does not point at one.                                                                                                                                   |
-| `OMSI_CONTENT`           | folder                    | neoOMSI's content folder (where `mods` lives) instead of the default. A folder inside the OMSI 2 installation is refused, because neoOMSI never writes there; the game logs an error and uses the default content folder. Only a `neoOMSI` folder directly in the OMSI 2 folder is allowed. See [Modding](/next/player/user-guide/#modding). |
+| `OMSI_CONTENT`           | folder                    | neoOMSI's content folder (where `mods` lives) instead of the default. A folder inside the OMSI 2 installation is refused, because neoOMSI never writes there; the game logs an error and uses the default content folder. Only a `neoOMSI` folder directly in the OMSI 2 folder is allowed. See [Modding](/v0-3/player/user-guide/#modding). |
 | `OMSI_CONTENT_ZIP`       | list of `.zip` files      | Like `--content-zip`. Separate several files like `PATH`: `;` on Windows, `:` on Linux and macOS.                                                                                                     |
 | `OMSI_BACKEND`           | `vulkan` or `dx12`        | Graphics API to try first. Overrides **Graphics API** in the options. If it cannot start, the game tries the other one. Only Windows has both; Linux uses Vulkan, macOS uses Metal. With VR on, Windows always uses DirectX 12. |
 | `OMSI_NO_PLUGINS`        | any value                 | Load no OMSI 2 plugins.                                                                                                                                                                                |
@@ -130,9 +130,9 @@ it exists, even when it is set to `0`. Remove it to go back to normal.
 | `OMSI_NO_SURF`           | any value                 | Ignore OMSI `.surf` height maps, for comparing wheel contact.                                                                                                                                          |
 | `OMSI_TEXTURE_CACHE`     | folder                    | Keep the disk cache of compressed textures here. Default: `.neoomsi/cache/textures` in your home folder. The cache grows to at most 4 GB; the oldest entries are removed first.                        |
 | `OMSI_NO_TEXTURE_CACHE`  | any value                 | Keep compressed textures in memory only. Loading takes longer at the next start.                                                                                                                      |
-| `RUST_LOG`               | `error` … `trace`         | How much the log records. Default: `info`. See [Troubleshooting](/next/player/troubleshooting/#more-detail-in-the-log).                                                                                         |
+| `RUST_LOG`               | `error` … `trace`         | How much the log records. Default: `info`. See [Troubleshooting](/v0-3/player/troubleshooting/#more-detail-in-the-log).                                                                                         |
 
-For performance measurements, see [Reporting low frame rates](/next/player/troubleshooting/#reporting-low-frame-rates).
+For performance measurements, see [Reporting low frame rates](/v0-3/player/troubleshooting/#reporting-low-frame-rates).
 
 ### Setting environment variables
 

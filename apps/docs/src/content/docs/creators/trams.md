@@ -10,13 +10,12 @@ height). neoOMSI runs all of that as OMSI 2 does.
 
 On top of that, neoOMSI can give a tram **real wire contact**: a pantograph defined for the
 vehicle touches the map's wires, and its scripts are told the wire height, contact and
-voltage. This is a neoOMSI feature, not OMSI behaviour, available from the **0.4.0 RC**
-line on. A vehicle without a pantograph definition is left exactly as it is, with power
+voltage. This is a neoOMSI feature, not OMSI behaviour, available from **0.4.0** onwards. A vehicle without a pantograph definition is left exactly as it is, with power
 everywhere.
 
 The options **Tram pantographs touch the wires** (on by default) and **Staggered tram
 wires** (off by default) are under Gameplay (see
-[Options](/next/player/options/#tram-overhead-wires)). Both take effect when a map is loaded.
+[Options](/player/options/#tram-overhead-wires)). Both take effect when a map is loaded.
 With the first one off, every raised pantograph has power.
 
 ## The vehicle

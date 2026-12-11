@@ -5,7 +5,7 @@ description: "React to completed passenger ticket validations in vehicle scripts
 
 A vehicle script can respond when a passenger finishes using the ticket validator. Use this event to update a ticket machine, increment a scan counter, or play a confirmation sound. It fires once per completed validator interaction. A passenger walking past the validator or requesting a ticket at the cash desk does not trigger it.
 
-This neoOMSI extension is available in 0.3.0 Stable.
+Vehicle scripts can use this extension from neoOMSI 0.3.0 onwards.
 
 ## Set up the vehicle
 

@@ -3,7 +3,7 @@ title: Distribute destination display presets
 description: Package route-specific signs for a map, choose matching rules for different bus displays, and ship the artwork and fonts they need.
 ---
 
-For a livery pack or a design that drivers choose themselves, share a named preset. For a map that should show the right sign when a driver starts a duty, export a map bundle. Both use JSON, but the game loads them from different places. For the editor controls, see [Custom destination displays](/next/player/custom-destination-displays/).
+For a livery pack or a design that drivers choose themselves, share a named preset. For a map that should show the right sign when a driver starts a duty, export a map bundle. Both use JSON, but the game loads them from different places. For the editor controls, see [Custom destination displays](/player/custom-destination-displays/).
 
 ## Share one named design
 
@@ -82,7 +82,7 @@ Open the folder for your platform, then open your map's folder to find `display-
 
 **Load route preset** brings the best match for the selected route back into the editor. **Discard draft** removes its working copy and keeps previously exported rules.
 
-You can also give the exported `display-presets.json` to a multiplayer host. Drivers choose **Load MP preset** to preview the server's design for their selected route. For the filename and location to use, see [Dedicated server setup](/next/server/#share-route-display-presets) or [Hosting from the game](/next/player/multiplayer/#hosting-from-the-game).
+You can also give the exported `display-presets.json` to a multiplayer host. Drivers choose **Load MP preset** to preview the server's design for their selected route. For the filename and location to use, see [Dedicated server setup](/server/#share-route-display-presets) or [Hosting from the game](/player/multiplayer/#hosting-from-the-game).
 
 ## How rules match
 
@@ -101,8 +101,8 @@ The version 1 bundle contains a `rules` array. Each rule pairs a portable `desig
 Use a clean user profile or ask a second tester to install the package so personal map rules and fonts cannot mask a missing file. Start a fresh drive and check the following.
 
 - **Route selection.** Pick the duty, power the bus and check that the outward and return signs load automatically. Try **Load map custom display preset** too.
-- **Small signs.** Check the smallest side and rear outputs on each bus. For a [two-line rear sign](/next/player/custom-destination-displays/#add-a-line-below-the-rear-number), try the widest route number with the supporting line visible.
-- **Moving artwork.** Watch a [scrolling icon](/next/player/custom-destination-displays/#scroll-a-rail-icon-with-the-text) through a full repeat. Check that it stays with the right line and that the message still makes sense on a stationary flipdot sign.
-- **Passenger boarding.** Test a timetable preset on its assigned trip with **No HOF** selected. For a named preset, check [who boards](/next/player/custom-destination-displays/#passenger-boarding) both on duty and in free drive.
+- **Small signs.** Check the smallest side and rear outputs on each bus. For a [two-line rear sign](/player/custom-destination-displays/#add-a-line-below-the-rear-number), try the widest route number with the supporting line visible.
+- **Moving artwork.** Watch a [scrolling icon](/player/custom-destination-displays/#scroll-a-rail-icon-with-the-text) through a full repeat. Check that it stays with the right line and that the message still makes sense on a stationary flipdot sign.
+- **Passenger boarding.** Test a timetable preset on its assigned trip with **No HOF** selected. For a named preset, check [who boards](/player/custom-destination-displays/#passenger-boarding) both on duty and in free drive.
 
 If a specific vehicle fails discovery, collect the report from **Appearance > Discovery report** or the path in the unsupported-display message. The report identifies the loaded vehicle and fitted display. Keep it separate from the preset bundle.
