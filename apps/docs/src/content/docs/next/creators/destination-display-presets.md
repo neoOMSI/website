@@ -59,7 +59,9 @@ To test the map example, start the matching 402 duty in a compatible bus with **
 1. Load the map and open the custom display editor on a representative bus. Under **Route presets > Choose route or draft**, pick the timetable trip for the first direction. Timetable entries show the line, terminus and trip name. HOF destinations appear in the same picker with their numeric codes.
 2. Design the sign, then set **Preset compatibility**. Start with **All compatible displays** for the common design. Add a narrower rule if a particular bus folder, display system, or combination of both needs a different layout.
 3. Choose **Export as route preset**. This updates the matching entry in your local map bundle. Export the return direction and each short working separately. To give a particular fitted sign its own version of the same trip, choose **Copy route draft**, change the compatibility and export the copy.
-4. Find `display-presets.json` at the path shown in the export notification. Copy the file beside the map's `global.cfg` and ship it with the map.
+4. Wait for the export notification, then find `display-presets.json` at the path it shows. Copy the file beside the map's `global.cfg` and ship it with the map.
+
+Each export combines the map's existing presets with your saved edits. For example, if you change only the 402, the exported file can still include the map's 421. In your own game, the 421 continues to follow updates from the map author. Export again after a map update to include those changes in the file you distribute.
 
 For example, a package with its own TrueType font could contain:
 
@@ -96,6 +98,11 @@ The version 1 bundle contains a `rules` array. Each rule pairs a portable `desig
 
 ## Check the package as a recipient
 
-Use a clean user profile or a second tester so personal map rules and fonts cannot mask a missing file. Start a fresh drive after installing the bundle. Pick the duty, power the bus, and check the outward and return signs using auto-load. Try the manual map-load command too. If you target several bus families, inspect the smallest side or rear sign for clipped lettering and artwork. For a timetable preset, repeat the boarding check on its assigned trip with no HOF loaded. For a named preset, check how the same front page behaves on duty and in free drive. See [Passenger boarding](/next/player/custom-destination-displays/#passenger-boarding).
+Use a clean user profile or ask a second tester to install the package so personal map rules and fonts cannot mask a missing file. Start a fresh drive and check the following.
+
+- **Route selection.** Pick the duty, power the bus and check that the outward and return signs load automatically. Try **Load map custom display preset** too.
+- **Small signs.** Check the smallest side and rear outputs on each bus. For a [two-line rear sign](/next/player/custom-destination-displays/#add-a-line-below-the-rear-number), try the widest route number with the supporting line visible.
+- **Moving artwork.** Watch a [scrolling icon](/next/player/custom-destination-displays/#scroll-a-rail-icon-with-the-text) through a full repeat. Check that it stays with the right line and that the message still makes sense on a stationary flipdot sign.
+- **Passenger boarding.** Test a timetable preset on its assigned trip with **No HOF** selected. For a named preset, check [who boards](/next/player/custom-destination-displays/#passenger-boarding) both on duty and in free drive.
 
 If a specific vehicle fails discovery, collect the report from **Appearance > Discovery report** or the path in the unsupported-display message. The report identifies the loaded vehicle and fitted display. Keep it separate from the preset bundle.

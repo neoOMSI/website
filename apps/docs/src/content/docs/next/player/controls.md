@@ -258,6 +258,7 @@ not need, or reset the menu. **Done** closes it, and the order is kept.
 | **Change line, route or service** | Choose a line and tour to drive. |
 | **Cancel current trip, line or service** | Ends your current tour; you keep driving freely. |
 | **Set bus display** | Choose the destination shown on the bus. |
+| **Custom destination display** | [Edit lettering, images and scrolling](/next/player/custom-destination-displays/) on a supported bus. |
 | **Open navigator map** | Opens the full navigator map. |
 | **Route arrows** | Shows OMSI 2's route arrows on the road. |
 | **Side mirrors** | Opens the page for the [mirrors on screen](/next/player/options/#side-mirrors-on-screen). |

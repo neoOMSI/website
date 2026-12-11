@@ -11,6 +11,9 @@ How passengers choose their place in the bus, which doors they use and how they 
 described in the user guide under [Passenger seating](/next/player/user-guide/#passenger-seating) and
 [Passenger models and movement](/next/player/user-guide/#passenger-models-and-movement).
 
+If passengers ignore a bus with a custom sign, check [which service the game uses for boarding](/next/player/custom-destination-displays/#passenger-boarding).
+With a HOF loaded, the cab controller determines the service even if the sign shows a different destination.
+
 ## Choose the rule set
 
 **Options → OMSI parity → Passengers as in OMSI** selects the rules. It is off by default.

@@ -14,7 +14,7 @@ These pages describe the **0.4.0 release candidate (RC)**. Switch versions in th
 - [Player guide](/next/player/user-guide/): installation, controls, gameplay options, and mods.
 - [Controls](/next/player/controls/): all default keys, changing keys, controllers, head tracking, VR, and triple screens.
 - [Options and features](/next/player/options/): language, updates, driver profiles, weather sync, the map, and photography mode.
-- [Custom destination displays](/next/player/custom-destination-displays/) covers lettering, artwork, scrolling and driving without a HOF.
+- [Custom destination displays](/next/player/custom-destination-displays/) covers [two-line rear signs](/next/player/custom-destination-displays/#add-a-line-below-the-rear-number), [scrolling icons](/next/player/custom-destination-displays/#scroll-a-rail-icon-with-the-text) and [passenger boarding](/next/player/custom-destination-displays/#passenger-boarding).
 - [Passengers](/next/player/passengers/): how passengers choose stops, wait, and board.
 - [Multiplayer](/next/player/multiplayer/): host or join a session, downloads, chat, and voice chat.
 - [Command-line options](/next/player/command-line/): start options and environment variables.

@@ -1,6 +1,6 @@
 ---
 title: Custom destination displays
-description: Set up destination lettering, scrolling text, artwork and faults on a bus, and save the design for your next drive.
+description: Set up a two-line rear sign, scroll an icon with the text, save presets and check which service passengers will board.
 ---
 
 You can design the electronic destination signs fitted to your bus in single player and multiplayer. Supported buses include digital variants of the Digibus Mirage, MB C2 EN BVG, Citaro Facelift UK and MAN NL/NG. On edited V3D Enviro200 MMCs with a choice of EJ or Krüger equipment, the editor follows the fitted sign. The MB O305 with roller blinds uses its normal blind controls.
@@ -20,12 +20,16 @@ Some buses draw their native sign directly into a texture. You may see lettering
 
 ## Add a line below the rear number
 
-1. Under **Content**, select **Display output > Small rear atlas** and turn off **Link all outputs**. If a logo fills the sign, remove it under **Images & fonts** first.
-2. Set **Rear layout** to **Number + supporting text**. Enter **Supporting text** such as `via Central Station` and choose its font and alignment.
-3. Under **Route Number**, enter the number and choose its font. It stays fixed in roughly the top two thirds of the sign.
-4. Under **Animation**, adjust the scrolling speed and direction for the lower line. Choose **Overflowing lines** to keep short messages still, or **Stationary** to stop scrolling. Flipdots always keep the text still.
+For a fixed `402` above a scrolling `via Apsley Station`, look for **Small rear atlas** in **Display output**. This option depends on the sign fitted to the bus. If you have **Large rear atlas** instead, edit it like the front sign.
 
-Check the preview before choosing **Apply to bus**. A short sign may need a smaller font. Leave the supporting text empty to use the full height for the number, or switch back to **Number only** to keep the text for later.
+1. Under **Content**, select **Display output > Small rear atlas** and turn off **Link all outputs**. If a logo fills the sign, remove it under **Images & fonts** first.
+2. Set **Rear layout** to **Number + supporting text**. Enter `via Apsley Station` under **Supporting text**, then choose its font and alignment.
+3. Keep **Small rear atlas** selected. Under **Route Number**, enter `402`, choose its font and turn on **Centre Route Number** if you want it centred. The number stays fixed in roughly the top two thirds of the sign.
+4. Under **Animation**, set **Text scrolling** to **Scroll left** or **Scroll right**. Under **Scroll lines**, choose **Supporting text only** to move even a short message or **Overflowing lines** to move only text that is too wide. Choose **Stationary** under **Text scrolling** to stop it. Flipdots always keep the text still.
+
+Check the preview before choosing **Apply to bus**. On a short sign the lower line can take up to half the height to fit the letters. If the number gets clipped, try a smaller number font. Clear the supporting text to give the number the full height, or switch back to **Number only** to keep the text for later.
+
+The small rear sign can also show one logo in place of the number. Choose **Number only** before importing the logo. To go back to two lines, choose **Images & fonts > Remove selected image** first.
 
 ## Scrolling text and alternating pages
 
@@ -37,11 +41,13 @@ Open **Animation**, set **Text scrolling** to **Scroll left** or **Scroll right*
 
 ### Scroll a rail icon with the text
 
-1. Under **Content**, enter a destination and add `via Central Station` as the supporting text.
-2. Under **Images & fonts**, select an empty **Image slot**, import the rail icon and set **Image placement** to **After supporting text**.
-3. Under **Animation**, choose **Scroll left** and **Supporting text only**. The station name and icon now move together below the fixed destination.
+1. Select a full-size LED output such as **Front atlas**. Under **Content**, enter a destination and add `via Central Station` as the supporting text.
+2. Under **Images & fonts**, choose an empty **Image slot**, import the rail icon and set **Image placement** to **After supporting text**. The slot now says **Sized to text**.
+3. Under **Animation**, set **Text scrolling** to **Scroll left** and **Scroll lines** to **Supporting text only**. The station name and icon now move together below the fixed destination.
 
-You can put each image before or after either line. It keeps its proportions and automatically fits the lettering height. If you clear the line, the attached image disappears until you enter text again. Choose **Fixed position** to return the image to its previous position and size, then drag it as usual.
+You can put each image before or after either line. It keeps its proportions and fits the lettering height. The game measures the icon and text together, so adding a logo can make a previously stationary line scroll under **Overflowing lines**. If you clear the text, the attached icon disappears until you enter text again.
+
+To keep a company logo still while a rail icon moves, import the logo in another slot and leave its **Image placement** on **Fixed position**. You can drag and resize fixed images in the preview. Only full-size outputs let you attach images to text.
 
 ### Animation controls
 
@@ -139,18 +145,28 @@ Server presets are optional and load only when you choose one. You can still use
 
 ## Passenger boarding
 
+If you switch to **No HOF** while a custom sign is active, the game checks the sign against the timetable straight away. You don't have to apply it again. The game also checks the service when your duty moves to the next trip.
+
 ### Driving with a HOF
 
 Set the line and destination on the cab controller as usual. If you select **402 Wotton High Road**, passengers can board for the 402 even if the custom sign shows a personal message, a different destination or just a logo. Single and route presets change what people see on the sign. The controller keeps the service you selected, including when a preset loads automatically. If the controller is set to out of service, changing the lettering cannot open boarding.
 
 ### Driving without a HOF
 
-A **route preset** uses its selected timetable trip for boarding, even if the design contains only artwork. On duty, choose the direction you are driving.
+A **route preset** saved against a timetable trip uses that exact trip for boarding, even if the design contains only artwork. On duty, select the trip you are driving. A weekday preset and a Sunday preset can have identical lettering and still refer to different trips.
 
 For a **single preset**, put the route number and destination together on one front page. On duty, the game checks your current trip first. On Bowdenham V5, `421` and `Apsley Bus Station` select the regular 421 when you drive that duty and the Sunday variant when you drive the Sunday duty.
 
-In free drive, or if the lettering differs from your duty, the game checks the whole map timetable. One match selects that service. On Bowdenham V5, `402` and `Wotton High Road` select trip `402 AS-WHR`.
+In free drive, or if the lettering differs from your duty, the game checks the whole map timetable.
 
-If nothing matches and you have an active duty, passengers board for the trip you're driving. For example, you can show a personal message while driving the 402 and still pick up passengers for Wotton High Road. In free drive, a missing match gives you a boarding warning. If the map search finds several matches, choose the intended variant under **Route presets** when prompted. Keep the electrics on for boarding on buses with display power controls.
+| Timetable matches | Who can board? |
+| --- | --- |
+| One | In free drive, passengers for that service can board. On Bowdenham V5, `402` and `Wotton High Road` select `402 AS-WHR`. If you are on a different duty, correct the sign or change trips before picking up passengers. |
+| None | On duty, passengers board for your current trip. You can show a personal message and still pick up passengers for Wotton High Road. In free drive, you get a warning and nobody boards. |
+| Several | Boarding waits until you choose a trip. Open **Route presets > Choose route or draft**, select the intended timetable entry and choose **Apply to bus**. In free drive, this is how you distinguish the two 421 trips to Apsley Bus Station. |
+
+Keep the electrics on for boarding on buses with display power controls. The preset name, a logo or a destination written only on the supporting line cannot identify a service.
+
+## Report an unsupported display
 
 If the editor reports an unsupported display, note the exact bus variant and fitted sign, then use the discovery report path shown in the message. Include it when reporting the issue.
