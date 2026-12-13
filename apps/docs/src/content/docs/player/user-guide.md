@@ -27,7 +27,7 @@ search by name while filtering your favourite buses.
 
 ### Preheat the cabin
 
-*Added to the 0.4.x release branch after 0.4.0 Stable.*
+Available from 0.4.1 or 0.5.0, when released
 
 On a cold day, click **15°C** beside the favourites star in the start menu’s bus picker.
 If you’re already in game, open **Vehicle → Place a vehicle**, choose your bus and turn on
