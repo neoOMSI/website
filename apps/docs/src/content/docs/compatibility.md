@@ -11,6 +11,22 @@ neoOMSI requires an installed copy of OMSI 2. It does not include the game's con
 
 The compatibility target is OMSI 2.2.032. This covers the behavior visible through supported maps, vehicles, scripts, and input devices. neoOMSI-specific features are described as such in the relevant guide.
 
+## Detect neoOMSI in a vehicle script
+
+Add `isNeo` on its own line in a numeric varlist loaded by your vehicle. In neoOMSI
+0.4.0 and later, the game sets it to `1` before the vehicle’s `{init}` block runs.
+In OMSI 2, the declared variable starts at `0`. Leave it at that default in your
+scripts so the same vehicle can choose its behaviour in either simulator.
+
+```text
+(L.L.isNeo)
+{if}
+    ' neoOMSI behaviour
+{else}
+    ' OMSI 2 behaviour
+{endif}
+```
+
 ## How to check whether content works
 
 <span id="verification-workflow"></span>

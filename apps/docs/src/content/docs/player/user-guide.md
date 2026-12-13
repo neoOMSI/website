@@ -25,6 +25,18 @@ To show just your favourites, click the **Favourites only** star beside the map
 picker or bus search box. Click it again to show the full list. You can still
 search by name while filtering your favourite buses.
 
+### Preheat the cabin
+
+*Added to the 0.4.x release branch after 0.4.0 Stable.*
+
+On a cold day, click **15°C** beside the favourites star in the start menu’s bus picker.
+If you’re already in game, open **Vehicle → Place a vehicle**, choose your bus and turn on
+**Preheat cabin to 15°C** before placing it.
+
+Preheat is off by default. It warms the cabin once when the bus spawns. A cabin at 5°C
+starts at 15°C, and one already at 20°C stays at 20°C. During the drive, use the bus’s
+normal heating controls. Loading a saved situation keeps its recorded cabin temperature.
+
 ## Keybindings
 
 neoOMSI uses OMSI 2's key layout: it reads `Inputs/keyboard.cfg` from your OMSI 2
