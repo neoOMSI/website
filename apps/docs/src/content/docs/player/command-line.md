@@ -61,7 +61,7 @@ neoomsi --map maps/<map>/global.cfg --bus Vehicles/<bus>/<file>.bus --schedule -
 | `--plate <text>`    | Number plate, e.g. `--plate "B-AB 1234"`. Replaces the plate the vehicle or map would give it.                                                    |
 | `--number <number>` | Fleet number from the vehicle's `[number]` list, e.g. `--number 4711`. Default: the first entry. Unless `--plate` is given, it also picks the plate paired with that number. |
 | `--map-fleet`       | Take fleet number, plate and repaint from the map's `ailists.cfg` depot lines.                                                                    |
-| `--hof <name>`      | Depot (`.hof`) file for the vehicle. Default: the map's depot group.                                                                              |
+| `--hof <name>`      | Choose a depot (`.hof`) file for the vehicle. If omitted, the game picks one automatically. See [Default HOF for your bus](/player/options/#default-hof-for-your-bus). |
 | `--autostart`       | Put the bus into service at the start (the same as **Shift+U**).                                                                                  |
 
 ## World and view

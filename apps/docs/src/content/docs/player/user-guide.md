@@ -13,6 +13,8 @@ Use this guide to install neoOMSI, learn the controls, and find common gameplay 
 2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
 3. Select a map, vehicle and timetable duty in the start menu, then start driving.
 
+To choose which depot file your bus loads on a map, see [Default HOF for your bus](/player/options/#default-hof-for-your-bus).
+
 To set the lettering on your bus or load a saved sign for a timetable duty, see [Custom destination displays](/player/custom-destination-displays/).
 
 ### Favourite buses and maps

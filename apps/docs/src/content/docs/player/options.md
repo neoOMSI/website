@@ -227,6 +227,23 @@ from your OMSI 2 installation. The organiser scans the `Vehicles` folders, sugge
 maps each HOF belongs to, and copies the reviewed files into neoOMSI's library. You can
 import files from several buses and maps in one batch.
 
+#### Default HOF for your bus
+
+Available from 0.4.1 or 0.5.0, when released
+
+Leave **Depot file** on **Automatic** when choosing a bus. neoOMSI looks for a HOF assigned
+to that bus variant on the map, then one assigned to its vehicle folder. If neither has an
+assignment, it checks which files suit the bus's destination display. For example, the IBIS
+and MasterSwitch versions of the V3D E200 can use different HOFs on Bowdenham V5.
+
+If there's one recommendation, neoOMSI loads it. If several files match equally well,
+you can pick one yourself. Leaving it on **Automatic** uses the usual depot lookup in that case.
+
+To set your own default, open **All HOF files** and select the file you want to use.
+neoOMSI remembers your choice for that bus variant on that map and gives it priority
+the next time you spawn. Choose another file to change it. If the saved file is removed,
+neoOMSI goes back to its recommendations.
+
 #### Scan and assign HOFs
 
 1. Select **Scan OMSI 2** to find HOF files in your OMSI 2 vehicle folders.
