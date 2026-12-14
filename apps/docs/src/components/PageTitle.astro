@@ -53,11 +53,12 @@ const { hasStableEquivalent, stableHref } = versionLabel
 
 <script>
   const stableHref = document.querySelector<HTMLElement>('[data-stable-href]')?.dataset.stableHref;
-  if (stableHref) {
-    // Stable is the first option in both the desktop and mobile version selectors.
-    for (const option of document.querySelectorAll<HTMLOptionElement>('starlight-version-select option:first-child')) {
-      option.value = stableHref;
-    }
+  // Starlight always renders the default version first. Keep Stable as the landing page.
+  for (const select of document.querySelectorAll<HTMLSelectElement>('starlight-version-select select')) {
+    const stable = select.querySelector<HTMLOptionElement>('option:not([value^="/v0-"])');
+    const nightly = select.querySelector<HTMLOptionElement>('option[value^="/v0-5/"]');
+    if (stable && stableHref) stable.value = stableHref;
+    if (nightly) select.prepend(nightly);
   }
 </script>
 
