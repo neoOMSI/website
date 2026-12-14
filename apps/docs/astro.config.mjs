@@ -28,7 +28,10 @@ export default defineConfig({
       plugins: [
         starlightVersions({
           current: { label: '0.4.0 Stable', redirect: 'same-page' },
-          versions: [{ slug: 'v0-3', label: '0.3.0 (archive)', redirect: 'root' }],
+          versions: [
+            { slug: 'v0-5', label: '0.5.0 Nightly', redirect: 'same-page' },
+            { slug: 'v0-3', label: '0.3.0 (archive)', redirect: 'root' },
+          ],
         }),
       ],
       sidebar: [

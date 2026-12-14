@@ -4,15 +4,22 @@ export function normalizeDocId(id: string): string {
   return id === 'index' ? '' : id.replace(/\/index$/, '');
 }
 
-export function isArchivedDoc(normalizedId: string): boolean {
-  return normalizedId === 'v0-3' || normalizedId.startsWith('v0-3/');
+export function docVersion(id: string) {
+  switch (normalizeDocId(id).split('/')[0]) {
+    case 'v0-5':
+      return { prefix: '/v0-5', label: '0.5.0 Nightly' };
+    case 'v0-3':
+      return { prefix: '/v0-3', label: '0.3.0 archive' };
+    default:
+      return { prefix: '', label: undefined };
+  }
 }
 
 export async function resolveStableEquivalent(normalizedId: string): Promise<{
   hasStableEquivalent: boolean;
   stableHref: string;
 }> {
-  const stableId = normalizedId === 'v0-3' ? '' : normalizedId.slice('v0-3/'.length);
+  const stableId = normalizedId.split('/').slice(1).join('/');
   const docs = await getCollection('docs');
   const hasStableEquivalent = docs.some(
     (doc) => normalizeDocId(doc.id) === stableId,

@@ -1,15 +1,15 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/PageTitle.astro';
-import { isArchivedDoc, normalizeDocId, resolveStableEquivalent } from '../lib/version';
+import { docVersion, normalizeDocId, resolveStableEquivalent } from '../lib/version';
 
 const { entry } = Astro.locals.starlightRoute;
 const { title } = entry.data;
 const normalizedId = normalizeDocId(entry.id);
-const isArchived = isArchivedDoc(normalizedId);
+const { label: versionLabel } = docVersion(normalizedId);
 const titleParts = title.includes('neoOMSI') ? title.split(/(neoOMSI)/g) : null;
 
-const { hasStableEquivalent, stableHref } = isArchived
+const { hasStableEquivalent, stableHref } = versionLabel
   ? await resolveStableEquivalent(normalizedId)
   : { hasStableEquivalent: true, stableHref: '/' };
 ---
@@ -32,11 +32,11 @@ const { hasStableEquivalent, stableHref } = isArchived
   )
 }
 {
-  isArchived && (
+  versionLabel && (
     <aside class="neo-version-notice" data-stable-href={stableHref} aria-label="Documentation version">
       <Icon name="warning" size="1em" />
       <span>
-        <strong>0.3.0 archive.</strong>{' '}
+        <strong>{versionLabel}.</strong>{' '}
         {hasStableEquivalent ? (
           <>
             Switch to <a href={stableHref}>0.4.0 Stable</a>.

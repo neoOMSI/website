@@ -1,10 +1,10 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { isArchivedDoc, normalizeDocId } from '../lib/version';
+import { docVersion } from '../lib/version';
 
 const { entry } = Astro.locals.starlightRoute;
-const isArchived = isArchivedDoc(normalizeDocId(entry.id));
-const compatibilityHref = isArchived ? '/v0-3/compatibility/' : '/compatibility/';
+const { prefix } = docVersion(entry.id);
+const compatibilityHref = prefix + '/compatibility/';
 ---
 
 <Default><slot /></Default>

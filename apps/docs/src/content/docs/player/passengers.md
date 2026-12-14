@@ -14,6 +14,8 @@ described in the user guide under [Passenger seating](/player/user-guide/#passen
 If passengers ignore a bus with a custom sign, check [which service the game uses for boarding](/player/custom-destination-displays/#passenger-boarding).
 With a HOF loaded, the cab controller determines the service even if the sign shows a different destination.
 
+Playing **0.5.0 Nightly**? See [Wheelchair users and passengers with prams](/v0-5/player/passengers/#wheelchair-users-and-passengers-with-prams).
+
 ## Choose the rule set
 
 **Options → OMSI parity → Passengers as in OMSI** selects the rules. It is off by default.
