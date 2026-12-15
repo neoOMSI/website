@@ -443,5 +443,11 @@ The panels offer:
   aspect ratio**, **Hide your driver**, and **Traffic visibility** (**Hide normal traffic
   (keep buses)** or **Hide all traffic, including buses**).
 
-Photos are saved as PNG files in the `Screenshots` folder of the content folder. Leaving
-photography mode restores the scene.
+Photos and screenshots are saved as PNG files. On Windows, open **Pictures** in
+File Explorer and look for the **neoOMSI** folder. The game creates this folder
+on your first capture, even if Pictures is in OneDrive or on another drive.
+Older screenshots stay in their original location.
+
+On other platforms, photos are saved in the `Screenshots` folder inside your content folder.
+
+Leaving photography mode restores the scene.

@@ -220,9 +220,15 @@ moves five times faster and the arrow keys turn the camera.
 | Object editor (`toggle_editor`) | `Shift + Ctrl + E` |
 | **Exit game** | `Ctrl + Q` |
 
-A LAN session cannot be paused. Screenshots are saved as PNG files in the `Screenshots`
-folder of the content folder. `F12` is also OMSI's **Pushchair switch**: on a bus that has
-one, both happen. Move one of them in the **Key bindings** list if that bothers you.
+A LAN session cannot be paused.
+
+On Windows, open **Pictures** in File Explorer and look for the **neoOMSI** folder.
+Both screenshot shortcuts and Photography mode save PNG files there, even if you keep
+Pictures in OneDrive or on another drive. On other platforms, look in the `Screenshots`
+folder inside your content folder.
+
+`F12` also operates OMSI's **Pushchair switch** on buses that have one. To avoid
+triggering both actions, change either shortcut in **Key bindings**.
 
 There is no key for photography mode: open it from the in-game menu (`Esc`) with
 **Photography mode**. See [Photography mode](/player/options/#photography-mode).
