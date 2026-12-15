@@ -24,7 +24,7 @@ that appears when you turn it on.
 | Setting | Default | How often to expect someone |
 | --- | --- | --- |
 | **Wheelchair passenger chance** | 20% | Each eligible passenger waiting for your service has a one in five chance of using a wheelchair. Your bus needs a working ramp. |
-| **Stroller passenger chance** | 10% | Each eligible adult who starts waiting has a one in ten chance of bringing a pram. |
+| **Stroller passenger chance** | 20% | Each eligible adult who starts waiting has a one in five chance of bringing a pram. |
 
 When a wheelchair user appears, the game waits **five minutes** before checking for another.
 Prams have their own **five-minute** pause, so both can appear at the same stop.

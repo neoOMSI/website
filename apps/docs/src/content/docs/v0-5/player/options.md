@@ -85,7 +85,7 @@ for what to do at a stop.
 | **Wheelchair Passengers** | Wheelchair users can board and leave your bus using its ramp | `wheelchair` | on |
 | **Wheelchair passenger chance** | Chance per eligible waiting passenger. Five-minute pause after a wheelchair user appears | `wheelchair_chance` | `0.2` (20%) |
 | **Stroller Passengers** | Adults with prams or pushchairs can board when a suitable bay is free | `stroller` | on |
-| **Stroller passenger chance** | Chance per eligible new waiting adult. Five-minute pause after a pram appears | `stroller_chance` | `0.1` (10%) |
+| **Stroller passenger chance** | Chance per eligible new waiting adult. Five-minute pause after a pram appears | `stroller_chance` | `0.2` (20%) |
 | **Procedural passenger animation** | Enables procedural poses and allows new stroller passengers to appear | `ik` | on |
 | **Passenger simulation distance** | How far stops and running services carry passenger demand: **Short (450 m)**, **Medium (900 m)**, **Long (1,800 m)** or **Whole map**. *Whole map* tracks distant demand without loading scenery | `simulation_distance` | `medium` |
 | **Passengers hail buses** | Passengers near the kerb turn towards a suitable bus and hold an arm out until they board or the bus passes | `hail_buses` | on |
