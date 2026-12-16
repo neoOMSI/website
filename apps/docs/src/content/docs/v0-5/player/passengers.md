@@ -16,6 +16,8 @@ With a HOF loaded, the cab controller determines the service even if the sign sh
 
 ## Wheelchair users and passengers with prams
 
+Making a bus? See [how to set up bays, ramps and request buttons](/v0-5/creators/wheelchairs-and-strollers/).
+
 Open **Options → Gameplay → Passengers** in the start menu or press `Esc` during a drive.
 **Wheelchair Passengers** and **Stroller Passengers** are both on by default.
 The game calls prams and pushchairs **strollers**. Each switch has its own chance slider

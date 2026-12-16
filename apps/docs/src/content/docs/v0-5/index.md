@@ -24,6 +24,7 @@ New to Nightly? Learn how to [pick up wheelchair users and passengers with prams
 - [Linux controller axes](/v0-5/player/linux-controller-axes/): wheel, pedal, and gamepad axis settings.
 - [Dedicated server](/v0-5/server/): run a headless server and configure multiplayer.
 - [Distribute destination display presets](/v0-5/creators/destination-display-presets/) covers route matching, map bundles and font dependencies.
+- [Wheelchairs and strollers](/v0-5/creators/wheelchairs-and-strollers/) shows bus creators how to set up bays, ramps, passenger paths and request buttons.
 - [Map Creators](/v0-5/creators/map-creators/) covers assigning AI bus drivers by depot.
 - [HTML textures](/v0-5/creators/html-textures/): create a vehicle or scenery dashboard in HTML, CSS, and JavaScript.
 - [Trolleybuses](/v0-5/creators/trolleybuses/): configure TrolleyGrid buses, wires, and switches.
