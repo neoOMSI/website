@@ -13,6 +13,7 @@ New to Nightly? Learn how to [pick up wheelchair users and passengers with prams
 
 ## Choose a guide
 
+- [System requirements](/v0-5/player/system-requirements/) lists minimum and recommended PC hardware, supported platforms and performance tips.
 - [Player guide](/v0-5/player/user-guide/): installation, controls, gameplay options, and mods.
 - [Controls](/v0-5/player/controls/): all default keys, changing keys, controllers, head tracking, VR, and triple screens.
 - [Options and features](/v0-5/player/options/): language, updates, driver profiles, weather sync, the map, and photography mode.

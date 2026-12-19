@@ -3,7 +3,7 @@ title: Installer guide
 description: Install, update, repair, or uninstall neoOMSI and find the installer log on Windows, macOS, and Linux.
 ---
 
-You need OMSI 2 installed before you start. neoOMSI uses its maps, buses and other assets. These steps apply to installer **1.1.0** and later.
+Check the [system requirements](/v0-5/player/system-requirements/) and make sure you have OMSI 2 installed. neoOMSI uses its maps, buses and other assets. These steps apply to installer **1.1.0** and later.
 
 ## Fresh install
 

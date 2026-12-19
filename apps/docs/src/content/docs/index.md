@@ -11,6 +11,7 @@ These pages cover **neoOMSI 0.4.0 Stable**. You can also read the [0.5.0 Nightly
 
 ## Choose a guide
 
+- [System requirements](/player/system-requirements/) lists minimum and recommended PC hardware, supported platforms and performance tips.
 - [Player guide](/player/user-guide/): installation, controls, gameplay options, and mods.
 - [Controls](/player/controls/): all default keys, changing keys, controllers, head tracking, VR, and triple screens.
 - [Options and features](/player/options/): language, updates, driver profiles, weather sync, the map, and photography mode.

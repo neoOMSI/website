@@ -3,7 +3,7 @@ title: "User guide"
 description: "Install neoOMSI, learn the default controls, tune graphics and upscaling, and manage mods."
 ---
 
-Use this guide to install neoOMSI, learn the controls, and find common gameplay options.
+Before installing neoOMSI, check the [system requirements](/player/system-requirements/) for your PC and the suggested graphics settings.
 
 > **Requirement:** neoOMSI needs an existing OMSI 2 installation. It does not include copyrighted game content. On first launch, select the folder containing `maps` and `Vehicles`.
 
