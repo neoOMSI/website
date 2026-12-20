@@ -14,7 +14,7 @@ Use these desktop specifications as a guide for **neoOMSI 0.4.0 Stable** on a si
 | **Performance target** | 30 FPS at 1080p, Low | 60 FPS at 1080p, High |
 | **Operating system** | Windows 10 64-bit | Windows 11 64-bit |
 | **Processor** | Intel Core i5-10400 or AMD Ryzen 5 3600 | Intel Core i5-14400F or AMD Ryzen 5 7600X |
-| **Memory (RAM)** | 16 GB | 32 GB |
+| **Memory (RAM)** | 8 GB (estimated) | 16 GB |
 | **Graphics card** | NVIDIA GeForce GTX 1650 or AMD Radeon RX 5500 XT | NVIDIA GeForce RTX 5060 Ti or AMD Radeon RX 9060 XT |
 | **Video memory (VRAM)** | 4 GB | 8 GB or more |
 | **Graphics API** | DirectX 12 or Vulkan | DirectX 12 or Vulkan |
