@@ -4,6 +4,7 @@ export const BASE = "/";
 export const GITHUB_RELEASES_URL = `https://github.com/${REPO}/releases`;
 
 export type DocKey =
+  | "SYSTEM_REQUIREMENTS"
   | "USER_GUIDE"
   | "INSTALLER"
   | "LINUX_CONTROLLER_AXES"

@@ -269,6 +269,12 @@ export default function DownloadApp() {
             <span>Choose your installer</span>
           </a>
         )}
+        <a
+          href={docPath("SYSTEM_REQUIREMENTS")}
+          class="text-sm text-muted underline underline-offset-4 transition-colors hover:text-heading"
+        >
+          System requirements
+        </a>
       </div>
 
       <section
@@ -298,6 +304,11 @@ export default function DownloadApp() {
         </div>
 
         <div class="mt-5 max-w-[54em] space-y-3 text-[15.5px] leading-relaxed text-muted">
+          <p>
+            Check the{" "}
+            <a href={docPath("SYSTEM_REQUIREMENTS")} class="link">system requirements</a>{" "}
+            for minimum and recommended specs, plus tips to improve performance.
+          </p>
           <p>
             See the{" "}
             <a href={docPath("INSTALLER")} class="link">installer guide</a>{" "}

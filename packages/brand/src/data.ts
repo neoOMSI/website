@@ -23,6 +23,12 @@ export const DOCS: DocEntry[] = [
     source: "installer.md",
   },
   {
+    file: "SYSTEM_REQUIREMENTS",
+    path: "/player/system-requirements/",
+    title: "System requirements",
+    source: "player/system-requirements.md",
+  },
+  {
     file: "USER_GUIDE",
     path: "/player/user-guide/",
     title: "User guide",
