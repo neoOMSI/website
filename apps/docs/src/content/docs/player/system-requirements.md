@@ -34,11 +34,35 @@ Choose the [installer](/installer/) for your operating system and processor. Ins
 
 ## Getting a steadier frame rate
 
-Start with **Options → Graphics → Quality preset**. Change one setting at a time and drive the same section of your route in the same weather to compare.
+Start with **Options → Graphics → Quality preset**. Try **Medium** for a balance of detail and performance, or **Low** if you have 4 GB of video memory. Choose the preset before fine-tuning individual settings.
 
-- **On a 4 GB graphics card**, try **Low**. When neoOMSI detects 4 GB of dedicated video memory, it automatically disables ambient occlusion (SSAO), limits MSAA to 2× and caps shadow maps at 2048 pixels.
-- **If busy junctions slow the game down**, lower **View distance** and **Object distance** to reduce the number of objects the processor has to handle.
-- **If lowering the resolution helps**, try [DLSS or FSR](/player/user-guide/#upscaling-dlss-and-fsr) or reduce **Render scale**. DLSS needs a GeForce RTX card. FSR works on a wider range of cards.
-- **If you want a steady 30 FPS**, set **Minimum frame rate** to **30 fps** so the game knows when to reduce detail. Use **Frame limit** to cap the frame rate.
+Turn on **Show FPS** under **Graphics → Display**. Drive the same stretch of road in the same bus, camera view and weather. Change one setting at a time and check the spot where the frame rate usually drops.
+
+### Which settings should I lower first?
+
+Look under **Graphics** and **Advanced Graphics** for these settings unless the table gives another location.
+
+| When FPS drops | What to try | What changes |
+| :--- | :--- | :--- |
+| In the cab, especially with several mirrors visible | Set **Mirror refresh** to **Economy**. With **Upgraded Mirrors**, try **Target mirror refresh** at **20 fps**. | Each mirror draws another view of the road. Less frequent updates save work, but movement in the mirrors looks less smooth. |
+| In built-up areas | Try **Object distance** at **750 m** and **Small objects** at **Fewer (faster)**. If needed, lower **View distance** from **900 m** to **600 m**. | The game draws less scenery. You may see buildings and signs appear closer to the bus. |
+| At busy junctions | Under **Options → Gameplay → AI Traffic**, try **Unscheduled traffic** at **75%**. | This reduces background traffic without changing the limit on timetabled buses. |
+| On sunny routes | Lower **Sun shadow quality** to **Medium** before turning off **Sun shadows**. | Shadows cover less distance and update less often. |
+| At night | Try **Lighting quality** at **Medium**, then turn off **Lamp shadows** if needed. | Distant lamps stop lighting the road sooner. With shadows off, street lamps and headlights still light the road. |
+| In rain | Set **Puddle reflections** to **Street only**, then **Off** if needed. | *Street only* leaves your bus out of the reflection. *Off* keeps just the sky. |
+
+### If FPS is low everywhere
+
+Try [DLSS or FSR](/player/user-guide/#upscaling-dlss-and-fsr) on **Quality**, then **Balanced**. DLSS needs a GeForce RTX card. FSR works on a wider range of cards. If neither is available, choose **Render scale (previous)** under **Upscaling** and try **85%** render scale. Lower settings draw fewer pixels but can make dashboard text and distant signs harder to read.
+
+Without DLSS or FSR, try reducing **Anti-aliasing (MSAA)** from **4×** or **8×** to **2×** to save video memory. For a lighter option, switch MSAA off and set **Post anti-aliasing** to **FXAA**. Fine details may look softer.
+
+If you’re below your frame limit and lowering the resolution barely changes FPS, restore the sharper picture and try the mirror, scenery and traffic settings above.
+
+On **4 GB graphics cards**, neoOMSI already disables ambient occlusion (SSAO), limits MSAA to 2× and caps shadow maps at 2048 pixels.
+
+### Keeping the frame rate steady
+
+If you can hold **30 FPS** but struggle to reach **60 FPS**, try setting both **Frame limit** and **Minimum frame rate** to **30 fps** under **Graphics → Display**. **Frame limit** caps FPS. **Minimum frame rate** tells neoOMSI when to reduce detail automatically.
 
 See [Graphics and frame rate](/player/user-guide/#graphics-and-frame-rate) for more settings or [how to report low frame rates](/player/troubleshooting/#reporting-low-frame-rates) if the issue persists.
