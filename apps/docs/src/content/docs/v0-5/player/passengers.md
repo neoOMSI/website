@@ -25,11 +25,12 @@ that appears when you turn it on.
 
 | Setting | Default | How often to expect someone |
 | --- | --- | --- |
-| **Wheelchair passenger chance** | 20% | About one trip in five on a suitable bus. After the passenger gets off, the game checks the chance again for a later stop on the same trip. |
-| **Stroller passenger chance** | 10% | Each eligible adult who starts waiting has a one in ten chance of bringing a pram. After one appears, there’s a ten-minute pause before another can appear. |
+| **Wheelchair passenger chance** | 20% | Each eligible passenger waiting for your service has a one in five chance of using a wheelchair. Your bus needs a working ramp. |
+| **Stroller passenger chance** | 20% | Each eligible adult who starts waiting has a one in five chance of bringing a pram. |
 
-A higher stroller chance also shortens the pause. At **20%** it lasts five minutes.
-At **100%** the next eligible adult brings a pram, then the game waits one minute.
+When a wheelchair user appears, the game waits **five minutes** before checking for another.
+Prams have their own **five-minute** pause, so both can appear at the same stop.
+Changing a slider changes the chance only. Even at **100%**, the pause still applies.
 Setting either slider to **0%** stops new passengers of that type appearing.
 See [Passenger options](/v0-5/player/options/#passengers) for the settings file keys.
 
