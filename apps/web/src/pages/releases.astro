@@ -2,37 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/pages/PageHeader.astro";
 import ReleasesApp from "../components/pages/ReleasesApp";
-import Icon from "../components/Icon";
-import { REPO } from "@neoomsi/brand";
-import { url } from "../lib/routes";
+import hero from "../assets/shots/hero.webp";
 
 export const prerender = true;
 ---
 
 <BaseLayout path="/releases">
-  <PageHeader title="Releases & changelog">
-    Published neoOMSI releases, release candidates, and nightly changelogs.
-    <a
-      slot="actions"
-      href={url("/download/")}
-      class="btn gap-2 text-sm"
-    >
-      <Icon name="download" size={16} />
-      <span>Get the installer</span>
-    </a>
-    <a
-      slot="actions"
-      href={`https://github.com/${REPO}/releases`}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-quiet gap-2 text-sm"
-    >
-      <Icon name="open_in_new" size={16} />
-      <span>View on GitHub</span>
-    </a>
+  <PageHeader title="Releases" image={hero}>
+    What changed in each version of neoOMSI.
   </PageHeader>
 
-  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24">
+  <section class="wrap pb-26">
     <ReleasesApp client:load />
   </section>
 </BaseLayout>

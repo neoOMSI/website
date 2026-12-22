@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { BrandText } from "../components/BrandText";
 import PageHeader from "../components/pages/PageHeader.astro";
 import Icon from "../components/Icon";
-import { FaqAccordion } from "../components/pages/FaqAccordion";
+import FaqList from "../components/pages/FaqList.astro";
 import { OPENOMSI, OPENOMSI_FAQ } from "@neoomsi/brand";
 import { docPath, url } from "../lib/routes";
 
@@ -88,7 +88,7 @@ const comparisonRows = [
     </Fragment>
   </PageHeader>
 
-  <div class="wrap pt-2 pb-20 md:pt-4 md:pb-24 space-y-16">
+  <div class="wrap pb-26 space-y-16">
     <section aria-label="Which engine fits best" class="grid gap-6 md:grid-cols-2">
       <article class="card relative overflow-hidden p-6 sm:p-7 space-y-4">
         <div
@@ -218,7 +218,7 @@ const comparisonRows = [
       <h2 id="openomsi-faq-heading" class="section-title font-semibold text-heading">
         Common questions
       </h2>
-      <FaqAccordion list={OPENOMSI_FAQ} level={3} client:load />
+      <FaqList list={OPENOMSI_FAQ} open={0} />
     </section>
   </div>
 </BaseLayout>

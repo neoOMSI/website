@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import DocsArticle from "../../components/docs/DocsArticle.astro";
+import DocsHome from "../../components/docs/DocsHome.astro";
+import { DOC_VERSIONS, type DocVersion } from "../../lib/docs";
+
+export const prerender = true;
+
+interface Props {
+  ids: string[];
+  entry?: CollectionEntry<"docs">;
+  version?: DocVersion;
+}
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection("docs");
+  const ids = entries.map((entry) => entry.id);
+  return [
+    ...DOC_VERSIONS.map((version) => ({
+      params: { slug: version.id || undefined },
+      props: { ids, version },
+    })),
+    ...entries.map((entry) => ({
+      params: { slug: entry.id },
+      props: { ids, entry },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+const { ids, entry, version } = Astro.props as Props;
+---
+
+{version && <DocsHome version={version} ids={ids} />}
+{entry && <DocsArticle entry={entry} ids={ids} />}

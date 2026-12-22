@@ -1,0 +1,135 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Icon from "../components/Icon";
+import LegalToc from "../components/pages/LegalToc.astro";
+import { url } from "../lib/routes";
+
+interface Props {
+  path: string;
+  title: string;
+  updated: string;
+  en: string;
+  de: string;
+  translated?: boolean;
+}
+
+const { path, title, updated, en, de, translated = false } = Astro.props;
+
+const PAGES = [
+  { label: "Imprint", href: url("/imprint/") },
+  { label: "Privacy policy", href: url("/privacy/") },
+  { label: "Terms of service", href: url("/terms/") },
+  { label: "Telemetry privacy", href: url("/privacy/telemetry/") },
+];
+---
+
+<BaseLayout path={path}>
+  <div
+    class="mx-auto flex w-full max-w-[1440px] items-start gap-14 px-5 sm:px-8 lg:px-14"
+  >
+    <nav
+      aria-label="Legal pages"
+      class="sticky top-16 -ml-3.5 hidden w-56 shrink-0 flex-col gap-0.5 pt-15 pb-16 lg:flex"
+    >
+      {
+        PAGES.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={label === title ? "page" : undefined}
+            class:list={[
+              "flex min-h-10 items-center rounded-md px-3.5 text-[15px] font-medium transition-colors",
+              label === title
+                ? "bg-accent/12 text-accent-hot"
+                : "hover:bg-white/6 hover:text-white",
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="min-w-0 flex-1 pt-8 pb-26 lg:pt-14">
+      <nav aria-label="Legal pages" class="-mx-3.5 mb-7 lg:hidden">
+        {
+          PAGES.map(({ label, href }) => (
+            <a
+              href={href}
+              aria-current={label === title ? "page" : undefined}
+              class:list={[
+                "flex min-h-10 items-center rounded-md px-3.5 text-[15px] font-medium",
+                label === title && "bg-accent/12 text-accent-hot",
+              ]}
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <h1
+        class="text-[clamp(2.125rem,3.6vw,3.125rem)] leading-[1.1] tracking-[-0.025em] text-white"
+      >
+        {title}
+      </h1>
+      <div class="title-bar"></div>
+      <p class="mb-7 text-[15px] text-muted">Last updated: {updated}</p>
+      <div class="pills mb-9" role="group" aria-label="Language">
+        <button type="button" class="pill" data-legal="en" aria-pressed="true">
+          English
+        </button>
+        <button type="button" class="pill" data-legal="de" aria-pressed="false">
+          Deutsch
+        </button>
+      </div>
+      {
+        translated && (
+          <p
+            class="mb-9 flex w-fit items-center gap-3 rounded-lg bg-accent/10 px-4.5 py-3 text-heading [&[hidden]]:hidden"
+            lang="en"
+            data-legal-text
+          >
+            <Icon name="info" size={20} className="text-accent" />
+            This is a translation. The German version applies.
+          </p>
+        )
+      }
+
+      <article class="doc wrap-anywhere" lang="en" data-legal-text set:html={en} />
+      <article class="doc wrap-anywhere" lang="de" data-legal-text hidden set:html={de} />
+    </div>
+
+    <nav
+      aria-label="On this page"
+      class="scroll-quiet sticky top-16 hidden max-h-[calc(100vh-4rem)] w-55 shrink-0 overflow-y-auto py-17 xl:block"
+    >
+      <div lang="en" data-legal-text><LegalToc html={en} /></div>
+      <div lang="de" data-legal-text hidden>
+        <LegalToc html={de} label="Auf dieser Seite" />
+      </div>
+    </nav>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLElement>("[data-legal]");
+  const texts = document.querySelectorAll<HTMLElement>("[data-legal-text]");
+
+  const show = (lang?: string) => {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.legal === lang));
+    }
+    for (const text of texts) text.hidden = text.lang !== lang;
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => show(button.dataset.legal));
+  }
+
+  const target = document.getElementById(location.hash.slice(1));
+  const text = target?.closest<HTMLElement>("[data-legal-text]");
+  if (target && text?.hidden) {
+    show(text.lang);
+    target.scrollIntoView();
+  }
+</script>

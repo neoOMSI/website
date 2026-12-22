@@ -1,7 +1,6 @@
-import { DISCORD, DOCS, DOCS_SITE, REPO, SITE } from "@neoomsi/brand";
+import { DISCORD, DOCS, SITE } from "@neoomsi/brand";
 
 export const BASE = "/";
-export const GITHUB_RELEASES_URL = `https://github.com/${REPO}/releases`;
 
 export type DocKey =
   | "SYSTEM_REQUIREMENTS"
@@ -36,7 +35,7 @@ export function isActiveRoute(currentPath: string, route?: string): boolean {
 export function docPath(file: DocKey): string {
   const doc = DOCS.find((d) => d.file === file);
   if (!doc) throw new Error(`Unknown documentation key: ${file}`);
-  return `${DOCS_SITE}${doc.path}`;
+  return url(`/docs${doc.path}`);
 }
 
 export interface NavItem {
@@ -47,10 +46,11 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Docs", href: docPath("USER_GUIDE") },
+  { label: "Home", href: url("/"), route: "/" },
+  { label: "Download", href: url("/download/"), route: "/download" },
   { label: "FAQ", href: url("/faq/"), route: "/faq" },
+  { label: "Docs", href: url("/docs/"), route: "/docs" },
   { label: "Releases", href: url("/releases/"), route: "/releases" },
   { label: "Issues", href: url("/issues/"), route: "/issues" },
-  { label: "GitHub", href: `https://github.com/${REPO}`, external: true },
   { label: "Discord", href: DISCORD, external: true },
 ];

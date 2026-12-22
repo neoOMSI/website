@@ -33,32 +33,9 @@ jobs:
           pnpm run build
           pnpm run dry-run:all
 
-  deploy-docs:
-    name: Deploy documentation
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-slim
-    environment:
-      name: docs
-      url: https://docs.neoomsi.com/
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install and deploy docs
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm --filter @neoomsi/docs run deploy
-
   deploy:
     name: Deploy website and telemetry
     if: github.event_name != 'pull_request'
-    needs: deploy-docs
     runs-on: ubuntu-slim
     environment:
       name: website

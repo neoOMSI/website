@@ -1,0 +1,53 @@
+---
+import { docPath } from "../../lib/routes";
+
+const ROWS = [
+  ["Target", "30 FPS at 1080p, Low", "60 FPS at 1080p, High"],
+  ["System", "Windows 10 64-bit", "Windows 11 64-bit"],
+  [
+    "Processor",
+    "Intel Core i5-10400 or AMD Ryzen 5 3600",
+    "Intel Core i5-14400F or AMD Ryzen 5 7600X",
+  ],
+  ["Memory", "8\u00a0GB (estimated)", "16\u00a0GB"],
+  [
+    "Graphics card",
+    "NVIDIA GeForce GTX 1650 or AMD Radeon RX 5500 XT",
+    "NVIDIA GeForce RTX 5060 Ti or AMD Radeon RX 9060 XT",
+  ],
+  ["Video memory", "4\u00a0GB", "8\u00a0GB or more"],
+  ["Free SSD space", "5\u00a0GB", "10\u00a0GB"],
+];
+---
+
+<section aria-labelledby="system-requirements" class="pt-22">
+  <h2 id="system-requirements" class="title">System requirements</h2>
+  <div class="title-bar"></div>
+  <p class="max-w-[600px]">
+    Windows PC specs for a single screen. The{" "}
+    <a href={docPath("SYSTEM_REQUIREMENTS")} class="link">requirements guide</a>{" "}
+    covers other platforms and tips for a steadier frame rate.
+  </p>
+  <div class="mt-7 overflow-x-auto">
+    <table class="data-table min-w-[680px]">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[22%]">Component</th>
+          <th scope="col" class="w-[39%]">Minimum</th>
+          <th scope="col" class="is-ours w-[39%]">Recommended</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ROWS.map(([component, minimum, recommended]) => (
+            <tr>
+              <th scope="row">{component}</th>
+              <td>{minimum}</td>
+              <td class="is-ours">{recommended}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

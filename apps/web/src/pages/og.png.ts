@@ -38,7 +38,7 @@ export const GET: APIRoute = async () => {
   const left = Math.round((width - markWidth - gap - wordmarkWidth) / 2);
 
   const output = await sharp({
-    create: { width, height, channels: 3, background: "#171614" },
+    create: { width, height, channels: 3, background: "#121214" },
   })
     .composite([
       { input: mark, left, top: Math.round((height - markHeight) / 2) },

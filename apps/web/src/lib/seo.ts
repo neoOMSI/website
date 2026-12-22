@@ -109,6 +109,12 @@ const STATIC: Record<string, Omit<Meta, "path">> = {
       "Open and closed neoOMSI bug reports and feature requests, tracked on GitHub. See current issues or report a problem with a map, bus, or mod.",
     schema: [crumbs(["Issues", "/issues/"])],
   },
+  "/docs": {
+    title: "neoOMSI documentation",
+    description:
+      "Guides for playing neoOMSI, hosting multiplayer sessions, and creating content.",
+    schema: [crumbs(["Docs", "/docs/"])],
+  },
   "/faq": {
     title: "neoOMSI FAQ: compatibility, installation, and supported systems",
     description:
@@ -124,6 +130,26 @@ const STATIC: Record<string, Omit<Meta, "path">> = {
       faqPage(OPENOMSI_FAQ),
       crumbs(["neoOMSI and openOMSI", "/openomsi/"]),
     ],
+  },
+  "/imprint": {
+    title: "Imprint | neoOMSI",
+    description:
+      "Legal notice and contact details for the neoOMSI website, available in English and German.",
+    schema: [crumbs(["Imprint", "/imprint/"])],
+  },
+  "/terms": {
+    title: "Terms of service | neoOMSI",
+    description:
+      "Terms of service for the neoOMSI website, available in English and German.",
+    type: "article",
+    schema: [crumbs(["Terms of service", "/terms/"])],
+  },
+  "/privacy": {
+    title: "Privacy policy | neoOMSI",
+    description:
+      "How neoOMSI processes personal data, which service providers are involved, and which rights you have.",
+    type: "article",
+    schema: [crumbs(["Privacy policy", "/privacy/"])],
   },
   "/privacy/telemetry": {
     title: "Performance report privacy",

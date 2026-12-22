@@ -67,7 +67,7 @@ export function MobileNav({ path }: MobileNavProps) {
       <button
         ref={buttonRef}
         type="button"
-        class="theme-toggle"
+        class="icon-button"
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -89,7 +89,7 @@ export function MobileNav({ path }: MobileNavProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            class="fixed inset-x-0 top-16 z-50 bg-page/98 px-5 py-6 backdrop-blur-md"
+            class="fixed inset-x-0 top-16 z-50 bg-bar px-5 py-6"
           >
             <nav aria-label="Mobile" class="flex flex-col gap-1">
               {NAV_ITEMS.map(({ label, href, route, external }) => {
@@ -106,15 +106,7 @@ export function MobileNav({ path }: MobileNavProps) {
                       active ? "text-heading" : "text-muted hover:text-ink"
                     }`}
                   >
-                    <span
-                      class={
-                        active
-                          ? "bg-[image:var(--brand-gradient)] bg-[length:100%_2px] bg-left-bottom bg-no-repeat pb-0.5 font-semibold text-heading"
-                          : undefined
-                      }
-                    >
-                      {label}
-                    </span>
+                    <span>{label}</span>
                     <Icon
                       name={external ? "open_in_new" : "chevron_right"}
                       size={17}

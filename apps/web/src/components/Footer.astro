@@ -1,41 +1,37 @@
 ---
 import { DISCORD, REPO } from "@neoomsi/brand";
 import wordmark from "@neoomsi/brand/assets/logos/wordmark-gradient-dark.svg";
-import wordmarkLight from "@neoomsi/brand/assets/logos/wordmark-gradient-light.svg";
 import { docPath, url } from "../lib/routes";
 
 const LINKS = [
   { label: "Download", href: url("/download/") },
-  { label: "System requirements", href: docPath("SYSTEM_REQUIREMENTS") },
-  { label: "Releases", href: url("/releases/") },
-  { label: "Issues", href: url("/issues/") },
-  { label: "FAQ", href: url("/faq/") },
-  { label: "neoOMSI & openOMSI", href: url("/openomsi/") },
   { label: "User guide", href: docPath("USER_GUIDE") },
-  { label: "Compatibility", href: docPath("COMPATIBILITY") },
-  { label: "Dedicated server", href: docPath("SERVER") },
-  { label: "Telemetry privacy", href: url("/privacy/telemetry/") },
   { label: "GitHub", href: `https://github.com/${REPO}`, external: true },
+  { label: "Releases", href: url("/releases/") },
+  { label: "Compatibility", href: docPath("COMPATIBILITY") },
   { label: "Discord", href: DISCORD, external: true },
+  { label: "FAQ", href: url("/faq/") },
+  { label: "Dedicated server", href: docPath("SERVER") },
+  { label: "neoOMSI & openOMSI", href: url("/openomsi/") },
+  { label: "Issues", href: url("/issues/") },
+  { label: "System requirements", href: docPath("SYSTEM_REQUIREMENTS") },
+  { label: "Telemetry privacy", href: url("/privacy/telemetry/") },
+];
+
+const LEGAL = [
+  { label: "Imprint", href: url("/imprint/") },
+  { label: "Privacy policy", href: url("/privacy/") },
+  { label: "Terms of service", href: url("/terms/") },
 ];
 ---
 
-<footer class="border-t border-line/60 bg-page">
+<footer class="border-t border-line bg-bar">
   <div
-    class="wrap flex flex-col gap-8 py-12 text-[15px] text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-12"
+    class="wrap flex flex-wrap justify-between gap-x-16 gap-y-8 py-12 text-sm text-muted"
   >
-    <div class="max-w-[30rem] space-y-3">
-      <a
-        href={url("/")}
-        class="inline-flex items-center rounded-md transition-opacity hover:opacity-90"
-        aria-label="neoOMSI home"
-      >
-        <img class="logo-dark h-5 w-auto" src={wordmark.src} alt="neoOMSI" />
-        <img
-          class="logo-light h-5 w-auto"
-          src={wordmarkLight.src}
-          alt="neoOMSI"
-        />
+    <div class="max-w-[29rem] flex-[1_1_300px] space-y-4">
+      <a href={url("/")} class="inline-flex" aria-label="neoOMSI home">
+        <img class="h-5 w-auto" src={wordmark.src} alt="neoOMSI" />
       </a>
       <p class="leading-relaxed">
         neoOMSI is an independent project, not affiliated with the makers of
@@ -52,33 +48,33 @@ const LINKS = [
       </p>
     </div>
 
-    <div class="flex flex-col gap-3 lg:items-end">
-      <nav
-        aria-label="Footer"
-        class="flex flex-wrap gap-x-4 gap-y-2 lg:max-w-[36rem] lg:justify-end"
-      >
-        {
-          LINKS.map(({ label, href, external }) => (
-            <a
-              class="whitespace-nowrap transition-colors hover:text-ink"
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-            >
-              {label}
-            </a>
-          ))
-        }
-      </nav>
-      <p class="text-[13.5px] lg:text-right">
-        Original design by{" "}
-        <a
-          class="font-medium text-ink transition-colors brand-accent-hover"
-          href="https://devjakob.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >devjakob</a>.
-      </p>
-    </div>
+    <nav
+      aria-label="Footer"
+      class="grid grid-cols-2 content-start gap-x-10 gap-y-3 sm:grid-cols-3"
+    >
+      {
+        LINKS.map(({ label, href, external }) => (
+          <a
+            class="text-ink transition-colors hover:text-white"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+  <div class="border-t border-line">
+    <nav aria-label="Legal" class="wrap flex flex-wrap gap-x-7 gap-y-2 py-4.5 text-sm">
+      {
+        LEGAL.map(({ label, href }) => (
+          <a class="text-muted transition-colors hover:text-white" href={href}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </footer>

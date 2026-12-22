@@ -1,0 +1,89 @@
+---
+import Icon from "../Icon";
+import {
+  DOC_VERSIONS,
+  docGroups,
+  docHref,
+  versionHref,
+  type DocVersion,
+} from "../../lib/docs";
+
+interface Props {
+  version: DocVersion;
+  current: string;
+  ids: string[];
+}
+
+const { version, current, ids } = Astro.props;
+
+const itemClass =
+  "flex min-h-8.5 items-center rounded-md px-3 py-1 text-sm transition-colors";
+---
+
+<label class="relative mb-5 block shrink-0">
+  <span class="sr-only">Version</span>
+  <select
+    data-doc-version
+    autocomplete="off"
+    class="h-11 w-full cursor-pointer appearance-none rounded-full bg-card pr-11 pl-4.5 text-sm font-medium text-heading transition-colors hover:bg-sunken"
+  >
+    {
+      DOC_VERSIONS.map((entry) => (
+        <option
+          value={entry === version ? docHref(version, current) : versionHref(entry, current, ids)}
+          selected={entry === version}
+        >
+          {entry.label}
+        </option>
+      ))
+    }
+  </select>
+  <Icon
+    name="expand_more"
+    size={20}
+    className="pointer-events-none absolute top-3 right-4 text-muted"
+  />
+</label>
+<div class="docs-nav-list scroll-quiet">
+<a class={`${itemClass} hover:bg-white/6 hover:text-white`} href={docHref(version)}>Overview</a>
+{
+  docGroups(version, ids).map((group) => (
+    <div class="mt-5">
+      <p class="mb-1.5 px-3 text-[13px] font-bold text-heading">{group.label}</p>
+      {group.items.map((item) => (
+        <a
+          href={docHref(version, item.slug)}
+          aria-current={item.slug === current ? "page" : undefined}
+          class:list={[
+            itemClass,
+            item.slug === current
+              ? "bg-accent/12 font-medium text-accent-hot"
+              : "hover:bg-white/6 hover:text-white",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  ))
+}
+</div>
+
+<script>
+  for (const select of document.querySelectorAll("select")) {
+    if (select.dataset.docVersion === undefined) continue;
+    select.addEventListener("change", () => {
+      window.location.assign(select.value);
+    });
+  }
+
+  for (const list of document.querySelectorAll<HTMLElement>(".docs-nav-list")) {
+    const active = list.querySelector<HTMLElement>("[aria-current]");
+    if (!active) continue;
+    const offset =
+      active.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (offset > list.clientHeight - 80) {
+      list.scrollTop = offset - list.clientHeight / 2;
+    }
+  }
+</script>

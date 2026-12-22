@@ -1,48 +1,91 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import RoadHero from "../components/home/RoadHero";
-import FeatureGrid from "../components/home/FeatureGrid.astro";
+import HomeHero from "../components/home/HomeHero";
+import FeatureShowcase from "../components/home/FeatureShowcase";
+import Comparison from "../components/home/Comparison.astro";
 import GettingStarted from "../components/home/GettingStarted.astro";
-import TransitLine from "../components/home/TransitLine";
-import { FaqAccordion } from "../components/pages/FaqAccordion";
+import FaqList from "../components/pages/FaqList.astro";
+import doubleDecker from "../assets/shots/double-decker.webp";
+import driverSeat from "../assets/shots/driver-seat.webp";
+import stroller from "../assets/shots/stroller.webp";
+import westMidlands from "../assets/shots/west-midlands.webp";
 import { HOME_FAQ } from "@neoomsi/brand";
 import { url } from "../lib/routes";
 
 export const prerender = true;
+
+const SCENES = [
+  { image: driverSeat, alt: "View from the driver's seat at a bus station" },
+  { image: doubleDecker, alt: "Red double-decker bus in the rain" },
+  { image: stroller, alt: "Passenger boarding with a stroller over the ramp" },
+];
 ---
 
 <BaseLayout path="/">
-  <RoadHero client:load />
+  <HomeHero client:load />
 
-  <FeatureGrid />
+  <section aria-labelledby="features" class="wrap py-26">
+    <h2 id="features" class="title">What the new engine changes</h2>
+    <div class="title-bar"></div>
+    <FeatureShowcase client:visible />
+  </section>
 
-  <GettingStarted />
-
-  <section class="bg-page py-16 sm:py-20">
-    <div class="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_2fr]">
-      <div>
-        <h2 class="text-[2rem] leading-tight">Questions</h2>
-        <p class="mt-3 text-muted">
-          More in the <a class="link" href={url("/faq/")}>FAQ</a>.
-        </p>
-      </div>
-
-      <FaqAccordion list={HOME_FAQ} level={3} client:load />
+  <section
+    aria-labelledby="scenes"
+    class="relative flex min-h-[640px] items-end overflow-hidden"
+  >
+    <img
+      src={westMidlands.src}
+      width={westMidlands.width}
+      height={westMidlands.height}
+      alt="A dark double-decker bus at a bus depot"
+      loading="lazy"
+      class="absolute inset-0 size-full object-cover object-[78%_50%]"
+    />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(180deg,var(--page),rgb(18_18_20/0)_22%,rgb(18_18_20/0)_50%,var(--page))]"
+    >
+    </div>
+    <div class="wrap relative pb-14">
+      <h2 id="scenes" class="title max-w-[12em]">
+        Your maps, your buses, your mods.
+      </h2>
     </div>
   </section>
 
-  <section class="bg-page pt-16 pb-20 sm:pt-20 sm:pb-28">
-    <div class="wrap">
-      <h2
-        class="max-w-[16em] text-[clamp(1.8rem,3.5vw,2.5rem)] leading-tight text-pretty"
-      >
-        Your maps, your buses, your mods.
-      </h2>
-      <p class="mt-3 text-muted">
-        Install neoOMSI, select your OMSI&nbsp;2 folder once, and drive.
-      </p>
-    </div>
+  <div class="wrap grid gap-4 md:grid-cols-3">
+    {
+      SCENES.map(({ image, alt }) => (
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={alt}
+          loading="lazy"
+          class="aspect-4/3 w-full rounded-xl object-cover"
+        />
+      ))
+    }
+  </div>
 
-    <TransitLine client:idle />
+  <section aria-labelledby="compare" class="wrap py-26">
+    <h2 id="compare" class="title">Compared with OMSI&nbsp;2</h2>
+    <div class="title-bar"></div>
+    <Comparison />
+  </section>
+
+  <GettingStarted />
+
+  <section aria-labelledby="questions" class="wrap pb-26">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="questions" class="title">Questions</h2>
+        <div class="title-bar"></div>
+      </div>
+      <a class="link mb-5 font-medium" href={url("/faq/")}>All questions</a>
+    </div>
+    <div class="mt-3">
+      <FaqList list={HOME_FAQ} open={1} />
+    </div>
   </section>
 </BaseLayout>

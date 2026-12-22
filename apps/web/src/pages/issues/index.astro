@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/pages/PageHeader.astro";
+import IssuesNotice from "../../components/pages/IssuesNotice.astro";
 import IssuesApp from "../../components/pages/IssuesApp";
 import Icon from "../../components/Icon";
 import { REPO } from "@neoomsi/brand";
@@ -9,6 +10,7 @@ export const prerender = true;
 ---
 
 <BaseLayout path="/issues">
+  <IssuesNotice />
   <PageHeader title="Issue tracker">
     GitHub bug reports and compatibility notes. Filter by label or file a new report.
     <a
@@ -23,7 +25,7 @@ export const prerender = true;
     </a>
   </PageHeader>
 
-  <section class="wrap py-10 md:py-14">
+  <section class="wrap pb-26">
     <IssuesApp client:load />
   </section>
 </BaseLayout>

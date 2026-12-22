@@ -1,5 +1,5 @@
 export const SITE = "https://neoomsi.com/";
-export const DOCS_SITE = "https://docs.neoomsi.com";
+export const DOCS_SITE = "https://neoomsi.com/docs";
 export const REPO = "neoOMSI/neoOMSI";
 export const DISCORD = "https://discord.gg/neoomsi";
 
@@ -60,7 +60,7 @@ export const DOCS: DocEntry[] = [
   },
   {
     file: "TROLLEYBUSES",
-    path: "/next/creators/trolleybuses/",
+    path: "/creators/trolleybuses/",
     title: "Trolleybuses",
     source: "creators/trolleybuses.md",
   },

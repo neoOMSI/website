@@ -2,17 +2,24 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/pages/PageHeader.astro";
 import DownloadApp from "../components/pages/DownloadApp";
+import InstallerButton from "../components/pages/InstallerButton";
+import SystemRequirements from "../components/pages/SystemRequirements.astro";
+import busNight from "../assets/shots/bus-night.webp";
 
 export const prerender = true;
 ---
 
 <BaseLayout path="/download">
-  <PageHeader title="Download neoOMSI">
-    Get the neoOMSI installer for Windows, macOS, or Linux. You’ll need an
-    existing copy of OMSI{"\u00a0"}2 for maps, buses, and other game assets.
+  <PageHeader title="Download neoOMSI" image={busNight} position="50% 38%" shifted>
+    Pick Stable or Nightly in the installer. You’ll need an existing copy of
+    OMSI{"\u00a0"}2 for maps, buses, and other game assets.
+    <div slot="below" class="mt-8">
+      <InstallerButton client:load />
+    </div>
   </PageHeader>
 
-  <section class="wrap pt-0 pb-20 sm:pb-24">
+  <div class="wrap pb-26">
     <DownloadApp client:load />
-  </section>
+    <SystemRequirements />
+  </div>
 </BaseLayout>

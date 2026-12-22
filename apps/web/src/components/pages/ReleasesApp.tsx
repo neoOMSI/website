@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
-import GitHubErrorCard from "../GitHubErrorCard";
 import Icon from "../Icon";
 import {
   branchLabel,
   fetchAtlasReleases,
   type AtlasRelease,
 } from "../../lib/atlas";
-import { formatAgo, formatDate } from "../../lib/format";
+import { formatDate } from "../../lib/format";
 import { stripReleaseDownloadsSection } from "../../lib/github";
 import { isAbortError } from "../../lib/http";
-import { GITHUB_RELEASES_URL, url } from "../../lib/routes";
+import { url } from "../../lib/routes";
 import { renderUntrustedMarkdown } from "../../lib/sanitize";
 
 type BranchFilter = "all" | "release" | "rc" | "nightly";
@@ -20,15 +19,98 @@ const CHANNEL_FILTERS: { id: Exclude<BranchFilter, "all">; label: string }[] = [
   { id: "nightly", label: "Nightly" },
 ];
 
-const BRANCH_TONES: Record<string, string> = {
-  nightly: "bg-sunken text-ink",
-  rc: "bg-sunken text-ink",
-  release: "bg-emerald-500/15 text-emerald-400 light:text-emerald-700",
-};
+const LATEST = [
+  {
+    branch: "release",
+    text: "The current stable version, recommended for most players.",
+  },
+  {
+    branch: "nightly",
+    text: "The current nightly. New features first, less tested.",
+  },
+] as const;
+
+const releaseKey = (release: AtlasRelease) =>
+  `${release.branch}/${release.version}`;
+
+function ChannelTag({ branch }: { branch: string }) {
+  const label = branchLabel(branch);
+  if (!label) return null;
+  return (
+    <span
+      class={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+        branch === "release" ? "bg-accent/16 text-accent-hot" : "bg-white/9 text-ink"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
+function Notes({ release }: { release: AtlasRelease }) {
+  const body = stripReleaseDownloadsSection(release.changelog);
+  const html = body ? renderUntrustedMarkdown(body) : "";
+  return html ? (
+    <div
+      class="doc doc-plain text-[15px]"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  ) : (
+    <p class="text-[15px] text-muted">No release notes provided.</p>
+  );
+}
+
+function LatestCard({ release, text }: { release: AtlasRelease; text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const long = (release.changelog ?? "").length > 600;
+
+  return (
+    <article class="card flex min-w-0 flex-col gap-4.5 p-6 sm:p-7">
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 class="text-[2.125rem] leading-tight tracking-[-0.02em] text-white">
+          {release.version}
+        </h2>
+        <ChannelTag branch={release.branch} />
+        <time dateTime={release.timestamp} class="ml-auto text-sm text-muted">
+          {formatDate(release.timestamp)}
+        </time>
+      </div>
+      <p class="text-muted">{text}</p>
+      <div
+        class={
+          long && !expanded
+            ? "max-h-64 overflow-hidden [mask-image:linear-gradient(black_60%,transparent)]"
+            : undefined
+        }
+      >
+        <Notes release={release} />
+      </div>
+      <div class="mt-auto flex flex-wrap items-center gap-3 pt-1.5">
+        <a
+          class={`${release.branch === "release" ? "btn" : "btn-quiet"} gap-2 text-sm`}
+          href={url("/download/")}
+        >
+          <span>Download</span>
+          <Icon name="download" size={18} />
+        </a>
+        {long && (
+          <button
+            type="button"
+            class="link min-h-11 cursor-pointer px-2 text-sm font-medium"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded ? "Show less" : "Show all changes"}
+          </button>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export default function ReleasesApp() {
   const [releases, setReleases] = useState<AtlasRelease[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<BranchFilter>("all");
 
   useEffect(() => {
@@ -39,186 +121,123 @@ export default function ReleasesApp() {
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted || isAbortError(err)) return;
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Could not load releases from Atlas.",
-        );
+        setFailed(true);
       });
     return () => {
       controller.abort();
     };
   }, []);
 
-  const latestKey = useMemo(() => {
-    const first = releases?.[0];
-    return first ? `${first.branch}/${first.version}` : undefined;
-  }, [releases]);
+  const latest = useMemo(
+    () =>
+      LATEST.flatMap(({ branch, text }) => {
+        const release = releases?.find((entry) => entry.branch === branch);
+        return release ? [{ release, text }] : [];
+      }),
+    [releases],
+  );
 
-  const filterOptions = useMemo(() => {
-    const list = releases ?? [];
-    const options: { id: BranchFilter; label: string; count: number }[] = [
-      { id: "all", label: "All", count: list.length },
-    ];
-    for (const ch of CHANNEL_FILTERS) {
-      const count = list.filter((r) => r.branch === ch.id).length;
-      if (count > 0) options.push({ id: ch.id, label: ch.label, count });
-    }
-    return options;
-  }, [releases]);
+  const earlier = useMemo(() => {
+    const shown = new Set(latest.map(({ release }) => releaseKey(release)));
+    return (releases ?? []).filter((entry) => !shown.has(releaseKey(entry)));
+  }, [releases, latest]);
 
-  const filtered = useMemo(() => {
-    if (!releases) return [];
-    if (filter === "all") return releases;
-    return releases.filter((r) => r.branch === filter);
-  }, [releases, filter]);
+  const filterOptions = useMemo(
+    () => [
+      { id: "all" as BranchFilter, label: "All" },
+      ...CHANNEL_FILTERS.filter(({ id }) =>
+        earlier.some((entry) => entry.branch === id),
+      ),
+    ],
+    [earlier],
+  );
 
-  if (error) {
+  const filtered =
+    filter === "all"
+      ? earlier
+      : earlier.filter((entry) => entry.branch === filter);
+
+  if (failed) {
     return (
-      <GitHubErrorCard
-        title="Could not load releases from Atlas."
-        message="Try again shortly, or browse tagged releases on GitHub."
-        href={GITHUB_RELEASES_URL}
-        ctaLabel="View on GitHub"
-      />
+      <div class="card flex items-center gap-3 p-6" role="alert">
+        <Icon name="warning" size={20} className="text-accent" />
+        <p>Could not load releases from Atlas. Reload the page to try again.</p>
+      </div>
     );
   }
 
   if (releases === null) {
     return (
-      <div class="card flex items-center gap-3 p-6 text-sm text-muted">
-        <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--brand-middle)] border-t-transparent" />
+      <div class="card flex items-center gap-3 p-6 text-muted">
+        <span class="inline-block size-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />
         <span>Loading release history…</span>
       </div>
     );
   }
 
   if (releases.length === 0) {
-    return (
-      <div class="card flex flex-wrap items-center justify-between gap-3 p-6 text-sm text-muted">
-        <span>No releases are available yet.</span>
-        <a href={url("/download/")} class="link text-sm font-medium">
-          Get the installer
-        </a>
-      </div>
-    );
+    return <p class="card p-6 text-muted">No releases are available yet.</p>;
   }
 
   return (
-    <div class="space-y-8">
-      {filterOptions.length > 2 && (
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div
-            class="inline-flex flex-wrap gap-1 rounded-lg bg-sunken/70 p-1"
-            role="group"
-            aria-label="Filter releases by channel"
-          >
-            {filterOptions.map((opt) => {
-              const active = filter === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(opt.id)}
-                  class={`inline-flex cursor-pointer items-center gap-2 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                    active
-                      ? "bg-[var(--card)] text-heading"
-                      : "text-muted hover:text-ink"
-                  }`}
-                >
-                  <span>{opt.label}</span>
-                  <span
-                    class={`rounded-full px-2 py-0.5 font-mono text-[11px] ${
-                      active
-                        ? "bg-sunken text-heading"
-                        : "bg-sunken/70 text-muted"
-                    }`}
+    <div>
+      <div class="grid gap-4 lg:grid-cols-2">
+        {latest.map(({ release, text }) => (
+          <LatestCard key={releaseKey(release)} release={release} text={text} />
+        ))}
+      </div>
+
+      {earlier.length > 0 && (
+        <section aria-labelledby="earlier-versions" class="pt-20">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-5">
+            <h2 id="earlier-versions" class="title">
+              Earlier versions
+            </h2>
+            {filterOptions.length > 2 && (
+              <div class="pills" role="group" aria-label="Release channel">
+                {filterOptions.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    class="pill"
+                    aria-pressed={filter === option.id}
+                    onClick={() => setFilter(option.id)}
                   >
-                    {opt.count}
-                  </span>
-                </button>
-              );
-            })}
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <p class="text-xs text-muted">
-            Showing <span class="font-semibold text-heading">{filtered.length}</span>{" "}
-            {filtered.length === 1 ? "release" : "releases"}
-          </p>
-        </div>
-      )}
-
-      <ol class="timeline">
-        {filtered.map((r, idx) => {
-          const key = `${r.branch}/${r.version}`;
-          const isLatest = key === latestKey;
-          const label = branchLabel(r.branch);
-          const tone = BRANCH_TONES[r.branch];
-          const cleanedBody = stripReleaseDownloadsSection(r.changelog);
-          const notesHtml = cleanedBody ? renderUntrustedMarkdown(cleanedBody) : "";
-
-          return (
-            <li key={key} class={isLatest ? "latest" : undefined}>
-              <div class="when">
-                <div class="lg:sticky lg:top-24">
-                  <time
-                    dateTime={r.timestamp}
-                    class="font-semibold text-heading whitespace-nowrap"
-                  >
-                    {formatDate(r.timestamp)}
-                  </time>
-                  <span>{formatAgo(r.timestamp)}</span>
+          <div class="flex flex-col gap-1">
+            {filtered.map((release) => (
+              <details key={releaseKey(release)} class="fold">
+                <summary class="flex min-h-14.5 items-center gap-3.5 px-5 py-3">
+                  <div class="flex flex-1 flex-wrap items-center gap-x-3.5 gap-y-1">
+                    <h3 class="text-lg sm:min-w-21">{release.version}</h3>
+                    <ChannelTag branch={release.branch} />
+                    <time
+                      dateTime={release.timestamp}
+                      class="text-sm text-muted max-sm:w-full sm:ml-auto"
+                    >
+                      {formatDate(release.timestamp)}
+                    </time>
+                  </div>
+                  <Icon
+                    name="expand_more"
+                    size={22}
+                    className="fold-icon"
+                  />
+                </summary>
+                <div class="px-5 pt-1 pb-5.5">
+                  <Notes release={release} />
                 </div>
-              </div>
-
-              <div class="stop">
-                <article class="card p-5 sm:p-6">
-                  <details open={idx < 2} class="group">
-                    <summary class="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-2 [&::-webkit-details-marker]:hidden">
-                      <h2 class="text-xl font-semibold text-heading sm:text-2xl">
-                        {r.version}
-                      </h2>
-                      {isLatest && (
-                        <span class="label brand-label">Latest</span>
-                      )}
-                      {label && tone && (
-                        <span
-                          class={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${tone}`}
-                        >
-                          {label}
-                        </span>
-                      )}
-                      <span class="ml-auto inline-flex items-center gap-1 text-sm text-muted transition-colors group-hover:text-heading">
-                        <span class="group-open:hidden">Show notes</span>
-                        <span class="hidden group-open:inline">Hide notes</span>
-                        <Icon
-                          name="expand_more"
-                          size={18}
-                          className="transition-transform group-open:rotate-180"
-                        />
-                      </span>
-                    </summary>
-
-                    <div class="mt-4 border-t border-line pt-4">
-                      {notesHtml ? (
-                        <div
-                          class="doc doc-plain text-sm leading-relaxed"
-                          dangerouslySetInnerHTML={{ __html: notesHtml }}
-                        />
-                      ) : (
-                        <p class="text-sm italic text-muted">
-                          No release notes provided.
-                        </p>
-                      )}
-                    </div>
-                  </details>
-                </article>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

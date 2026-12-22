@@ -1,0 +1,185 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DocsNav from "./DocsNav.astro";
+import DocsVersionNotice from "./DocsVersionNotice.astro";
+import { BrandText } from "../BrandText";
+import Icon from "../Icon";
+import {
+  docGroups,
+  docHref,
+  formatDocTables,
+  parseDocId,
+  STABLE_VERSION,
+} from "../../lib/docs";
+import { url } from "../../lib/routes";
+
+interface Props {
+  entry: CollectionEntry<"docs">;
+  ids: string[];
+}
+
+const { entry, ids } = Astro.props;
+const { title, description } = entry.data;
+const { version, slug } = parseDocId(entry.id);
+const { headings } = await render(entry);
+const html = formatDocTables(entry.rendered?.html ?? "");
+const toc = headings.filter((heading) => heading.depth === 2);
+
+const groups = docGroups(version, ids);
+const items = groups.flatMap((group) => group.items);
+const index = items.findIndex((item) => item.slug === slug);
+if (index === -1) throw new Error(`Guide missing in DOC_GROUPS: ${entry.id}`);
+const group = groups.find((entries) => entries.items.includes(items[index]));
+const previous = items[index - 1];
+const next = items[index + 1];
+const searchable = slug === "player/controls";
+const site =
+  version === STABLE_VERSION ? "neoOMSI docs" : `neoOMSI ${version.label} docs`;
+---
+
+<BaseLayout
+  path={`/docs/${entry.id}`}
+  title={`${title} | ${site}`}
+  description={description}
+  noindex={false}
+  type="article"
+>
+  <div
+    class="mx-auto flex w-full max-w-[1440px] items-start gap-14 px-5 sm:px-8 lg:px-14"
+  >
+    <nav
+      aria-label="Documentation"
+      class="docs-nav sticky top-16 -ml-3 hidden h-[calc(100vh-4rem)] w-64 shrink-0 flex-col pt-10 lg:flex"
+    >
+      <DocsNav version={version} current={slug} ids={ids} />
+    </nav>
+
+    <div class="min-w-0 flex-1 pt-8 pb-26 lg:pt-12">
+      <details class="fold mb-7 lg:hidden">
+        <summary
+          class="flex min-h-12 items-center justify-between px-4 font-medium text-heading"
+        >
+          All guides
+          <Icon
+            name="expand_more"
+            size={22}
+            className="fold-icon"
+          />
+        </summary>
+        <nav aria-label="All guides" class="px-2 pb-4">
+          <DocsNav version={version} current={slug} ids={ids} />
+        </nav>
+      </details>
+
+      <p class="mb-2.5 text-sm text-muted">
+        <a class="text-ink underline underline-offset-[3px] hover:text-white" href={docHref(version)}>Docs</a>
+        {" / "}{group?.label}
+      </p>
+      <h1
+        class="text-[clamp(2.125rem,3.6vw,3.125rem)] leading-[1.1] tracking-[-0.025em] text-balance text-white"
+      >
+        <BrandText text={title} />
+      </h1>
+      <div class="title-bar"></div>
+      <p class="mb-9 max-w-[640px] text-lg">{description}</p>
+      <DocsVersionNotice version={version} slug={slug} ids={ids} />
+
+      {
+        searchable && (
+          <div class="mb-10">
+            <label class="search">
+              <Icon name="search" size={22} />
+              <span class="sr-only">Find an action or key</span>
+              <input
+                id="key-search"
+                type="search"
+                placeholder="Find an action or key"
+              />
+            </label>
+            <p id="key-search-empty" class="mt-6 text-[17px]" role="status" hidden>
+              No action or key matches. Try a shorter word.
+            </p>
+          </div>
+        )
+      }
+
+      <article class="doc" set:html={html} />
+
+      <nav aria-label="More guides" class="mt-16 grid gap-3 sm:grid-cols-2">
+        {
+          previous && (
+            <a class="row px-5 py-4" href={docHref(version, previous.slug)}>
+              <span class="block text-[13px] text-muted">Previous</span>
+              <span class="block text-[17px] font-medium text-heading">
+                {previous.label}
+              </span>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a
+              class="row px-5 py-4 text-right sm:col-start-2"
+              href={docHref(version, next.slug)}
+            >
+              <span class="block text-[13px] text-muted">Next</span>
+              <span class="block text-[17px] font-medium text-heading">
+                {next.label}
+              </span>
+            </a>
+          )
+        }
+      </nav>
+      <p class="mt-8 text-sm text-muted">
+        The guides are available under{" "}
+        <a class="link" href={url("/docs/LICENSE.txt")}>CC BY-SA 4.0</a>.
+      </p>
+    </div>
+
+    {
+      toc.length > 0 && (
+        <nav
+          aria-label="On this page"
+          class="scroll-quiet sticky top-16 hidden max-h-[calc(100vh-4rem)] w-50 shrink-0 overflow-y-auto py-15 xl:block"
+        >
+          <p class="mb-2 text-[13px] font-bold text-muted">On this page</p>
+          {toc.map((heading) => (
+            <a
+              class="block py-1.5 text-sm leading-snug wrap-anywhere transition-colors hover:text-white"
+              href={`#${heading.slug}`}
+            >
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>("#key-search");
+  const empty = document.querySelector<HTMLElement>("#key-search-empty");
+  const doc = document.querySelector<HTMLElement>(".doc");
+
+  if (input && empty && doc) {
+    const lists = [...doc.querySelectorAll<HTMLElement>(".keys")];
+    input.addEventListener("input", () => {
+      const term = input.value.trim().toLowerCase();
+      let matches = 0;
+      doc.toggleAttribute("data-filtering", term.length > 0);
+      for (const list of lists) {
+        let visible = 0;
+        for (const row of list.querySelectorAll<HTMLElement>("li")) {
+          const text = (row.textContent ?? "").toLowerCase();
+          row.hidden = !text.includes(term);
+          if (!row.hidden) visible += 1;
+        }
+        list.hidden = visible === 0;
+        matches += visible;
+      }
+      empty.hidden = matches > 0;
+    });
+  }
+</script>

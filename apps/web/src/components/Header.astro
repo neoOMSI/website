@@ -1,11 +1,9 @@
 ---
-import mark from "@neoomsi/brand/assets/logos/icon-gradient.svg";
 import wordmark from "@neoomsi/brand/assets/logos/wordmark-gradient-dark.svg";
-import wordmarkLight from "@neoomsi/brand/assets/logos/wordmark-gradient-light.svg";
+import { DISCORD } from "@neoomsi/brand";
 import { isActiveRoute, NAV_ITEMS, normalizePathname, url } from "../lib/routes";
 import { Icon } from "./Icon";
 import { MobileNav } from "./MobileNav";
-import { ThemeToggle } from "./ThemeToggle";
 
 interface Props {
   path?: string;
@@ -15,42 +13,30 @@ const { path = Astro.url.pathname } = Astro.props;
 const norm = normalizePathname(path);
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 bg-page/88 backdrop-blur-md">
-  <div class="wrap flex h-16 items-center justify-between gap-6">
+<header class="site-header sticky top-0 z-50 border-b border-line bg-bar">
+  <div class="flex h-16 items-center gap-7 px-5 sm:px-8 lg:px-14">
     <a
       href={url("/")}
-      class="flex shrink-0 items-center rounded-md transition-opacity hover:opacity-90"
+      class="flex shrink-0 items-center"
       aria-label="neoOMSI home"
     >
-      <img class="size-8 sm:hidden" src={mark.src} alt="neoOMSI" />
-      <img
-        class="logo-dark hidden h-5 w-auto sm:block"
-        src={wordmark.src}
-        alt="neoOMSI"
-      />
-      <img
-        class="logo-light hidden h-5 w-auto sm:block"
-        src={wordmarkLight.src}
-        alt="neoOMSI"
-      />
+      <img class="h-[22px] w-auto" src={wordmark.src} alt="neoOMSI" />
     </a>
 
-    <nav
-      id="nav"
-      aria-label="Main"
-      class="hidden items-center gap-6 md:ml-auto md:flex"
-    >
+    <nav aria-label="Main" class="hidden items-center gap-1.5 md:flex">
       {
-        NAV_ITEMS.map(({ label, href, route, external }) => {
+        NAV_ITEMS.filter((item) => !item.external).map(({ label, href, route }) => {
           const active = isActiveRoute(norm, route);
           return (
             <a
               href={href}
-              class={active ? "active" : undefined}
+              class:list={[
+                "relative flex h-9 items-center px-3 text-sm font-bold transition-colors",
+                active ? "text-heading" : "text-muted hover:text-ink",
+              ]}
               aria-current={active ? "page" : undefined}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
             >
+              {active && <span class="nav-active absolute inset-0 rounded-lg bg-white/6" />}
               {label}
             </a>
           );
@@ -58,14 +44,19 @@ const norm = normalizePathname(path);
       }
     </nav>
 
-    <div class="flex shrink-0 items-center gap-2">
-      <ThemeToggle client:load />
+    <div class="ml-auto flex shrink-0 items-center gap-2">
       <a
-        class="btn gap-1.5 px-4 py-1.5 text-[14.5px]"
-        href={url("/download/")}
+        class="hidden h-10 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors hover:bg-white/6 hover:text-white lg:flex"
+        href={DISCORD}
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <Icon name="download" size={17} />
+        <Icon name="forum" size={18} />
+        <span>Discord</span>
+      </a>
+      <a class="btn min-h-10 gap-2 px-5 text-sm" href={url("/download/")}>
         <span>Download</span>
+        <Icon name="download" size={18} />
       </a>
       <MobileNav path={norm} client:load />
     </div>

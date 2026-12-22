@@ -1,0 +1,21 @@
+---
+import { DISCORD } from "@neoomsi/brand";
+import Icon from "../Icon";
+---
+
+<div class="wrap pt-8">
+  <aside
+    aria-label="Issue tracker notice"
+    class="flex items-start gap-3.5 rounded-lg bg-accent/10 px-5 py-4 text-heading"
+  >
+    <Icon name="warning" size={22} className="mt-0.5 text-accent" />
+    <p>
+      <strong>GitHub Issues was discontinued on December 3, 2026.</strong>{" "}
+      We now only use our{" "}
+      <a class="link" href={DISCORD} target="_blank" rel="noopener noreferrer">
+        Discord channels
+      </a>{" "}
+      for bug reports. Our Trello board has more details on what is coming next.
+    </p>
+  </aside>
+</div>

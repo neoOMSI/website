@@ -80,7 +80,7 @@ export default function IssueThread({ issue, comments }: IssueThreadProps) {
               </div>
             )}
 
-            <article class="issue-post author-post flex-1 min-w-0 rounded-xl overflow-hidden shadow-md shadow-black/15 light:shadow-black/5">
+            <article class="issue-post author-post flex-1 min-w-0 rounded-xl overflow-hidden shadow-md shadow-black/15">
               <header class="author-post-head flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b">
                 <div class="flex items-center gap-2.5">
                   <span class="text-sm font-semibold text-heading">

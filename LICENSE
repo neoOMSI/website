@@ -10,9 +10,9 @@ prohibited without prior permission from the copyright holders.
 
 Exceptions and third-party notices:
 
-- Documentation in apps/docs/src/content/docs is licensed under the Creative
+- Documentation in apps/web/src/content/docs is licensed under the Creative
   Commons Attribution-ShareAlike 4.0 International License
-  (apps/docs/public/LICENSE.txt), subject to any notices in individual files.
+  (apps/web/public/docs/LICENSE.txt), subject to any notices in individual files.
 - Bundled Google Material Symbols in packages/brand/assets/icons/material are
   licensed under the Apache License, Version 2.0
   (packages/brand/assets/icons/material/LICENSE.txt).

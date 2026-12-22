@@ -1,0 +1,16 @@
+---
+import LegalLayout from "../../layouts/LegalLayout.astro";
+import de from "../../content/privacy-de.html?raw";
+import en from "../../content/privacy-en.html?raw";
+
+export const prerender = true;
+---
+
+<LegalLayout
+  path="/privacy"
+  title="Privacy policy"
+  updated="December 22, 2026"
+  en={en}
+  de={de}
+  translated
+/>

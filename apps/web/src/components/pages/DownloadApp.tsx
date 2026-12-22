@@ -95,38 +95,36 @@ function BuildRow({
   const body = (
     <>
       <span class="min-w-0 flex-1">
-        <span class="block font-semibold text-heading">{build.arch}</span>
-        <span class="block text-[14.5px] leading-snug text-muted">{note}</span>
+        <span class="block font-medium text-heading">{build.arch}</span>
+        <span class="block text-[13px] leading-snug text-muted">{note}</span>
       </span>
       {file ? (
-        <span class="file-get flex shrink-0 items-center gap-1.5 text-[14px] text-muted tabular-nums">
+        <span class="flex shrink-0 items-center gap-2 text-sm text-muted tabular-nums">
           {file.size !== undefined && <span>{megabytes(file.size)}</span>}
-          <Icon name="download" size={20} />
+          <Icon name="download" size={22} className="text-accent" />
         </span>
       ) : (
-        <span class="shrink-0 text-[13.5px] text-muted">
-          Not in this release
-        </span>
+        <span class="shrink-0 text-[13px] text-muted">Not in this release</span>
       )}
     </>
   );
+
+  const box = `flex min-h-15 items-center gap-4 rounded-md px-4.5 py-2 ${
+    highlighted ? "bg-active" : "bg-raised"
+  }`;
 
   return (
     <li>
       {file ? (
         <a
-          class={`file -mx-3 relative ${
-            highlighted
-              ? "bg-sunken/70 before:absolute before:inset-y-2 before:left-0 before:w-[2px] before:rounded-full before:bg-[var(--brand-middle)]"
-              : ""
-          }`}
+          class={`${box} transition-colors hover:bg-active`}
           href={file.href}
           aria-label={`Download ${build.family} ${build.arch}${file.size === undefined ? "" : `, ${megabytes(file.size)}`}`}
         >
           {body}
         </a>
       ) : (
-        <div class="-mx-3 flex items-center gap-3 px-3 py-2.5">{body}</div>
+        <div class={box}>{body}</div>
       )}
     </li>
   );
@@ -150,21 +148,19 @@ function FamilyTiles({
       {groups.map((group) => {
         const yours = Boolean(visitorFamily && group.family === visitorFamily);
         return (
-          <div key={group.family} class="card flex min-w-0 flex-col gap-3 p-5">
+          <div key={group.family} class="card flex min-w-0 flex-col gap-5 p-6">
             <div class="flex items-center gap-3 text-heading">
-              <span class={yours ? "brand-accent" : ""}>
+              <span class={yours ? "text-accent" : "text-muted"}>
                 <PlatformIcon build={group.builds[0].key} size={24} />
               </span>
-              <h3 class="text-[1.2rem]">{group.family}</h3>
+              <h3 class="text-2xl leading-tight">{group.family}</h3>
               {yours && (
-                <span class="ml-auto rounded-full bg-line px-2.5 py-0.5">
-                  <span class="brand-accent block text-[13px] leading-snug font-medium">
-                    Your system
-                  </span>
+                <span class="ml-auto rounded-full bg-accent/16 px-2.5 py-0.5 text-xs font-bold text-accent-hot">
+                  Your system
                 </span>
               )}
             </div>
-            <ul class="space-y-1">
+            <ul class="flex flex-col gap-1.5">
               {group.builds.map((build) => (
                 <BuildRow
                   key={build.key}
@@ -229,12 +225,6 @@ export default function DownloadApp() {
     };
   }, []);
 
-  const recommended = useMemo(
-    () => PLATFORMS.find((b) => b.key === detectedKey),
-    [detectedKey],
-  );
-  const recommendedHref = recommended ? installerPath(recommended.key) : undefined;
-
   const platformGroups = useMemo(() => groupByFamily(PLATFORMS), []);
 
   const serverGroups = useMemo(() => groupByFamily(SERVERS), []);
@@ -247,50 +237,20 @@ export default function DownloadApp() {
 
   return (
     <div>
-      <div class="flex flex-wrap items-center gap-4">
-        {recommended && recommendedHref ? (
-          <>
-            <a href={recommendedHref} class="btn gap-2">
-              <PlatformIcon build={recommended.key} size={20} />
-              <span>
-                Download for {recommended.family} ({recommended.arch})
-              </span>
-            </a>
-            <a
-              href={url("/download/#installer-downloads")}
-              class="text-sm text-muted underline underline-offset-4 transition-colors hover:text-heading"
-            >
-              All systems
-            </a>
-          </>
-        ) : (
-          <a href={url("/download/#installer-downloads")} class="btn gap-2">
-            <Icon name="download" size={20} />
-            <span>Choose your installer</span>
-          </a>
-        )}
-        <a
-          href={docPath("SYSTEM_REQUIREMENTS")}
-          class="text-sm text-muted underline underline-offset-4 transition-colors hover:text-heading"
-        >
-          System requirements
-        </a>
-      </div>
-
-      <section
-        aria-labelledby="installer-downloads"
-        class="mt-14 sm:mt-16"
-      >
-        <h2 id="installer-downloads" class="section-title scroll-mt-24">
+      <section aria-labelledby="installer-downloads">
+        <h2 id="installer-downloads" class="sr-only">
           Installer downloads
         </h2>
         {installerError && (
-          <div role="alert" class="card mt-4 border-l-4 border-l-[var(--brand-middle)] p-4 text-heading">
-            <p><strong>Installer download failed.</strong> {installerError}</p>
-            <p class="mt-1 text-sm text-muted">Choose your installer below to try again.</p>
+          <div role="alert" class="card mb-4 flex gap-3 p-5 text-heading">
+            <Icon name="warning" size={20} className="mt-0.5 text-accent" />
+            <div>
+              <p><strong>Installer download failed.</strong> {installerError}</p>
+              <p class="mt-1 text-sm text-muted">Choose your installer below to try again.</p>
+            </div>
           </div>
         )}
-        <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <FamilyTiles
             groups={platformGroups}
             fileFor={(build) => {
@@ -303,12 +263,7 @@ export default function DownloadApp() {
           />
         </div>
 
-        <div class="mt-5 max-w-[54em] space-y-3 text-[15.5px] leading-relaxed text-muted">
-          <p>
-            Check the{" "}
-            <a href={docPath("SYSTEM_REQUIREMENTS")} class="link">system requirements</a>{" "}
-            for minimum and recommended specs, plus tips to improve performance.
-          </p>
+        <div class="mt-6 max-w-[54em] space-y-3 text-[15px]">
           <p>
             See the{" "}
             <a href={docPath("INSTALLER")} class="link">installer guide</a>{" "}
@@ -320,7 +275,7 @@ export default function DownloadApp() {
             </span>
             <CopyChip text="chmod +x neoomsi-installer && ./neoomsi-installer" />
           </div>
-          <p class="text-sm">
+          <p>
             Using a steering wheel or pedals on Linux? Read the{" "}
             <a href={docPath("LINUX_CONTROLLER_AXES")} class="link">
               Linux controller axes guide
@@ -330,110 +285,73 @@ export default function DownloadApp() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="servers-heading"
-        class="mt-20 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-      >
-        <div>
-          <h2 id="servers-heading" class="section-title">
-            Dedicated server
-          </h2>
-          <p class="mt-3 max-w-[24em] text-[16px] text-muted">
-            For hosting a multiplayer session on a separate machine. See the{" "}
+      <section aria-labelledby="servers-heading" class="pt-22">
+        <h2 id="servers-heading" class="title">
+          Dedicated server
+        </h2>
+        <div class="title-bar" />
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-5">
+          <p class="max-w-[560px] text-[17px]">
+            For hosting a multiplayer session on a separate machine, no GPU
+            required. See the{" "}
             <a class="link" href={docPath("SERVER")}>
               server guide
             </a>
             .
           </p>
-        </div>
-
-        <div class="min-w-0">
           {availableChannels.length > 1 && (
-            <div class="mb-5">
-              <div
-                class="flex w-full flex-col gap-1 rounded-lg bg-sunken/70 p-1 sm:inline-flex sm:w-auto sm:flex-row sm:flex-wrap"
-                role="group"
-                aria-label="Server build channel"
-              >
-                {availableChannels.map((entry) => {
-                  const active = selectedServerChannel?.id === entry.id;
-                  return (
-                    <button
-                      key={entry.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setChannel(entry.id)}
-                      class={`inline-flex w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors sm:w-auto sm:justify-start ${
-                        active
-                          ? "bg-[var(--card)] text-heading"
-                          : "text-muted hover:text-ink"
-                      }`}
-                    >
-                      <span>{entry.label}</span>
-                      <span
-                        class={`rounded px-1.5 py-0.5 font-mono text-[11px] ${
-                          active
-                            ? "bg-sunken text-heading"
-                            : "bg-sunken/60 text-muted"
-                        }`}
-                      >
-                        {entry.version}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div class="pills" role="group" aria-label="Server build channel">
+              {availableChannels.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  class="pill"
+                  aria-pressed={selectedServerChannel?.id === entry.id}
+                  onClick={() => setChannel(entry.id)}
+                >
+                  <span>{entry.label}</span>
+                  <span class="opacity-75">{entry.version}</span>
+                </button>
+              ))}
             </div>
           )}
-
-          {selectedServerChannel ? (
-            <>
-              {availableChannels.length === 1 && (
-                <p class="mb-4 text-sm text-muted tabular-nums">
-                  {selectedServerChannel.label} ·{" "}
-                  {selectedServerChannel.version}
-                </p>
-              )}
-              <div class="grid gap-3 sm:grid-cols-2">
-                <FamilyTiles
-                  groups={serverGroups}
-                  fileFor={(build) => {
-                    const size = selectedServerChannel.downloads[build.key];
-                    return size !== undefined
-                      ? {
-                          href: serverDownloadPath(build.key, selectedServerChannel),
-                          size,
-                        }
-                      : undefined;
-                  }}
-                  noteFor={(build) => build.key.startsWith("server-linux-")
-                    ? "Setup script downloads the server from Atlas"
-                    : build.note}
-                />
-              </div>
-            </>
-          ) : (
-            <p class="text-sm text-muted">
-              {releaseError
-                ? "Could not load server downloads from Atlas. Try again shortly."
-                : releases
-                  ? "No server builds have been published yet."
-                  : "Loading server builds…"}
-            </p>
-          )}
         </div>
-      </section>
 
-      <p class="mt-20 flex items-center gap-2 text-muted">
-        <Icon name="history" size={20} />
-        <span>
-          Looking for previous versions or changelogs? Visit{" "}
-          <a class="link" href={url("/releases/")}>
-            Releases
-          </a>
-          .
-        </span>
-      </p>
+        {selectedServerChannel ? (
+          <>
+            {availableChannels.length === 1 && (
+              <p class="mb-4 text-sm text-muted tabular-nums">
+                {selectedServerChannel.label} · {selectedServerChannel.version}
+              </p>
+            )}
+            <div class="grid gap-4 md:grid-cols-2">
+              <FamilyTiles
+                groups={serverGroups}
+                fileFor={(build) => {
+                  const size = selectedServerChannel.downloads[build.key];
+                  return size !== undefined
+                    ? {
+                        href: serverDownloadPath(build.key, selectedServerChannel),
+                        size,
+                      }
+                    : undefined;
+                }}
+                noteFor={(build) => build.key.startsWith("server-linux-")
+                  ? "Setup script downloads the server from Atlas"
+                  : build.note}
+              />
+            </div>
+          </>
+        ) : (
+          <p class="text-muted">
+            {releaseError
+              ? "Could not load server downloads from Atlas. Try again shortly."
+              : releases
+                ? "No server builds have been published yet."
+                : "Loading server builds…"}
+          </p>
+        )}
+      </section>
     </div>
   );
 }

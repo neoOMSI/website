@@ -1,0 +1,15 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import de from "../content/terms-de.html?raw";
+import en from "../content/terms-en.html?raw";
+
+export const prerender = true;
+---
+
+<LegalLayout
+  path="/terms"
+  title="Terms of service"
+  updated="December 22, 2026"
+  en={en}
+  de={de}
+/>

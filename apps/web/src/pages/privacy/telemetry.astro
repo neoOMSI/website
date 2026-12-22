@@ -32,7 +32,7 @@ const neverCollectedItems = [
     <strong class="text-heading">Options → Privacy and diagnostics</strong>.
   </PageHeader>
 
-  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24 space-y-10">
+  <section class="wrap pb-26 space-y-10">
     <div class="grid gap-6 md:grid-cols-2">
       <article class="card p-6 sm:p-7 space-y-4">
         <div class="flex items-center gap-2.5">
@@ -98,13 +98,13 @@ const neverCollectedItems = [
         </button>
       </div>
 
-      <details class="group rounded-lg bg-sunken/60 overflow-hidden">
-        <summary class="cursor-pointer select-none px-4 py-3 text-sm font-medium text-heading flex items-center justify-between hover:bg-card/50 transition-colors">
+      <details class="fold">
+        <summary class="flex items-center justify-between px-4 py-3 text-sm font-medium text-heading">
           <span>Example JSON ({formattedExample.split("\n").length} lines)</span>
           <Icon
             name="expand_more"
             size={18}
-            className="text-muted group-open:rotate-180 transition-transform"
+            className="fold-icon"
           />
         </summary>
         <pre

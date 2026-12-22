@@ -68,9 +68,9 @@ describe("routes helpers", () => {
     expect(isActiveRoute("/download/", "/")).toBe(false);
     expect(isActiveRoute("/faq/", undefined)).toBe(false);
 
-    expect(docPath("USER_GUIDE")).toBe("https://docs.neoomsi.com/player/user-guide/");
+    expect(docPath("USER_GUIDE")).toBe("/docs/player/user-guide/");
     expect(docPath("SYSTEM_REQUIREMENTS")).toBe(
-      "https://docs.neoomsi.com/player/system-requirements/",
+      "/docs/player/system-requirements/",
     );
   });
 });

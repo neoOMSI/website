@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/pages/PageHeader.astro";
 import Icon from "../components/Icon";
-import { docPath, url } from "../lib/routes";
+import { url } from "../lib/routes";
 
 export const prerender = true;
 
@@ -22,7 +22,7 @@ const destinations = [
   {
     title: "Documentation",
     text: "Setup, controls, compatibility, and server guides.",
-    href: docPath("USER_GUIDE"),
+    href: url("/docs/"),
     icon: "description",
   },
   {
@@ -44,7 +44,7 @@ const destinations = [
     This page does not exist or has moved.
   </PageHeader>
 
-  <section class="wrap pt-2 pb-20 md:pt-4 md:pb-24">
+  <section class="wrap pb-26">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {destinations.map((dest) => (
         <a

@@ -1,0 +1,16 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import de from "../content/imprint-de.html?raw";
+import en from "../content/imprint-en.html?raw";
+
+export const prerender = true;
+---
+
+<LegalLayout
+  path="/imprint"
+  title="Imprint"
+  updated="December 22, 2026"
+  en={en}
+  de={de}
+  translated
+/>

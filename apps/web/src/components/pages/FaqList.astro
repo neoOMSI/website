@@ -1,0 +1,29 @@
+---
+import type { Question } from "@neoomsi/brand";
+import Icon from "../Icon";
+
+interface Props {
+  list: Question[];
+  open?: number;
+}
+
+const { list, open } = Astro.props;
+---
+
+<div class="flex flex-col gap-1">
+  {
+    list.map((item, index) => (
+      <details class="fold" open={index === open}>
+        <summary class="flex items-center justify-between gap-5 px-5 py-4 font-medium text-heading">
+          <span>{item.q}</span>
+          <Icon
+            name="expand_more"
+            size={22}
+            className="fold-icon"
+          />
+        </summary>
+        <p class="max-w-[60em] px-5 pt-1 pb-5 text-[15px] sm:pr-16">{item.a}</p>
+      </details>
+    ))
+  }
+</div>

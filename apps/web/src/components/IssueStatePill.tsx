@@ -11,8 +11,8 @@ export default function IssueStatePill({
 }: IssueStatePillProps) {
   const isOpen = state === "open";
   const tone = isOpen
-    ? "bg-emerald-500/15 text-emerald-400 light:text-emerald-700"
-    : "bg-purple-500/15 text-purple-300 light:text-purple-700";
+    ? "bg-emerald-500/15 text-emerald-400"
+    : "bg-purple-500/15 text-purple-300";
   const sizing =
     size === "md"
       ? "gap-1.5 px-3 py-1 text-xs"

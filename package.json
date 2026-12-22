@@ -2,27 +2,24 @@
   "name": "neoomsi-website",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=24",
     "pnpm": ">=10"
   },
   "scripts": {
     "dev:web": "pnpm --filter @neoomsi/web dev",
-    "dev:docs": "pnpm --filter @neoomsi/docs dev",
-    "build": "pnpm --filter @neoomsi/docs build && pnpm --filter @neoomsi/web build",
+    "build": "pnpm --filter @neoomsi/web build",
     "build:web": "pnpm --filter @neoomsi/web build",
-    "build:docs": "pnpm --filter @neoomsi/docs build",
     "check": "pnpm -r check",
     "test": "pnpm --filter @neoomsi/telemetry test && pnpm --filter @neoomsi/web test",
     "test:telemetry": "pnpm --filter @neoomsi/telemetry test",
     "test:web": "pnpm --filter @neoomsi/web test",
     "deploy:web": "pnpm --filter @neoomsi/web run deploy",
-    "deploy:docs": "pnpm --filter @neoomsi/docs run deploy",
     "deploy:telemetry": "pnpm --filter @neoomsi/telemetry run deploy",
-    "dry-run:all": "pnpm --filter @neoomsi/docs dry-run && pnpm --filter @neoomsi/web dry-run && pnpm --filter @neoomsi/telemetry dry-run"
+    "dry-run:all": "pnpm --filter @neoomsi/web dry-run && pnpm --filter @neoomsi/telemetry dry-run"
   },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }

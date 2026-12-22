@@ -1,0 +1,40 @@
+---
+const ROWS = [
+  { area: "Architecture", omsi: "32-bit", neo: "64-bit" },
+  {
+    area: "Memory",
+    omsi: "2\u00a0GB, 4\u00a0GB patched",
+    neo: "Your available system RAM",
+  },
+  {
+    area: "Graphics",
+    omsi: "DirectX\u00a09",
+    neo: "DirectX\u00a012, Vulkan, Metal",
+  },
+  { area: "Systems", omsi: "Windows", neo: "Windows, macOS, Linux" },
+  { area: "Mods", omsi: "In the game folder", neo: "Separate Mods/ folder" },
+];
+---
+
+<div class="mt-8 overflow-x-auto">
+  <table class="data-table min-w-[600px]">
+    <thead>
+      <tr>
+        <th scope="col" class="w-[26%]">Area</th>
+        <th scope="col" class="w-[30%]">OMSI&nbsp;2</th>
+        <th scope="col" class="is-ours w-[44%]">neoOMSI</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        ROWS.map(({ area, omsi, neo }) => (
+          <tr>
+            <th scope="row">{area}</th>
+            <td class="text-muted">{omsi}</td>
+            <td class="is-ours">{neo}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

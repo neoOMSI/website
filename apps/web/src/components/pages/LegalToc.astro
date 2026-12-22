@@ -1,0 +1,20 @@
+---
+interface Props {
+  html: string;
+  label?: string;
+}
+
+const { html, label = "On this page" } = Astro.props;
+const headings = [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
+---
+
+<p class="mb-2 text-[13px] font-bold text-muted">{label}</p>
+{
+  headings.map(([, id, text]) => (
+    <a
+      class="block py-1.5 text-sm leading-snug hyphens-auto transition-colors hover:text-white"
+      href={`#${id}`}
+      set:html={text}
+    />
+  ))
+}

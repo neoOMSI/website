@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../pages/PageHeader.astro";
+import DocsOverview from "./DocsOverview";
+import DocsVersionNotice from "./DocsVersionNotice.astro";
+import {
+  DOC_VERSIONS,
+  docGroups,
+  docHref,
+  STABLE_VERSION,
+  type DocVersion,
+} from "../../lib/docs";
+
+interface Props {
+  version: DocVersion;
+  ids: string[];
+}
+
+const { version, ids } = Astro.props;
+const meta =
+  version === STABLE_VERSION
+    ? {}
+    : {
+        title: `neoOMSI ${version.label} documentation`,
+        description: `Guides for playing neoOMSI ${version.label}, hosting multiplayer sessions, and creating content.`,
+        noindex: false,
+      };
+---
+
+<BaseLayout path={docHref(version)} {...meta}>
+  <PageHeader title="Documentation">
+    Guides for playing neoOMSI, hosting multiplayer sessions, and creating
+    content.
+    <nav slot="below" class="pills mt-8" aria-label="Documentation version">
+      {
+        DOC_VERSIONS.map((entry) => (
+          <a
+            class="pill"
+            href={docHref(entry)}
+            aria-current={entry === version ? "page" : undefined}
+          >
+            {entry.label}
+          </a>
+        ))
+      }
+    </nav>
+  </PageHeader>
+
+  <div class="wrap pb-26">
+    <DocsVersionNotice version={version} ids={ids} />
+    <DocsOverview
+      version={version}
+      groups={docGroups(version, ids)}
+      client:load
+    />
+  </div>
+</BaseLayout>
