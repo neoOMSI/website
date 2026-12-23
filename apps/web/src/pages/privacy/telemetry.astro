@@ -8,121 +8,185 @@ import { docPath, url } from "../../lib/routes";
 export const prerender = true;
 
 const formattedExample = JSON.stringify(EXAMPLE_REPORT, null, 2);
+const lineCount = formattedExample.split("\n").length;
 
-const collectedItems = [
-  "Engine version, git commit, build profile, and enabled features",
-  "OS, OS version, CPU model, core/thread count, and total RAM",
-  "GPU, graphics backend, driver version, and dedicated VRAM",
-  "Resolution class, render/output resolution, refresh rate, window mode, HDR/VR state, VSync, and graphics settings/preset",
-  "Frame-time percentiles (including post-warmup steady driving), hitch causes/buckets, CPU/GPU split, GPU pass timings, and process RAM / VRAM / texture streaming counters",
-  "Scene load (AI vehicle, passenger, draw, batch, light, and spot-shadow counts) plus rain/snow/night shares and clock time",
+const collectedGroups = [
+  {
+    icon: "terminal",
+    title: "Build & platform",
+    text: "Engine version, git commit, build profile, enabled features, OS, and OS version.",
+  },
+  {
+    icon: "monitor",
+    title: "Hardware & display",
+    text: "CPU model, core/thread count, total RAM, GPU, backend, driver version, VRAM, and display mode.",
+  },
+  {
+    icon: "tune",
+    title: "Graphics & settings",
+    text: "Render and output resolution, refresh rate, HDR/VR state, VSync, and graphics preset/options.",
+  },
+  {
+    icon: "speed",
+    title: "Timing & hitches",
+    text: "Frame-time percentiles (including post-warmup steady driving), hitch buckets, CPU/GPU split, and GPU passes.",
+  },
+  {
+    icon: "sd_card",
+    title: "Memory & streaming",
+    text: "Peak process RAM, VRAM usage against driver budget, OOM count, and texture streaming counters.",
+  },
+  {
+    icon: "directions_bus",
+    title: "Scene load & weather",
+    text: "AI vehicle, passenger, draw, batch, light, and spot-shadow counts plus rain/snow/night shares and clock time.",
+  },
 ];
 
 const neverCollectedItems = [
-  "No account IDs, usernames, machine names, or device fingerprints",
-  "No map names, bus names, mod lists, file paths, or OMSI\u00a02 contents",
-  "No IP addresses stored in the database (Cloudflare uses request IP transiently for rate limiting only)",
-  "No unrecognized keys or payloads over 32\u00a0KiB (rejected by schema validation)",
+  {
+    title: "Identity & fingerprints",
+    text: "No account IDs, usernames, machine names, or device fingerprints.",
+  },
+  {
+    title: "Content & file paths",
+    text: "No map names, bus names, mod lists, file paths, or OMSI\u00a02 files.",
+  },
+  {
+    title: "Stored IP addresses",
+    text: "Cloudflare uses the request IP briefly for rate limiting only. It is never written to the database.",
+  },
+  {
+    title: "Arbitrary payloads",
+    text: "Unknown keys and reports over 32\u00a0KiB are rejected before storage.",
+  },
 ];
 ---
 
 <BaseLayout path="/privacy/telemetry">
   <PageHeader title="Performance report privacy">
-    Optional anonymous performance summary sent after a driving session, off by default. Enable{" "}
-    <strong class="text-heading">Share anonymous performance reports</strong> under{" "}
-    <strong class="text-heading">Options → Privacy and diagnostics</strong>.
+    Anonymous performance summaries, off by default and deleted after 30 days.
+    <a slot="actions" href="#example-payload" class="btn-quiet gap-2 text-sm">
+      <span>Example payload</span>
+      <Icon name="expand_more" size={16} />
+    </a>
   </PageHeader>
 
-  <section class="wrap pb-26 space-y-10">
-    <div class="grid gap-6 md:grid-cols-2">
-      <article class="card p-6 sm:p-7 space-y-4">
-        <div class="flex items-center gap-2.5">
-          <Icon name="check_circle" size={20} gradient />
-          <h2 class="text-lg font-semibold text-heading">What a report contains</h2>
+  <div class="wrap pb-26 flex flex-col gap-12">
+    <section class="grid gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] border-t border-line pt-8">
+      <h2 class="flex items-center gap-2 text-[1.125rem] font-semibold leading-snug text-heading">
+        <Icon name="settings" size={18} gradient className="shrink-0" />
+        <span>Opt-in</span>
+      </h2>
+      <div class="space-y-3">
+        <p class="max-w-2xl text-sm text-muted leading-relaxed">
+          neoOMSI never sends performance reports automatically. If you want to help us track down
+          slowdowns, enable the toggle in game:
+        </p>
+        <div class="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-line bg-sunken/70 px-3 py-2 text-xs text-heading">
+          <span>Options</span>
+          <Icon name="chevron_right" size={14} className="shrink-0 text-muted" />
+          <span>Privacy and diagnostics</span>
+          <Icon name="chevron_right" size={14} className="shrink-0 text-muted" />
+          <strong class="font-semibold">Share anonymous performance reports</strong>
         </div>
-        <ul class="space-y-3 text-sm text-ink leading-relaxed">
-          {collectedItems.map((item) => (
-            <li class="flex items-start gap-2.5">
-              <Icon name="check" size={17} gradient className="shrink-0 mt-0.5" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </article>
+      </div>
+    </section>
 
-      <article class="card p-6 sm:p-7 space-y-4">
-        <div class="flex items-center gap-2.5">
-          <Icon name="lock" size={20} className="text-heading" />
-          <h2 class="text-lg font-semibold text-heading">What is never collected</h2>
-        </div>
-        <ul class="space-y-3 text-sm text-muted leading-relaxed">
-          {neverCollectedItems.map((item) => (
-            <li class="flex items-start gap-2.5">
-              <Icon name="close" size={17} className="shrink-0 mt-0.5 text-heading" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </article>
-    </div>
-
-    <div class="card p-5 sm:px-6 flex items-center gap-3.5">
-      <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-sunken">
-        <Icon name="schedule" size={18} gradient />
-      </span>
-      <div>
-        <p class="text-sm font-semibold text-heading">30-day retention</p>
-        <p class="text-xs sm:text-sm text-muted">
-          Reports are purged automatically after 30 days.
+    <section class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] border-t border-line pt-10">
+      <div class="space-y-1.5">
+        <h2 class="flex items-center gap-2 text-[1.125rem] font-semibold leading-snug text-heading">
+          <Icon name="check_circle" size={18} gradient className="shrink-0" />
+          <span>What is sent</span>
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Aggregate frame times, memory, hardware, and scene load after a driving session.
         </p>
       </div>
-    </div>
+      <div class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        {collectedGroups.map((group) => (
+          <div class="flex items-start gap-3 pb-5 border-b border-line">
+            <span class="grid size-7 shrink-0 place-items-center rounded-md bg-sunken text-ink mt-0.5">
+              <Icon name={group.icon} size={15} />
+            </span>
+            <div class="space-y-1">
+              <h3 class="text-sm font-semibold text-heading">{group.title}</h3>
+              <p class="text-sm text-muted leading-relaxed">{group.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
 
-    <div class="card p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-semibold text-heading">
-            Example report payload (schema v{EXAMPLE_REPORT.schema})
-          </h2>
-          <p class="text-sm text-muted mt-0.5">
-            Accepted payloads at <code>telemetry.neoomsi.com</code> must match this schema.
-          </p>
+    <section class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] border-t border-line pt-10">
+      <div class="space-y-1.5">
+        <h2 class="flex items-center gap-2 text-[1.125rem] font-semibold leading-snug text-heading">
+          <Icon name="lock" size={18} className="shrink-0 text-emerald-400" />
+          <span>What is never sent</span>
+        </h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Anything outside the allowlisted schema fields is dropped before storage.
+        </p>
+      </div>
+      <dl class="divide-y divide-line border-b border-line">
+        {neverCollectedItems.map((item) => (
+          <div class="grid gap-1 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-6 py-3.5 first:pt-0">
+            <dt class="flex items-center gap-2 text-sm font-semibold text-heading">
+              <Icon name="close" size={14} className="shrink-0 text-emerald-400" />
+              <span>{item.title}</span>
+            </dt>
+            <dd class="text-sm text-muted leading-relaxed">{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="example-payload" class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] border-t border-line pt-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <Icon name="description" size={18} className="shrink-0 text-muted" />
+          <h2 class="text-[1.125rem] font-semibold leading-snug text-heading">Example payload</h2>
+          <span class="rounded-md bg-sunken px-2 py-0.5 text-xs font-mono text-muted">
+            v{EXAMPLE_REPORT.schema}
+          </span>
         </div>
+        <p class="text-sm text-muted leading-relaxed">
+          Payloads sent to <code>telemetry.neoomsi.com</code> must match this exact schema.
+        </p>
         <button
           id="copy-report-btn"
           type="button"
           class="btn-quiet gap-2 text-xs cursor-pointer"
           aria-label="Copy example JSON report"
         >
-          <Icon name="content_copy" size={16} />
+          <Icon name="content_copy" size={15} />
           <span id="copy-report-label">Copy JSON</span>
         </button>
       </div>
+      <div>
+        <details class="fold">
+          <summary class="flex items-center justify-between px-4 py-3 text-sm font-medium text-heading">
+            <span>View example JSON ({lineCount} lines)</span>
+            <Icon name="expand_more" size={18} className="fold-icon" />
+          </summary>
+          <pre
+            id="example-report-json"
+            class="overflow-x-auto border-t border-line p-4 text-xs leading-relaxed text-ink font-mono max-h-[34rem]"
+          ><code>{formattedExample}</code></pre>
+        </details>
+      </div>
+    </section>
 
-      <details class="fold">
-        <summary class="flex items-center justify-between px-4 py-3 text-sm font-medium text-heading">
-          <span>Example JSON ({formattedExample.split("\n").length} lines)</span>
-          <Icon
-            name="expand_more"
-            size={18}
-            className="fold-icon"
-          />
-        </summary>
-        <pre
-          id="example-report-json"
-          class="overflow-x-auto border-t border-line p-4 text-xs leading-relaxed text-ink font-mono"
-        ><code>{formattedExample}</code></pre>
-      </details>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-4 text-sm text-muted pt-2">
+    <div class="flex flex-wrap items-center gap-4 text-sm text-muted border-t border-line pt-8">
       <a href={docPath("USER_GUIDE")} class="link">Read the user guide</a>
+      <span aria-hidden="true">·</span>
+      <a href={url("/privacy/")} class="link">Privacy policy</a>
       <span aria-hidden="true">·</span>
       <a href={url("/faq/")} class="link">FAQ</a>
       <span aria-hidden="true">·</span>
       <a href={url("/")} class="link">Back to home</a>
     </div>
-  </section>
+  </div>
 
   <script>
     const btn = document.getElementById("copy-report-btn");
