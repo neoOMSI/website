@@ -7,6 +7,44 @@ function report() {
   return JSON.parse(JSON.stringify(EXAMPLE_REPORT));
 }
 
+function schema3Report() {
+  const r = report();
+  r.schema = 3;
+  r.game_version = "0.4.0-nightly.g5005a6fc";
+  delete r.display.vr;
+  delete r.warmup.steady_frame;
+  r.memory = { peak_process_ram_mb: r.memory.peak_process_ram_mb };
+  delete r.hitches.size_buckets.under_33ms;
+  r.graphics_settings = {
+    max_fps: 1000,
+    msaa: 8,
+    post_aa: "fxaa",
+    reflections: true,
+    render_scale: 0.0,
+    shadows: true,
+    ssao: true,
+    upscaler: "off",
+    vsync: false,
+  };
+  for (const key of [
+    "rain_share",
+    "snow_share",
+    "night_share",
+    "draws_avg",
+    "draws_max",
+    "batches_avg",
+    "batches_max",
+    "visible_instances_avg",
+    "lights_grid_avg",
+    "spot_shadow_maps_avg",
+    "spot_shadow_maps_max",
+  ]) {
+    delete r.scene[key];
+  }
+  r.top_gpu_passes = r.top_gpu_passes.map(({ pass, mean_ms, samples }) => ({ pass, mean_ms, samples }));
+  return r;
+}
+
 function schema2Report() {
   return {
     schema: 2,
@@ -176,27 +214,40 @@ function request(body, { method = "POST", url = "https://telemetry.neoomsi.com/v
   });
 }
 
-test("stores a valid Schema 3 summary without storing the caller IP", async () => {
+test("stores a valid Schema 4 summary without storing the caller IP", async () => {
   const h = harness();
   const response = await worker.fetch(request(report()), h.env);
 
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(h.inserted.length, 1);
-  assert.equal(h.inserted[0][1], "0.4.0-nightly.g5005a6fc");
+  assert.equal(h.inserted[0][1], "0.5.0-dev.g93c2006d");
   const stored = JSON.parse(h.inserted[0][2]);
-  assert.equal(stored.schema, 3);
+  assert.equal(stored.schema, 4);
   assert.equal(stored.frame.p95_ms, 19.5);
   assert.equal(stored.build.profile, "release");
   assert.equal(stored.platform.cpu, "AMD Ryzen 7 7800X3D 8-Core Processor");
   assert.equal(stored.gpu.vram_mb, 12288);
   assert.equal(stored.display.window_mode, "fullscreen");
-  assert.equal(stored.hitches.size_buckets["33_50ms"], 2);
-  assert.equal(stored.scene.vehicles_avg, 18.2);
+  assert.equal(stored.display.vr, false);
+  assert.equal(stored.hitches.size_buckets.under_33ms, 0);
+  assert.equal(stored.memory.tex_swaps, 42);
+  assert.equal(stored.scene.draws_avg, 4820.1);
+  assert.equal(stored.top_gpu_passes[0].p95_ms, 58.5);
   assert.equal(h.inserted[0].length, 3);
 });
 
-test("privacy-page example matches the accepted Schema 3 report schema", async () => {
+test("accepts a valid Schema 3 report and unknown commit in Schema 4", async () => {
+  const h3 = harness();
+  assert.equal((await worker.fetch(request(schema3Report()), h3.env)).status, 204);
+  assert.equal(JSON.parse(h3.inserted[0][2]).schema, 3);
+
+  const h4 = harness();
+  const unknownCommit = { ...report(), build: { ...report().build, commit: "unknown" } };
+  assert.equal((await worker.fetch(request(unknownCommit), h4.env)).status, 204);
+});
+
+test("privacy-page example matches the accepted Schema 4 report schema", async () => {
   const h = harness();
   const response = await worker.fetch(request(EXAMPLE_REPORT), h.env);
 
@@ -240,9 +291,14 @@ test("accepts a Schema 3 report with nullable fields omitted or null", async () 
       seconds_excluded: 0,
       stats_exclude_warmup: false,
       first_30s_frame: null,
+      steady_frame: null,
     },
     memory: {
+      ...report().memory,
       peak_process_ram_mb: null,
+      vram_used_mean_mb: null,
+      vram_used_max_mb: null,
+      vram_budget_min_mb: null,
     },
     scene: minimalScene,
   };
@@ -421,6 +477,10 @@ test("rejects bad types and oversized strings", async () => {
     { ...report(), display: { ...report().display, window_mode: "invalid_mode" } },
     { ...report(), gpu: { ...report().gpu, vram_mb: -10 } },
     { ...report(), platform: { ...report().platform, physical_cores: -1 } },
+    { ...schema3Report(), build: { ...schema3Report().build, commit: "unknown" } },
+    { ...schema3Report(), display: { ...schema3Report().display, vr: false } },
+    { ...report(), memory: { ...report().memory, tex_shrink: -1 } },
+    { ...report(), scene: { ...report().scene, rain_share: 1.5 } },
   ];
 
   for (const c of badCases) {

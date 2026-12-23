@@ -10,11 +10,12 @@ export const prerender = true;
 const formattedExample = JSON.stringify(EXAMPLE_REPORT, null, 2);
 
 const collectedItems = [
-  "Engine version, build profile, and enabled features",
-  "OS, CPU model, core/thread count, and total RAM",
-  "GPU, graphics backend, driver version, and VRAM",
-  "Resolution class, refresh rate, VSync, and graphics preset",
-  "Frame-time percentiles, hitch causes, CPU/GPU split, and scene buckets (AI counts, rain, time of day)",
+  "Engine version, git commit, build profile, and enabled features",
+  "OS, OS version, CPU model, core/thread count, and total RAM",
+  "GPU, graphics backend, driver version, and dedicated VRAM",
+  "Resolution class, render/output resolution, refresh rate, window mode, HDR/VR state, VSync, and graphics settings/preset",
+  "Frame-time percentiles (including post-warmup steady driving), hitch causes/buckets, CPU/GPU split, GPU pass timings, and process RAM / VRAM / texture streaming counters",
+  "Scene load (AI vehicle, passenger, draw, batch, light, and spot-shadow counts) plus rain/snow/night shares and clock time",
 ];
 
 const neverCollectedItems = [

@@ -1,10 +1,10 @@
-import type { TelemetryReportV3 } from "./validator.ts";
+import type { TelemetryReportV4 } from "./validator.ts";
 
 export const EXAMPLE_REPORT = {
-  schema: 3,
-  game_version: "0.4.0-nightly.g5005a6fc",
+  schema: 4,
+  game_version: "0.5.0-dev.g93c2006d",
   build: {
-    commit: "5005a6fc1234567890abcdef1234567890abcdef",
+    commit: "93c2006d1234567890abcdef1234567890abcdef",
     profile: "release",
     features: ["devtools"],
   },
@@ -32,11 +32,13 @@ export const EXAMPLE_REPORT = {
     refresh_rate_hz: 144,
     render_resolution: [2560, 1440],
     resolution_class: "1440p",
+    vr: false,
     vsync: false,
     window_mode: "fullscreen",
   },
   preset: "custom",
   graphics_settings: {
+    anisotropy: 8,
     max_fps: 1000,
     msaa: 8,
     post_aa: "fxaa",
@@ -44,7 +46,10 @@ export const EXAMPLE_REPORT = {
     render_scale: 0.0,
     shadows: true,
     ssao: true,
+    texture_memory: 0,
+    upscale_quality: "balanced",
     upscaler: "off",
+    volumetric_light: true,
     vsync: false,
   },
   session_seconds: 106,
@@ -88,9 +93,30 @@ export const EXAMPLE_REPORT = {
       p99_ms: 25.0,
       p99_9_ms: 35.0,
     },
+    steady_frame: {
+      frames: 4500,
+      low_01pct_fps: 33.33,
+      low_1pct_fps: 47.62,
+      max_ms: 48.5,
+      mean_ms: 15.8,
+      p50_ms: 15.2,
+      p95_ms: 18.5,
+      p99_ms: 21.0,
+      p99_9_ms: 30.0,
+    },
   },
   memory: {
+    oom_events: 0,
+    over_budget_frame_share: 0.0,
     peak_process_ram_mb: 2450,
+    tex_evict: 0,
+    tex_new_mb: 412.5,
+    tex_restore: 12,
+    tex_shrink: 15,
+    tex_swaps: 42,
+    vram_budget_min_mb: 11500,
+    vram_used_max_mb: 6840,
+    vram_used_mean_mb: 5920.5,
   },
   limiter: {
     active: false,
@@ -144,6 +170,7 @@ export const EXAMPLE_REPORT = {
     mean_ms: 42.62,
     per_minute: 2.26,
     size_buckets: {
+      under_33ms: 0,
       "33_50ms": 2,
       "50_100ms": 1,
       "100_250ms": 1,
@@ -165,17 +192,27 @@ export const EXAMPLE_REPORT = {
     ],
   },
   scene: {
+    batches_avg: 2150.4,
+    batches_max: 3890,
+    draws_avg: 4820.1,
+    draws_max: 8910,
     instances: {
       "100k_300k": 0.8,
       "10k_30k": 0.037,
       "30k_100k": 0.163,
     },
+    lights_grid_avg: 184.5,
+    night_share: 0.0,
     people: {
       "200_plus": 1.0,
     },
     people_avg: 24.5,
     people_max: 42,
     rain: false,
+    rain_share: 0.0,
+    snow_share: 0.0,
+    spot_shadow_maps_avg: 4.2,
+    spot_shadow_maps_max: 12,
     time_of_day: "14:30",
     traffic: {
       traffic_0_19: 0.034,
@@ -183,6 +220,7 @@ export const EXAMPLE_REPORT = {
     },
     vehicles_avg: 18.2,
     vehicles_max: 35,
+    visible_instances_avg: 3210.8,
   },
   top_frame_stages: [
     {
@@ -200,17 +238,23 @@ export const EXAMPLE_REPORT = {
   ],
   top_gpu_passes: [
     {
+      max_ms: 61.2,
       mean_ms: 52.889,
+      p95_ms: 58.5,
       pass: "(all passes)",
       samples: 5,
     },
     {
+      max_ms: 60.4,
       mean_ms: 52.475,
+      p95_ms: 57.9,
       pass: "(sum of passes)",
       samples: 5,
     },
     {
+      max_ms: 28.1,
       mean_ms: 24.591,
+      p95_ms: 27.0,
       pass: "window capture 2",
       samples: 3,
     },
@@ -237,4 +281,4 @@ export const EXAMPLE_REPORT = {
       ],
     },
   },
-} satisfies TelemetryReportV3;
+} satisfies TelemetryReportV4;

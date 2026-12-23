@@ -26,11 +26,14 @@ export const HISTOGRAM_BUCKETS = [
 ] as const;
 
 export const HITCH_SIZE_BUCKETS = ["33_50ms", "50_100ms", "100_250ms", "over_250ms"] as const;
+export const HITCH_SIZE_BUCKETS_V4 = ["under_33ms", ...HITCH_SIZE_BUCKETS] as const;
 
 export type HistogramBucket = (typeof HISTOGRAM_BUCKETS)[number];
 export type Histogram = Record<HistogramBucket, number>;
 export type HitchSizeBucket = (typeof HITCH_SIZE_BUCKETS)[number];
 export type HitchSizeBuckets = Record<HitchSizeBucket, number>;
+export type HitchSizeBucketV4 = (typeof HITCH_SIZE_BUCKETS_V4)[number];
+export type HitchSizeBucketsV4 = Record<HitchSizeBucketV4, number>;
 
 export interface FrameDistribution {
   frames: number;
@@ -133,8 +136,12 @@ export interface DisplayInfoV3 extends DisplayInfoV2 {
   hdr: boolean;
 }
 
+export interface DisplayInfoV4 extends DisplayInfoV3 {
+  vr: boolean;
+}
+
 export type QualityPreset = "custom" | "low" | "medium" | "high" | "ultra";
-export type GraphicsSettingsKey =
+export type GraphicsSettingsKeyV3 =
   | "graphics"
   | "msaa"
   | "post_aa"
@@ -145,6 +152,29 @@ export type GraphicsSettingsKey =
   | "reflections"
   | "vsync"
   | "max_fps";
+export type GraphicsSettingsKey =
+  | GraphicsSettingsKeyV3
+  | "upscale_quality"
+  | "shadow_quality"
+  | "shadow_size"
+  | "lamp_shadows"
+  | "puddle_reflections"
+  | "window_reflections"
+  | "lighting_quality"
+  | "volumetric_light"
+  | "mirror_size"
+  | "mirror_refresh"
+  | "upgraded_mirrors"
+  | "cloud_quality"
+  | "snow_quality"
+  | "spray_quality"
+  | "texture_memory"
+  | "texture_compression"
+  | "anisotropy"
+  | "view_distance"
+  | "max_obj_dist"
+  | "min_fps"
+  | "triple_screen";
 export type GraphicsSettings = Partial<Record<GraphicsSettingsKey, string | boolean | number>>;
 
 export interface WarmupInfo {
@@ -153,8 +183,25 @@ export interface WarmupInfo {
   first_30s_frame: FrameDistributionV3Optional | null;
 }
 
+export interface WarmupInfoV4 extends WarmupInfo {
+  steady_frame: FrameDistributionV3Optional | null;
+}
+
 export interface MemoryInfo {
   peak_process_ram_mb: number | null;
+}
+
+export interface MemoryInfoV4 extends MemoryInfo {
+  vram_used_mean_mb: number | null;
+  vram_used_max_mb: number | null;
+  vram_budget_min_mb: number | null;
+  over_budget_frame_share: number;
+  oom_events: number;
+  tex_shrink: number;
+  tex_restore: number;
+  tex_evict: number;
+  tex_swaps: number;
+  tex_new_mb: number;
 }
 
 export interface LimiterInfo {
@@ -186,6 +233,11 @@ export interface HitchesInfoV3 extends HitchesInfoV2 {
   slowest: SlowestHitch[];
 }
 
+export interface HitchesInfoV4 extends HitchesInfoV2 {
+  size_buckets: HitchSizeBucketsV4;
+  slowest: SlowestHitch[];
+}
+
 export interface SceneInfoV2 {
   instances: Record<string, number>;
   traffic: Record<string, number>;
@@ -201,10 +253,29 @@ export interface SceneInfoV3 extends SceneInfoV2 {
   rain: boolean;
 }
 
+export interface SceneInfoV4 extends SceneInfoV3 {
+  rain_share: number;
+  snow_share: number;
+  night_share: number;
+  draws_avg: number;
+  draws_max: number;
+  batches_avg: number;
+  batches_max: number;
+  visible_instances_avg: number;
+  lights_grid_avg: number;
+  spot_shadow_maps_avg: number;
+  spot_shadow_maps_max: number;
+}
+
 export interface GpuPassTiming {
   pass: string;
   mean_ms: number;
   samples: number;
+}
+
+export interface GpuPassTimingV4 extends GpuPassTiming {
+  p95_ms: number;
+  max_ms: number;
 }
 
 export interface SegmentReportV2 {
@@ -271,7 +342,37 @@ export interface TelemetryReportV3 {
   segments: Record<string, SegmentReportV3>;
 }
 
-export type TelemetryReport = TelemetryReportV2 | TelemetryReportV3;
+export interface TelemetryReportV4 {
+  schema: 4;
+  game_version: string;
+  build: BuildInfo;
+  platform: PlatformInfoV3;
+  gpu: GpuInfoV3 | null;
+  display: DisplayInfoV4;
+  preset: QualityPreset;
+  graphics_settings: GraphicsSettings;
+  session_seconds: number;
+  average_fps: number;
+  low_1pct_fps: number;
+  low_01pct_fps: number;
+  frame: FrameDistributionV3;
+  slow_frames_over_33ms: number;
+  slow_frames_over_50ms: number;
+  warmup: WarmupInfoV4;
+  memory: MemoryInfoV4;
+  limiter: LimiterInfo;
+  limit_share: LimitShare;
+  frame_split_ms: FrameSplitMs;
+  stages: StageHistogram[];
+  waits: StageHistogram[];
+  hitches: HitchesInfoV4;
+  scene: SceneInfoV4;
+  top_frame_stages: StageTiming[];
+  top_gpu_passes: GpuPassTimingV4[];
+  segments: Record<string, SegmentReportV3>;
+}
+
+export type TelemetryReport = TelemetryReportV2 | TelemetryReportV3 | TelemetryReportV4;
 export type ValidatedReport = TelemetryReport;
 
 export function isHistogram(value: unknown): value is Histogram {
@@ -384,14 +485,16 @@ export const SCHEMA_3_KEYS = [
 export function validReport(value: unknown): value is ValidatedReport {
   if (!isRecord(value)) return false;
 
-  if (value.schema !== 2 && value.schema !== 3) return false;
+  if (value.schema !== 2 && value.schema !== 3 && value.schema !== 4) return false;
   const schema = value.schema;
+  const isV3Plus = schema >= 3;
+  const isV4 = schema === 4;
 
-  if (!hasOnlyKeys(value, schema === 3 ? SCHEMA_3_KEYS : SCHEMA_2_KEYS)) return false;
+  if (!hasOnlyKeys(value, isV3Plus ? SCHEMA_3_KEYS : SCHEMA_2_KEYS)) return false;
   if (typeof value.game_version !== "string" || value.game_version.length > 64) return false;
   if (!safeInteger(value.session_seconds, 0, 7 * 24 * 3600)) return false;
   if (!finiteNumber(value.average_fps, 0, 100_000)) return false;
-  if (schema === 3) {
+  if (isV3Plus) {
     if (!finiteNumber(value.low_1pct_fps, 0, 100_000) || !finiteNumber(value.low_01pct_fps, 0, 100_000)) {
       return false;
     }
@@ -399,7 +502,7 @@ export function validReport(value: unknown): value is ValidatedReport {
   if (!safeInteger(value.slow_frames_over_33ms, 0, 10_000_000)) return false;
   if (!safeInteger(value.slow_frames_over_50ms, 0, 10_000_000)) return false;
   if (!isDistribution(value.frame, schema)) return false;
-  if (schema === 3) {
+  if (isV3Plus) {
     const f = value.frame as Record<string, unknown>;
     if (
       f.p99_9_ms === undefined ||
@@ -412,12 +515,15 @@ export function validReport(value: unknown): value is ValidatedReport {
   }
   if (!isLimitShare(value.limit_share)) return false;
 
-  if (schema === 3) {
+  if (isV3Plus) {
     const b = value.build;
     if (!isRecord(b) || !hasOnlyKeys(b, ["commit", "profile", "features"])) {
       return false;
     }
-    if (typeof b.commit !== "string" || !/^[0-9a-fA-F]{1,40}$/.test(b.commit)) return false;
+    const commitOk = isV4
+      ? /^([0-9a-fA-F]{1,40}|unknown)$/.test(String(b.commit))
+      : /^[0-9a-fA-F]{1,40}$/.test(String(b.commit));
+    if (typeof b.commit !== "string" || !commitOk) return false;
     if (typeof b.profile !== "string" || !/^[a-zA-Z0-9_-]{1,16}$/.test(b.profile)) return false;
     if (
       !Array.isArray(b.features) ||
@@ -430,10 +536,9 @@ export function validReport(value: unknown): value is ValidatedReport {
 
   const p = value.platform;
   if (!isRecord(p)) return false;
-  const platformKeys =
-    schema === 3
-      ? ["os", "os_version", "arch", "cpu", "logical_threads", "physical_cores", "memory_mb"]
-      : ["os", "arch", "logical_threads", "memory_mb"];
+  const platformKeys = isV3Plus
+    ? ["os", "os_version", "arch", "cpu", "logical_threads", "physical_cores", "memory_mb"]
+    : ["os", "arch", "logical_threads", "memory_mb"];
   if (!hasOnlyKeys(p, platformKeys)) return false;
   if (
     !(["windows", "macos", "linux", "freebsd", "unknown"] as unknown[]).includes(p.os) ||
@@ -444,7 +549,7 @@ export function validReport(value: unknown): value is ValidatedReport {
   ) {
     return false;
   }
-  if (schema === 3) {
+  if (isV3Plus) {
     if (p.os_version !== null && (typeof p.os_version !== "string" || p.os_version.length > 64)) return false;
     if (p.cpu !== null && (typeof p.cpu !== "string" || p.cpu.length > 64)) return false;
     if (p.physical_cores !== null && !safeInteger(p.physical_cores, 0, 1024)) return false;
@@ -453,10 +558,9 @@ export function validReport(value: unknown): value is ValidatedReport {
   if (value.gpu !== null) {
     if (!isRecord(value.gpu)) return false;
     const g = value.gpu;
-    const gpuKeys =
-      schema === 3
-        ? ["adapter", "backend", "type", "vendor", "driver", "driver_info", "vram_mb"]
-        : ["adapter", "backend", "type", "vendor", "driver", "driver_info"];
+    const gpuKeys = isV3Plus
+      ? ["adapter", "backend", "type", "vendor", "driver", "driver_info", "vram_mb"]
+      : ["adapter", "backend", "type", "vendor", "driver", "driver_info"];
     if (!hasOnlyKeys(g, gpuKeys)) return false;
     if (typeof g.adapter !== "string" || g.adapter.length > 160) return false;
     if (typeof g.backend !== "string" || g.backend.length > 16) return false;
@@ -464,15 +568,16 @@ export function validReport(value: unknown): value is ValidatedReport {
     if (typeof g.vendor !== "string" || !/^[a-zA-Z0-9_#x]{1,16}$/.test(g.vendor)) return false;
     if (typeof g.driver !== "string" || g.driver.length > 64) return false;
     if (typeof g.driver_info !== "string" || g.driver_info.length > 64) return false;
-    if (schema === 3 && g.vram_mb !== undefined && g.vram_mb !== null && !safeInteger(g.vram_mb, 0, 1_000_000)) {
+    if (isV3Plus && g.vram_mb !== undefined && g.vram_mb !== null && !safeInteger(g.vram_mb, 0, 1_000_000)) {
       return false;
     }
   }
 
   const disp = value.display;
   if (!isRecord(disp)) return false;
-  const displayKeys =
-    schema === 3
+  const displayKeys = isV4
+    ? ["resolution_class", "vsync", "window_mode", "refresh_rate_hz", "render_resolution", "output_resolution", "hdr", "vr"]
+    : isV3Plus
       ? ["resolution_class", "vsync", "window_mode", "refresh_rate_hz", "render_resolution", "output_resolution", "hdr"]
       : ["resolution_class", "vsync"];
   if (!hasOnlyKeys(disp, displayKeys)) return false;
@@ -485,7 +590,7 @@ export function validReport(value: unknown): value is ValidatedReport {
     return false;
   }
   if (disp.vsync !== null && typeof disp.vsync !== "boolean") return false;
-  if (schema === 3) {
+  if (isV3Plus) {
     if (
       disp.window_mode !== null &&
       (typeof disp.window_mode !== "string" || !["fullscreen", "borderless", "windowed"].includes(disp.window_mode))
@@ -498,17 +603,14 @@ export function validReport(value: unknown): value is ValidatedReport {
       (Array.isArray(val) && val.length === 2 && safeInteger(val[0], 1, 32768) && safeInteger(val[1], 1, 32768));
     if (!isResPair(disp.render_resolution) || !isResPair(disp.output_resolution)) return false;
     if (typeof disp.hdr !== "boolean") return false;
+    if (isV4 && typeof disp.vr !== "boolean") return false;
   }
 
   if (typeof value.preset !== "string" || !["custom", "low", "medium", "high", "ultra"].includes(value.preset)) {
     return false;
   }
 
-  const settings = value.graphics_settings;
-  if (!isRecord(settings) || Object.keys(settings).length > 10) {
-    return false;
-  }
-  const allowedSettings = [
+  const allowedSettingsV3 = [
     "graphics",
     "msaa",
     "post_aa",
@@ -520,13 +622,44 @@ export function validReport(value: unknown): value is ValidatedReport {
     "vsync",
     "max_fps",
   ];
+  const allowedSettingsV4 = [
+    ...allowedSettingsV3,
+    "upscale_quality",
+    "shadow_quality",
+    "shadow_size",
+    "lamp_shadows",
+    "puddle_reflections",
+    "window_reflections",
+    "lighting_quality",
+    "volumetric_light",
+    "mirror_size",
+    "mirror_refresh",
+    "upgraded_mirrors",
+    "cloud_quality",
+    "snow_quality",
+    "spray_quality",
+    "texture_memory",
+    "texture_compression",
+    "anisotropy",
+    "view_distance",
+    "max_obj_dist",
+    "min_fps",
+    "triple_screen",
+  ];
+  const allowedSettings = isV4 ? allowedSettingsV4 : allowedSettingsV3;
+  const maxSettingKeys = isV4 ? 32 : 10;
+  const maxSettingNumber = isV4 ? 100_000 : 10_000;
+  const settings = value.graphics_settings;
+  if (!isRecord(settings) || Object.keys(settings).length > maxSettingKeys) {
+    return false;
+  }
   if (
     !Object.entries(settings).every(
       ([key, setting]) =>
         allowedSettings.includes(key) &&
         ((typeof setting === "string" && setting.length <= 32) ||
           typeof setting === "boolean" ||
-          (typeof setting === "number" && Number.isFinite(setting) && Math.abs(setting) <= 10_000)),
+          (typeof setting === "number" && Number.isFinite(setting) && Math.abs(setting) <= maxSettingNumber)),
     )
   ) {
     return false;
@@ -539,18 +672,53 @@ export function validReport(value: unknown): value is ValidatedReport {
 
   if (!isStageHistList(value.stages, 16) || !isStageHistList(value.waits, 16)) return false;
 
-  if (schema === 3) {
+  if (isV3Plus) {
     const w = value.warmup;
-    if (!isRecord(w) || !hasOnlyKeys(w, ["seconds_excluded", "stats_exclude_warmup", "first_30s_frame"])) {
+    const warmupKeys = isV4
+      ? ["seconds_excluded", "stats_exclude_warmup", "first_30s_frame", "steady_frame"]
+      : ["seconds_excluded", "stats_exclude_warmup", "first_30s_frame"];
+    if (!isRecord(w) || !hasOnlyKeys(w, warmupKeys)) {
       return false;
     }
     if (!safeInteger(w.seconds_excluded, 0, 10_000)) return false;
     if (typeof w.stats_exclude_warmup !== "boolean") return false;
-    if (w.first_30s_frame !== null && !isDistribution(w.first_30s_frame, 3)) return false;
+    if (w.first_30s_frame !== null && !isDistribution(w.first_30s_frame, schema)) return false;
+    if (isV4 && w.steady_frame !== null && !isDistribution(w.steady_frame, schema)) return false;
 
     const m = value.memory;
-    if (!isRecord(m) || !hasOnlyKeys(m, ["peak_process_ram_mb"])) return false;
+    const memoryKeys = isV4
+      ? [
+          "peak_process_ram_mb",
+          "vram_used_mean_mb",
+          "vram_used_max_mb",
+          "vram_budget_min_mb",
+          "over_budget_frame_share",
+          "oom_events",
+          "tex_shrink",
+          "tex_restore",
+          "tex_evict",
+          "tex_swaps",
+          "tex_new_mb",
+        ]
+      : ["peak_process_ram_mb"];
+    if (!isRecord(m) || !hasOnlyKeys(m, memoryKeys)) return false;
     if (m.peak_process_ram_mb !== null && !safeInteger(m.peak_process_ram_mb, 0, 10_000_000)) return false;
+    if (isV4) {
+      if (m.vram_used_mean_mb !== null && !finiteNumber(m.vram_used_mean_mb, 0, 1_000_000)) return false;
+      if (m.vram_used_max_mb !== null && !safeInteger(m.vram_used_max_mb, 0, 1_000_000)) return false;
+      if (m.vram_budget_min_mb !== null && !safeInteger(m.vram_budget_min_mb, 0, 1_000_000)) return false;
+      if (!finiteNumber(m.over_budget_frame_share, 0, 1.05)) return false;
+      if (
+        !safeInteger(m.oom_events, 0, 1_000_000) ||
+        !safeInteger(m.tex_shrink, 0, 10_000_000) ||
+        !safeInteger(m.tex_restore, 0, 10_000_000) ||
+        !safeInteger(m.tex_evict, 0, 10_000_000) ||
+        !safeInteger(m.tex_swaps, 0, 10_000_000) ||
+        !finiteNumber(m.tex_new_mb, 0, 10_000_000)
+      ) {
+        return false;
+      }
+    }
 
     const lim = value.limiter;
     if (!isRecord(lim) || !hasOnlyKeys(lim, ["active", "paced_frame_share"])) {
@@ -562,10 +730,9 @@ export function validReport(value: unknown): value is ValidatedReport {
 
   const h = value.hitches;
   if (!isRecord(h)) return false;
-  const hitchKeys =
-    schema === 3
-      ? ["count", "per_minute", "mean_ms", "limit_share", "causes", "size_buckets", "slowest"]
-      : ["count", "per_minute", "mean_ms", "limit_share", "causes"];
+  const hitchKeys = isV3Plus
+    ? ["count", "per_minute", "mean_ms", "limit_share", "causes", "size_buckets", "slowest"]
+    : ["count", "per_minute", "mean_ms", "limit_share", "causes"];
   if (!hasOnlyKeys(h, hitchKeys)) return false;
   if (
     !safeInteger(h.count, 0, 10_000_000) ||
@@ -591,13 +758,14 @@ export function validReport(value: unknown): value is ValidatedReport {
   ) {
     return false;
   }
-  if (schema === 3) {
+  if (isV3Plus) {
     const sb = h.size_buckets;
+    const expectedBuckets = isV4 ? HITCH_SIZE_BUCKETS_V4 : HITCH_SIZE_BUCKETS;
     if (!isRecord(sb)) return false;
     if (
-      !hasOnlyKeys(sb, HITCH_SIZE_BUCKETS) ||
-      Object.keys(sb).length !== HITCH_SIZE_BUCKETS.length ||
-      !HITCH_SIZE_BUCKETS.every((k) => safeInteger(sb[k], 0, 10_000_000))
+      !hasOnlyKeys(sb, expectedBuckets) ||
+      Object.keys(sb).length !== expectedBuckets.length ||
+      !expectedBuckets.every((k) => safeInteger(sb[k], 0, 10_000_000))
     ) {
       return false;
     }
@@ -620,8 +788,30 @@ export function validReport(value: unknown): value is ValidatedReport {
 
   const sc = value.scene;
   if (!isRecord(sc)) return false;
-  const sceneKeys =
-    schema === 3
+  const sceneKeys = isV4
+    ? [
+        "instances",
+        "traffic",
+        "people",
+        "vehicles_avg",
+        "vehicles_max",
+        "people_avg",
+        "people_max",
+        "time_of_day",
+        "rain",
+        "rain_share",
+        "snow_share",
+        "night_share",
+        "draws_avg",
+        "draws_max",
+        "batches_avg",
+        "batches_max",
+        "visible_instances_avg",
+        "lights_grid_avg",
+        "spot_shadow_maps_avg",
+        "spot_shadow_maps_max",
+      ]
+    : isV3Plus
       ? ["instances", "traffic", "people", "vehicles_avg", "vehicles_max", "people_avg", "people_max", "time_of_day", "rain"]
       : ["instances", "traffic", "people"];
   if (!hasOnlyKeys(sc, sceneKeys)) return false;
@@ -632,7 +822,7 @@ export function validReport(value: unknown): value is ValidatedReport {
       if (typeof k !== "string" || k.length > 32 || !finiteNumber(v, 0, 1.05)) return false;
     }
   }
-  if (schema === 3) {
+  if (isV3Plus) {
     if (!finiteNumber(sc.vehicles_avg, 0, 100_000)) return false;
     if (!safeInteger(sc.vehicles_max, 0, 100_000)) return false;
     if (!finiteNumber(sc.people_avg, 0, 100_000)) return false;
@@ -641,22 +831,44 @@ export function validReport(value: unknown): value is ValidatedReport {
       return false;
     }
     if (typeof sc.rain !== "boolean") return false;
+    if (isV4) {
+      if (
+        !finiteNumber(sc.rain_share, 0, 1.05) ||
+        !finiteNumber(sc.snow_share, 0, 1.05) ||
+        !finiteNumber(sc.night_share, 0, 1.05) ||
+        !finiteNumber(sc.draws_avg, 0, 1_000_000) ||
+        !safeInteger(sc.draws_max, 0, 1_000_000) ||
+        !finiteNumber(sc.batches_avg, 0, 1_000_000) ||
+        !safeInteger(sc.batches_max, 0, 1_000_000) ||
+        !finiteNumber(sc.visible_instances_avg, 0, 10_000_000) ||
+        !finiteNumber(sc.lights_grid_avg, 0, 100_000) ||
+        !finiteNumber(sc.spot_shadow_maps_avg, 0, 1_000) ||
+        !safeInteger(sc.spot_shadow_maps_max, 0, 1_000)
+      ) {
+        return false;
+      }
+    }
   }
 
   if (!isStageList(value.top_frame_stages, 12)) return false;
 
+  const gpuPassKeys = isV4 ? ["pass", "mean_ms", "p95_ms", "max_ms", "samples"] : ["pass", "mean_ms", "samples"];
   if (
     !Array.isArray(value.top_gpu_passes) ||
     value.top_gpu_passes.length > 16 ||
     !value.top_gpu_passes.every((pass) => {
       if (!isRecord(pass)) return false;
-      return (
-        hasOnlyKeys(pass, ["pass", "mean_ms", "samples"]) &&
+      const baseOk =
+        hasOnlyKeys(pass, gpuPassKeys) &&
         typeof pass.pass === "string" &&
         (pass.pass === "(all passes)" || pass.pass === "(sum of passes)" || /^[a-zA-Z0-9_. +:()-]{1,80}$/.test(pass.pass)) &&
         finiteNumber(pass.mean_ms, 0, 10_000) &&
-        safeInteger(pass.samples, 0, 10_000_000)
-      );
+        safeInteger(pass.samples, 0, 10_000_000);
+      if (!baseOk) return false;
+      if (isV4) {
+        return finiteNumber(pass.p95_ms, 0, 10_000) && finiteNumber(pass.max_ms, 0, 10_000);
+      }
+      return true;
     })
   ) {
     return false;
