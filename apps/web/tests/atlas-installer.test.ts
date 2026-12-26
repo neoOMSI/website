@@ -14,7 +14,7 @@ import {
   INSTALLER_PLATFORMS,
   installerPath,
   isValidInstallerPlatform,
-  resolveInstallerDownloadUrl,
+  resolveInstallerAsset,
 } from "../src/lib/installer";
 import {
   detectDesktopFamilyBuild,
@@ -209,46 +209,46 @@ describe("installer helpers", () => {
 
   it("validates installer manifests and constructs safe download URLs", () => {
     expect(
-      resolveInstallerDownloadUrl("win_x64", {
+      resolveInstallerAsset("win_x64", {
         version: "0.4.0+1",
         files: [{ name: "readme.txt" }, { name: "neoOMSI-Installer.exe" }],
-      }),
+      })?.location,
     ).toBe(
       `${INSTALLER_ORIGIN}/0.4.0%2B1/win_x64/download/neoOMSI-Installer.exe`,
     );
 
     expect(
-      resolveInstallerDownloadUrl("mac_arm64", {
+      resolveInstallerAsset("mac_arm64", {
         version: "1.2.0-rc.1",
         files: [{ name: "neoomsi-installer.zip" }],
-      }),
+      })?.location,
     ).toBe(
       `${INSTALLER_ORIGIN}/1.2.0-rc.1/mac_arm64/download/neoomsi-installer.zip`,
     );
 
     expect(
-      resolveInstallerDownloadUrl("linux_x64", {
+      resolveInstallerAsset("linux_x64", {
         version: "1.0.0",
         files: [{ name: "neoomsi-installer" }],
-      }),
+      })?.location,
     ).toBe(`${INSTALLER_ORIGIN}/1.0.0/linux_x64/download/neoomsi-installer`);
 
     expect(
-      resolveInstallerDownloadUrl("win_x64", {
+      resolveInstallerAsset("win_x64", {
         version: "../escape",
         files: [{ name: "neoomsi-installer.exe" }],
       }),
     ).toBeNull();
 
     expect(
-      resolveInstallerDownloadUrl("win_x64", {
+      resolveInstallerAsset("win_x64", {
         version: "1.0.0",
         files: [{ name: "evil.exe" }],
       }),
     ).toBeNull();
 
     expect(
-      resolveInstallerDownloadUrl("unknown", {
+      resolveInstallerAsset("unknown", {
         version: "1.0.0",
         files: [{ name: "neoomsi-installer.exe" }],
       }),
@@ -503,6 +503,61 @@ describe("astro server endpoints", () => {
     );
     expect(methodNotAllowed.status).toBe(405);
     expect(methodNotAllowed.headers.get("Allow")).toBe("GET, HEAD");
+  });
+
+  it.each([
+    ["win_x64", ".exe", "application/x-msdownload"],
+    ["win_arm64", ".exe", "application/octet-stream"],
+    ["mac_x64", ".zip", "application/zip"],
+    ["mac_arm64", ".zip", "application/zip"],
+    ["linux_x64", "", "application/octet-stream"],
+    ["linux_arm64", "", "application/octet-stream"],
+  ])("redirects GET and HEAD for %s without an attachment header", async (platform, ext, type) => {
+    const name = "neoOMSI-Installer" + ext;
+    const location = `${INSTALLER_ORIGIN}/2.0.0/${platform}/download/${name}`;
+    const requestUrl = `https://neoomsi.com/download/installer/${platform}/`;
+    vi.stubGlobal("fetch", vi.fn(async (target: string, init?: RequestInit) => {
+      if (target === location && init?.method === "HEAD") {
+        return new Response(null, { headers: { "Content-Type": type, "Content-Length": "1024" } });
+      }
+      return Response.json({ version: "2.0.0", files: [{ name, size: 1024 }] });
+    }));
+    try {
+      for (const method of ["GET", "HEAD"] as const) {
+        const res = await installerRoute[method](routeCtx(requestUrl, method, { platform }));
+        expect(res.status).toBe(302);
+        expect(res.headers.get("Location")).toBe(location);
+        expect(res.body).toBeNull();
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each([
+    ["text/html; charset=utf-8", "1024"],
+    ["application/json", "1024"],
+    ["application/zip", "1024"],
+    ["application/x-msdownload", "0"],
+    ["application/octet-stream", "512"],
+  ])("rejects invalid installer responses (%s, %s bytes)", async (type, length) => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(Response.json({
+        version: "2.0.0",
+        files: [{ name: "neoOMSI-Installer.exe", size: 1024 }],
+      }))
+      .mockResolvedValueOnce(new Response(null, {
+        headers: { "Content-Type": type, "Content-Length": length },
+      })));
+    try {
+      const res = await installerRoute.HEAD(
+        routeCtx("https://neoomsi.com/download/installer/win_x64/", "HEAD", { platform: "win_x64" }),
+      );
+      expect(res.status).toBe(503);
+      expect(res.headers.get("Cache-Control")).toBe("no-store");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it.each([404, 503, 200])("returns to the download page when Atlas serves no attachment (HTTP %s)", async (status) => {
