@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/pages/PageHeader.astro";
+import { docPath, url } from "../../../lib/routes";
+
+export const prerender = true;
+---
+<BaseLayout path="/download/server" title="Windows dedicated server | neoOMSI" noindex>
+  <PageHeader title="Windows dedicated server">
+    Keep this tab open while the server files download. Your ZIP will save automatically once every file has been verified.
+  </PageHeader>
+  <section class="wrap pb-26">
+    <div class="card max-w-2xl space-y-4 p-6">
+      <h2 id="build" class="text-xl font-semibold text-heading">Preparing download</h2>
+      <progress id="transfer" class="w-full accent-accent" max="100" aria-label="Server download"></progress>
+      <p id="status" role="status">Contacting Atlas…</p>
+      <noscript>Enable JavaScript to prepare the Windows ZIP.</noscript>
+      <div><a id="save" class="link" hidden>Save ZIP again</a>
+      <a id="retry" class="link" href="" hidden>Retry download</a></div>
+    </div>
+    <div class="mt-6 flex gap-6">
+      <a class="link" href={url("/download/#servers-heading")}>All server builds</a>
+      <a class="link" href={docPath("SERVER")}>Server setup guide</a>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  import { SERVER_CHANNELS, SERVER_PLATFORMS, serverDownloadPath, validServerVersion } from "../../../lib/server-downloads";
+  import { windowsServerZip } from "../../../lib/windows-server";
+
+  const bar = document.querySelector<HTMLProgressElement>("#transfer")!;
+  const status = document.getElementById("status")!;
+  const save = document.querySelector<HTMLAnchorElement>("#save")!;
+  async function start() {
+    const query = new URLSearchParams(location.search);
+    const key = query.get("key") ?? "";
+    const channel = SERVER_CHANNELS.find((c) => c.id === query.get("channel"));
+    const version = query.get("version") ?? "";
+    if (!channel || !SERVER_PLATFORMS.get(key)?.startsWith("server_win_") || !validServerVersion(version)) {
+      throw new Error("Unknown build");
+    }
+    const arch = key.endsWith("arm64") ? "ARM64" : "x64";
+    document.getElementById("build")!.textContent = channel.label + " " + version + " · Windows " + arch;
+    const endpoint = serverDownloadPath(key, { ...channel, version, downloads: {} });
+    const archive = await windowsServerZip(new URL(endpoint, location.origin), (percent) => {
+      if (bar.hasAttribute("value") && percent === bar.value) return;
+      bar.value = percent;
+      status.textContent = percent === 100 ? "Verifying and packaging…" : "Downloading · " + percent + "%";
+    });
+    save.download = "neoOMSI-" + version + "-" + key + ".zip";
+    save.href = URL.createObjectURL(archive);
+    save.hidden = false;
+    status.textContent = "Verified. If the download didn’t start, use the link below.";
+    save.click();
+  }
+  start().catch(() => {
+    bar.hidden = true;
+    status.textContent = "We couldn’t download and verify all the files. No ZIP was saved.";
+    document.getElementById("retry")!.hidden = false;
+  });
+</script>
