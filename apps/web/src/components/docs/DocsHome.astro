@@ -3,8 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../pages/PageHeader.astro";
 import DocsOverview from "./DocsOverview";
 import DocsVersionNotice from "./DocsVersionNotice.astro";
+import StudioPreview from "./StudioPreview.astro";
 import {
-  DOC_VERSIONS,
+  visibleVersions,
   docGroups,
   docHref,
   STABLE_VERSION,
@@ -17,27 +18,31 @@ interface Props {
 }
 
 const { version, ids } = Astro.props;
-const meta =
-  version === STABLE_VERSION
-    ? {}
-    : {
-        title: `neoOMSI ${version.label} documentation`,
-        description: `Guides for playing neoOMSI ${version.label}, hosting multiplayer sessions, and creating content.`,
-        noindex: false,
-      };
+const studio = version.id === "studio";
+const title = studio ? "neoSTUDIO documentation" : "Documentation";
+const description = studio
+  ? "Build and test OMSI 2 maps with neoSTUDIO 0.0.6 for Windows."
+  : "Guides for playing neoOMSI, hosting multiplayer sessions, and creating content.";
+const meta = version.id === STABLE_VERSION.id
+  ? {}
+  : {
+      title: studio ? title : `neoOMSI ${version.label} documentation`,
+      description: studio ? description : description.replace("neoOMSI", `neoOMSI ${version.label}`),
+      noindex: version.preview ?? false,
+    };
 ---
 
 <BaseLayout path={docHref(version)} {...meta}>
-  <PageHeader title="Documentation">
-    Guides for playing neoOMSI, hosting multiplayer sessions, and creating
-    content.
+  {version.preview && <StudioPreview />}
+  <PageHeader title={title}>
+    {description}
     <nav slot="below" class="pills mt-8" aria-label="Documentation version">
       {
-        DOC_VERSIONS.map((entry) => (
+        visibleVersions(version).map((entry) => (
           <a
             class="pill"
             href={docHref(entry)}
-            aria-current={entry === version ? "page" : undefined}
+            aria-current={entry.id === version.id ? "page" : undefined}
           >
             {entry.label}
           </a>

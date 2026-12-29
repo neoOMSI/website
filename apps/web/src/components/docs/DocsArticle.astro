@@ -1,8 +1,10 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SignalExample from "./SignalExample";
 import DocsNav from "./DocsNav.astro";
 import DocsVersionNotice from "./DocsVersionNotice.astro";
+import StudioPreview from "./StudioPreview.astro";
 import { BrandText } from "../BrandText";
 import Icon from "../Icon";
 import {
@@ -33,18 +35,21 @@ if (index === -1) throw new Error(`Guide missing in DOC_GROUPS: ${entry.id}`);
 const group = groups.find((entries) => entries.items.includes(items[index]));
 const previous = items[index - 1];
 const next = items[index + 1];
-const searchable = slug === "player/controls";
-const site =
-  version === STABLE_VERSION ? "neoOMSI docs" : `neoOMSI ${version.label} docs`;
+const studio = version.id === "studio";
+const searchable = slug === "player/controls" || (studio && slug === "controls");
+const site = studio
+  ? "neoSTUDIO docs"
+  : version === STABLE_VERSION ? "neoOMSI docs" : `neoOMSI ${version.label} docs`;
 ---
 
 <BaseLayout
   path={`/docs/${entry.id}`}
   title={`${title} | ${site}`}
   description={description}
-  noindex={false}
+  noindex={version.preview ?? false}
   type="article"
 >
+  {version.preview && <StudioPreview />}
   <div
     class="mx-auto flex w-full max-w-[1440px] items-start gap-14 px-5 sm:px-8 lg:px-14"
   >
@@ -103,6 +108,8 @@ const site =
           </div>
         )
       }
+
+      {studio && slug === "simulation" && <SignalExample client:visible />}
 
       <article class="doc" set:html={html} />
 

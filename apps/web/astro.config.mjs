@@ -18,6 +18,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes("/404") &&
+        !page.includes("/docs/studio/") &&
         (!page.includes("/issues/") || page.endsWith("/issues/")),
     }),
   ],

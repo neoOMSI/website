@@ -1,0 +1,43 @@
+---
+title: "Passenger groups and waiting positions"
+description: "Check where passengers can wait, organise installed models and plan the passenger mix on a trip."
+---
+
+## Check a stop
+
+Open **Services → Bus stops…**, select a stop on the map or in the list and switch on **Show waiting positions**. Studio checks nearby shelters and People markers against the stop's platform length, side, height and kerb. If there is no matching lane, it uses the stop heading.
+
+| Marker | What to check |
+| --- | --- |
+| Blue square | A seat. Check that it lines up with the bench. |
+| Green circle | A standing space. Check that it is clear of the road and shelter walls. |
+| Amber | The same place also matches another stop. Check the two platform lengths and sides. |
+| Red | Studio excluded this position. Select it to see why. |
+
+Arrows show which way people face. Select a position on the map or in the list to identify the object supplying it. If places overlap a neighbouring stop, check the stop cubes and move the shelter or People marker as needed. Use **Simulate stop…** to see boarding and alighting. Its passenger cap is separate from the count of available places.
+
+These positions come from stop scenery. They do not create groups of pedestrians standing outside shops or schools.
+
+## Build a passenger group
+
+1. Open **Services → Passenger library… → Models & groups**.
+2. Under **Map groups**, enter a name such as `Schoolchildren` and choose **Add**.
+3. Search installed models by pack, model or age band. The age suggestion comes from the model's `[age]` field. Check the preview and choose an outfit under **Clothing** if available.
+4. Select **Add to group**. Repeat for the other appearances you want.
+5. Select a standard OMSI 2 model and choose **Set as fallback** if the group uses an optional pack.
+
+Use **Save groups** to keep a local copy for other maps. This updates local groups with matching names. **Import groups** keeps any groups already on the destination map. Use **Save all** to save pending map edits.
+
+## Plan a school run
+
+In **Demand**, choose a trip with stop links. Select **School days**, enter the boarding window, then choose **Board at** and a later stop under **Travel to**. Stops the trip passes without calling are excluded.
+
+Give Schoolchildren a weight of `3` and Commuters a weight of `1`. **Mix preview** shows 75% and 25%. These weights describe the mix of passengers, independently of how many people board. Choose **Add rule** or select an existing rule and choose **Update rule**. Check the rules again after changing a trip or replacing a stop.
+
+The passenger mix is a Studio planning preview. The game still chooses its own passenger models.
+
+## Check dependencies before sharing
+
+Open **Packs** to review required and optional packs and missing appearances. Select **Rescan** after installing a pack or changing neoOMSI's passenger model setting. **Require RealisticPax** records the requirement in `global.neo.cfg` on **Save all**. Studio checks it. The game does not enforce it yet.
+
+Studio saves references to packs, models and clothing. Some passenger packs are payware. List the dependencies and let players install their own copies. Keep the models, textures and previews out of your download.

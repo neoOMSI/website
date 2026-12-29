@@ -16,6 +16,7 @@ export interface DocVersion {
   id: string;
   label: string;
   redirect: "same-page" | "root";
+  preview?: boolean;
 }
 
 export const STABLE_VERSION: DocVersion = {
@@ -28,7 +29,13 @@ export const DOC_VERSIONS: DocVersion[] = [
   { id: "v0-5", label: "0.5.0 Nightly", redirect: "same-page" },
   STABLE_VERSION,
   { id: "v0-3", label: "0.3.0 (archive)", redirect: "root" },
+  { id: "studio", label: "neoSTUDIO (WIP)", redirect: "root", preview: true },
 ];
+
+// Preview guides are shared by direct link with testers.
+export function visibleVersions(current: DocVersion): DocVersion[] {
+  return DOC_VERSIONS.filter((entry) => !entry.preview || entry.id === current.id);
+}
 
 export const DOC_GROUPS: DocGroup[] = [
   {
@@ -191,6 +198,143 @@ export const DOC_GROUPS: DocGroup[] = [
   },
 ];
 
+const STUDIO_GROUPS: DocGroup[] = [
+  {
+    label: "Getting started",
+    items: [
+      {
+        slug: "first-map",
+        label: "Your first edit",
+        icon: "monitor",
+        text: "Open an OMSI 2 map, save a copy, undo changes and recover backups.",
+      },
+      {
+        slug: "controls",
+        label: "Controls and copying",
+        icon: "keyboard",
+        text: "Fly, select, move, rotate, cut and paste objects or connected splines.",
+      },
+      {
+        slug: "maps-tiles",
+        label: "Maps and tiles",
+        icon: "folder_open",
+        text: "Create a map, edit information, visit entry points, match edges and bake lightmaps.",
+      },
+      {
+        slug: "chrono",
+        label: "Chrono events",
+        icon: "schedule",
+        text: "Preview dated events and create temporary closures, diversions and service changes.",
+      },
+      {
+        slug: "settings",
+        label: "Settings and performance",
+        icon: "settings",
+        text: "Adjust tile loading, rendering, time, weather and Discord status. Find logs.",
+      }
+    ],
+  },
+  {
+    label: "Building the map",
+    items: [
+      {
+        slug: "objects",
+        label: "Scenery and assets",
+        icon: "construction",
+        text: "Place scenery with Object line and Asset spray, replace models, edit labels and find missing assets.",
+      },
+      {
+        slug: "attachments",
+        label: "Modular bus stops and attachments",
+        icon: "directions_bus",
+        text: "Build bus stops and attach scenery to objects or splines across tiles.",
+      },
+      {
+        slug: "roads",
+        label: "Roads and splines",
+        icon: "route",
+        text: "Draw roads, follow kerbs with double yellows, add centre lines and place streetlights.",
+      },
+      {
+        slug: "terrain",
+        label: "Terrain and textures",
+        icon: "extension",
+        text: "Sculpt hills, align to roads and paint ground layers.",
+      }
+    ],
+  },
+  {
+    label: "Traffic",
+    items: [
+      {
+        slug: "ai-paths",
+        label: "AI paths and traffic rules",
+        icon: "commute",
+        text: "Draw vehicle, pedestrian and rail paths. Set speed, access and traffic density.",
+      },
+      {
+        slug: "traffic-lights",
+        label: "Smart traffic lights",
+        icon: "hub",
+        text: "Build a junction, link signal heads to lanes and edit phases.",
+      },
+      {
+        slug: "simulation",
+        label: "Testing a junction",
+        icon: "gamepad",
+        text: "Run AI traffic simulation, read the timeline and troubleshoot detectors.",
+      }
+    ],
+  },
+  {
+    label: "Services and exports",
+    items: [
+      {
+        slug: "routes",
+        label: "Routes and bus stops",
+        icon: "departure_board",
+        text: "Create routes, retrace junctions and replace stop cubes on selected trips.",
+      },
+      {
+        slug: "passengers",
+        label: "Passenger groups and waiting positions",
+        icon: "departure_board",
+        text: "Inspect seats and standing spaces, organise passenger models and review dependencies.",
+      },
+      {
+        slug: "timetable",
+        label: "Timetables and duties",
+        icon: "schedule",
+        text: "Generate departures, assign vehicles and drivers and check conflicts.",
+      },
+      {
+        slug: "service-simulation",
+        label: "Test a bus service",
+        icon: "directions_bus",
+        text: "Test a trip or working, preview an installed bus and diagnose detours.",
+      },
+      {
+        slug: "hof",
+        label: "HOF editor",
+        icon: "description",
+        text: "Build a depot from trips, review codes and test destinations.",
+      },
+      {
+        slug: "displays",
+        label: "Custom displays",
+        icon: "display_settings",
+        text: "Preview bus panels and export or import destination presets.",
+      },
+      {
+        slug: "roadmaps",
+        label: "Roadmaps and OpenStreetMap",
+        icon: "description",
+        text: "Export maps with optional bus stop markers and load an OSM reference.",
+      }
+    ],
+  }
+];
+
 export function parseDocId(id: string): { version: DocVersion; slug: string } {
   const version = DOC_VERSIONS.find(
     (entry) => entry.id && id.startsWith(`${entry.id}/`),
@@ -219,7 +363,8 @@ export function versionHref(
 }
 
 export function docGroups(version: DocVersion, ids: string[]): DocGroup[] {
-  return DOC_GROUPS.map((group) => ({
+  const groups = version.id === "studio" ? STUDIO_GROUPS : DOC_GROUPS;
+  return groups.map((group) => ({
     ...group,
     items: group.items.filter((item) => ids.includes(docId(version, item.slug))),
   })).filter((group) => group.items.length > 0);

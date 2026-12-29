@@ -19,7 +19,7 @@ const equivalent = !slug || href !== docHref(STABLE_VERSION);
 ---
 
 {
-  version !== STABLE_VERSION && (
+  version.id !== STABLE_VERSION.id && version.id !== "studio" && (
     <aside
       aria-label="Documentation version"
       class="mb-9 flex w-fit items-center gap-3 rounded-lg bg-accent/10 px-4.5 py-3 text-heading"

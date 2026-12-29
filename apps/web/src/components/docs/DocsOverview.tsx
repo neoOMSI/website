@@ -29,6 +29,12 @@ const STARTERS = [
   },
 ] as const;
 
+const STUDIO_STARTERS = [
+  { slug: "first-map", title: "Make your first edit", text: "Work on a copy of an installed map", icon: "folder_open" },
+  { slug: "roads", title: "Draw a road", text: "Join bends and place lamp rows", icon: "route" },
+  { slug: "traffic-lights", title: "Set up traffic lights", text: "Follow a lane from red to green", icon: "hub" },
+] as const;
+
 const normalize = (text: string) => text.toLowerCase().replace(/\u00a0/g, " ");
 
 export interface DocsOverviewProps {
@@ -61,19 +67,25 @@ export function DocsOverview({ version, groups }: DocsOverviewProps) {
 
       {!term && (
         <div class="mt-12 grid gap-4 md:grid-cols-3">
-          {STARTERS.map((starter) => (
+          {(version.id === "studio" ? STUDIO_STARTERS : STARTERS).map((starter) => (
             <a
               key={starter.slug}
               href={docHref(version, starter.slug)}
               class="group relative flex min-h-[250px] items-end overflow-hidden rounded-xl bg-bar"
             >
-              <img
-                src={starter.image.src}
-                width={starter.image.width}
-                height={starter.image.height}
-                alt=""
-                class={`absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${starter.position}`}
-              />
+              {"icon" in starter ? (
+                <span class="absolute inset-x-0 top-0 flex h-40 items-center justify-center bg-linear-to-br from-accent/15 to-transparent">
+                  <Icon name={starter.icon} size={80} gradient className="transition-transform duration-300 group-hover:scale-110" />
+                </span>
+              ) : (
+                <img
+                  src={starter.image.src}
+                  width={starter.image.width}
+                  height={starter.image.height}
+                  alt=""
+                  class={`absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${starter.position}`}
+                />
+              )}
               <span class="absolute inset-0 bg-linear-to-b from-[#0b0b0b]/5 from-25% to-[#0b0b0b]/92" />
               <span class="relative px-6 py-5.5">
                 <span class="block text-[1.375rem] leading-snug font-bold text-white">

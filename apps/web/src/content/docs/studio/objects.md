@@ -1,0 +1,71 @@
+---
+title: "Scenery and assets"
+description: "Place scenery with Object line and Asset spray, replace models, edit labels and find missing assets."
+---
+
+Use **On map** to find an existing placement. Open **Asset library → Objects** for installed `.sco` files or **Asset library → Splines** for `.sli` files. The library includes assets the current map has never used.
+
+## Find and place a model
+
+1. Search by filename or folder using words in any order. Follow the link to results in the other tab if a junction turns out to be an object.
+2. Pick a thumbnail and click a road or terrain. Each click places another copy. An orange marker stands in for missing preview geometry.
+3. Adjust the latest placement in the panel or click an earlier one to move it. Use **Remove last object** for a misplaced copy. **Done** returns to the map with placements pending.
+4. To reuse a placement's model, choose **Show in Objects** or **Show in Splines**. **Replace object** changes a model while retaining the ID, position, labels and rules. Check its height, attachment points and label slots.
+
+## Reuse folders and recent assets
+
+Click the star beside a folder or an individual asset, then select **Favourites**. A favourite folder appears once with its full path and asset count. Click the folder to browse it in **All**, or search in **Favourites** to include assets inside its subfolders. Click the star again to remove the bookmark. Removing a folder bookmark leaves individual stars intact.
+
+The top level of **All** shows the four most recent choices. **Recent** lists up to 16 for each of **Objects** and **Splines**, newest first. Type in the search box to filter that list. Studio remembers paths between sessions and hides missing assets after **Refresh**.
+
+Studio stores stars in `neostudio-favourites.json` and history in `neostudio-recent-assets.json` alongside your [local preferences](../settings/#logs-and-discord). Neither list changes the map.
+
+## Object line
+
+Use **Object line** for a straight row of trees, bollards or fence posts. For a row that follows a bend, [attach the objects to a spline](../roads/#add-streetlights).
+
+1. Open **Tools → Object line…**. If you already have a model open in **Place object**, choose **Object line…** there to reuse it. You can also pick a model in **Asset library → Objects** or choose **Browse…**.
+2. Set **Spacing (m)** between object origins. Studio measures this distance horizontally. Each object follows the ground, so use **Height above terrain (m)** to raise or lower the row.
+3. Leave **Align to line** on to face along the row. Set **Rotation offset (°)** to `90` to face sideways. Turn alignment off to give every object the same fixed **Heading (°)**.
+4. Click the start and move the pointer. The panel shows the line length and object count. Adjust the settings while previewing, click the end to place the row, or press **Esc** to cancel.
+5. Draw another row or choose **Done** to [move or rotate the last row as a group](../controls/#transform-a-group). Click one object to edit it separately. **Ctrl + Z** undoes the whole placement in one step. The objects stay editable before **Save all**.
+
+The first object sits at the start. At 14 m spacing, a 56 m line places five trees. Extending the line to 60 m leaves 4 m clear after the last tree.
+
+[![Object line preview with five trees, a 56 m guide and spacing set to 14 m](/docs/studio/object-line.png)](/docs/studio/object-line.png)
+
+A row needs at least two objects and can contain up to 1,000. If it crosses a tile boundary, load the tiles along the row first. If a placement falls on an unavailable tile, Studio places nothing. Load the tile or shorten the line, then click the end again.
+
+## Signs and materials
+
+In **Object labels**, use `@` for a line break. A direction sign might read `Town centre@via Station`. Route helpers show their text from the readable side. Missing fonts and script-driven displays can leave a panel blank. For a plate attached to a pole, select the [individual part](../attachments/).
+
+For a model using `[matl_freetex]`, enter a local **Texture filename** from its texture folder. For example, a Bowdenham bridge uses `Shadow_01.dds`. Invalid names leave that material transparent.
+
+In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`. Use **Map → Map extensions** to preview older distances in `neostudio.neo.json`. Choose **Import missing only** to keep your existing values or **Import all and replace conflicts** after reviewing the differences. The older file stays intact.
+
+Barrier overrides need game support. For traffic lights, edit the native **Approach (m)** field under **Smart traffic lights → Signals**. [Test the detector](../simulation/) by sending traffic down its approach.
+
+## Remove or hide
+
+Press **Delete** and check the ID and tile before confirming. **Pending changes → Restore** recovers the placement. Remove or detach dependent parts first. Deleting an entry point also removes its spawn record on save. Check timetable and Chrono references.
+
+To hide a folder temporarily, open **Tools → Asset library → Hide folder**. Its placements and attached parts leave the view and selection. Subfolders have their own visibility. Use **Hidden** or **Show all folders** to restore them.
+
+## Check a map before sharing
+
+Use **Refresh** in the browser or **Rescan** in the library after installing assets. **Used on map** counts direct references, including drafts. A repeating spline attachment counts as one row. Object line creates individual placements. **Missing** finds unavailable files. **Export report** lists references, counts, tiles and skipped entries. Check nested models, textures, vehicles, Chrono overrides and distribution permissions separately.
+
+## Scatter trees and scenery
+
+Choose **Tools → Asset spray** and add one or more scenery files with **+ Add scenery**. Set the radius, number of objects per dab and minimum spacing. Drag on terrain. A higher spacing or a crowded area can leave fewer objects than requested. **Random rotation** varies the heading. The individual object placement tool has the same option.
+
+**Eraser** removes pending brush placements within the radius. Joined objects and saved scenery are protected. For those, use the normal selection and deletion controls.
+
+## Select an area
+
+Choose **Tools → Box selection**. Enable **Objects**, **Splines** or both, then drag a rectangle around placement centres. Hold Ctrl to add to the selection. Check the highlighted group before moving, copying or deleting it. The rectangle can include items behind buildings.
+
+## Change text on several signs
+
+Open **Tools → Replace matching objects**. Choose **Selection**, **Tile** or **Map**. Under **Sign and scenery text**, enter the original text and replacement. Matching is case-sensitive. Choose **Preview changes** and check the total, including any results beyond the first 30 shown. **Apply all text changes** stages the whole list. Review the signs before **Save all**. Studio skips numeric values, new placements and stop cubes. Use [Replace stop](../routes/) for bus services.
