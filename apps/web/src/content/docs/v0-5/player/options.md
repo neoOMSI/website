@@ -392,7 +392,11 @@ Already driving? [Change either number from the Alt menu](/docs/v0-5/player/cont
 
 A *setvar* is a number that a repaint uses to configure part of a bus. For
 example, a bus might use `vis_tailLightType` to choose a rear light style.
-Each bus defines its own settings and what the numbers mean.
+The editor lists settings used by the bus's repaints that its scripts
+recognise. You may see an option used by another livery on the same bus.
+Check the bus's repaint guide for the available values.
+
+#### Find and change a setting
 
 1. Open **Start → Vehicle → Select a vehicle** and choose your bus. Pick a
    named **Livery** if you want to save changes to that repaint.
@@ -405,7 +409,12 @@ Each bus defines its own settings and what the numbers mean.
    or a comma. Press `Esc` to cancel the entry.
 5. Check the bus preview as you go. Changed rows are highlighted.
 
-Choose how to keep your changes.
+For example, if the bus supports `vis_tailLightType` and its repaint guide
+lists `3` as a light style, note the original value, enter `3` and press
+`Enter`. Look at the rear of the bus in the preview. To undo just that edit,
+enter the original value again. The highlight clears and your other edits stay.
+
+#### Try, save or reset your changes
 
 - **Use for this session** keeps the settings for this bus and livery until
   you quit neoOMSI. This is the only option for **Automatic** livery. Session

@@ -285,22 +285,25 @@ anywhere on the map, use the map's right-click menu (see
 
 ### Change the fleet number and number plate
 
-You can change either number on the bus you're driving without spawning it
-again. For example, to keep the fleet number and change just the registration,
-tap `Alt`, choose **Change fleet number and number plate**, then press `Tab`
-to move straight to **Number plate**.
+With your bus active, tap `Alt` and choose **Change fleet number and number
+plate**. You can add a missing number or replace an existing one without
+spawning the bus again.
 
-- **Type your own.** The current fleet number is selected when the window
-  opens. Type to replace it or click the field you want to edit. Each field
-  accepts up to 24 characters.
-- **Pick from a list.** Use **Select from map** to search entries for this
-  bus on the current map and date, or **Select from vehicle list** to search
-  the bus's own list. A matching pair fills both fields. An entry with only
-  one value leaves the other field alone.
+- **Fleet code only.** The **Fleet number** field is already selected. Type
+  your code, for example `00A17`, and choose **Apply**. The plate stays the same.
+- **Number plate only.** Press `Tab` as soon as the window opens. Type the
+  registration, for example `AB12 CDE`, and choose **Apply**. The fleet code
+  stays the same.
+- **Both.** Type the fleet code, press `Tab`, type the registration, then
+  choose **Apply**. Each field accepts up to 24 characters.
 
-Check both fields, then choose **Apply** or press `Enter`. **Cancel** or
-`Esc` discards your edits. Applying changes only affects the current bus
-and leaves the map and vehicle lists unchanged.
+You can also pick an entry. **Select from map** searches entries for this
+bus on the current map and date. **Select from vehicle list** searches the
+bus's own list. A matching pair fills both fields. An entry with only one
+value leaves the other field alone. Check both fields before applying.
+
+`Enter` also applies your changes. **Cancel** or `Esc` discards them.
+Changes affect only your current bus and leave the map and vehicle lists unchanged.
 
 For a new drive, you can also [set both numbers in the start menu](/docs/v0-5/player/options/#fleet-number-and-number-plate).
 
