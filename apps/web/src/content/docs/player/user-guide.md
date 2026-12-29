@@ -13,6 +13,9 @@ Before installing neoOMSI, check the [system requirements](/docs/player/system-r
 2. Launch neoOMSI. If the game asks for your OMSI 2 folder, select the directory containing `maps` and `Vehicles`.
 3. Select a map, vehicle and timetable duty in the start menu, then start driving.
 
+In **Vehicle details**, you can [enter a number plate manually](/docs/player/options/#fleet-number-and-number-plate)
+in 0.4.0 and later. From **0.4.3**, you can also type your own fleet number.
+
 To choose which depot file your bus loads on a map, see [Default HOF for your bus](/docs/player/options/#default-hof-for-your-bus).
 
 To set the lettering on your bus or load a saved sign for a timetable duty, see [Custom destination displays](/docs/player/custom-destination-displays/).

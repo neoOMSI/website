@@ -349,9 +349,6 @@ Choose a map, a vehicle and how the drive starts:
 
 - The map and vehicle lists show the folder each one comes from. **Vehicle details** shows the
   vehicle's **Description** and **Vehicle file**.
-- **Only fleet numbers from the map's AI list** offers only the fleet numbers, number plates
-  and repaints that the map's AI list gives the chosen bus. It appears when the map lists that
-  bus, and is stored as `map_fleet` under `[start_menu]` (default off).
 - Choose **LINE**, **TOUR** and **FIRST TRIP**. **By start time** picks the trip for the
   chosen time. **NEXT DEPARTURES** lists up to 40 next passenger trips of all lines from the
   chosen start time, with each trip's destination sign; picking one sets line, tour and trip.
@@ -359,6 +356,27 @@ Choose a map, a vehicle and how the drive starts:
   default. **Start on foot (no bus)** starts without a bus.
 - Maps, timetables, buses, repaints and depot files refresh by themselves while the start
   menu is open, so you can add content without restarting.
+
+### Fleet number and number plate
+
+In **Start → Vehicle**, choose your bus and expand **Vehicle details**. You can
+enter a number plate from **0.4.0** and a fleet number from **0.4.3**.
+
+1. If **Only fleet numbers from the map's AI list** is ticked, untick it to
+   unlock manual entry.
+2. Choose **Fleet number → Enter a fleet number manually…**.
+   You can use letters and leading zeroes, such as `00A17`, even if the bus
+   has no fleet list.
+3. Choose **Number plate → Enter a plate manually…** to type a registration
+   such as `AB12 CDE`.
+
+For each entry, use `Backspace` to clear any existing text, type up to 24
+characters and press `Enter`. To undo a manual choice, pick **Automatic** or
+choose a value from the list.
+
+The map option only appears if the map lists the bus. When enabled, it limits
+fleet numbers, plates and repaints to the map's entries for that bus. It is
+off by default (`map_fleet` under `[start_menu]`).
 
 ## Map and navigator
 

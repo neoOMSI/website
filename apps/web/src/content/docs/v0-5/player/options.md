@@ -357,9 +357,6 @@ Choose a map, a vehicle and how the drive starts:
 
 - The map and vehicle lists show the folder each one comes from. **Vehicle details** shows the
   vehicle's **Description** and **Vehicle file**.
-- **Only fleet numbers from the map's AI list** offers only the fleet numbers, number plates
-  and repaints that the map's AI list gives the chosen bus. It appears when the map lists that
-  bus, and is stored as `map_fleet` under `[start_menu]` (default off).
 - Choose **LINE**, **TOUR** and **FIRST TRIP**. **By start time** picks the trip for the
   chosen time. **NEXT DEPARTURES** lists up to 40 next passenger trips of all lines from the
   chosen start time, with each trip's destination sign; picking one sets line, tour and trip.
@@ -367,6 +364,65 @@ Choose a map, a vehicle and how the drive starts:
   default. **Start on foot (no bus)** starts without a bus.
 - Maps, timetables, buses, repaints and depot files refresh by themselves while the start
   menu is open, so you can add content without restarting.
+
+### Fleet number and number plate
+
+In **Start → Vehicle**, choose your bus and expand **Vehicle details**. You can
+set either field on its own or enter both before you start a new drive.
+
+1. If **Only fleet numbers from the map's AI list** is ticked, untick it to
+   unlock manual entry.
+2. Choose **Fleet number → Enter a fleet number manually…**.
+   You can use letters and leading zeroes, such as `00A17`, even if the bus
+   has no fleet list.
+3. Choose **Number plate → Enter a plate manually…** to type a registration
+   such as `AB12 CDE`.
+
+For each entry, use `Backspace` to clear any existing text, type up to 24
+characters and press `Enter`. To undo a manual choice, pick **Automatic** or
+choose a value from the list.
+
+The map option only appears if the map lists the bus. When enabled, it limits
+fleet numbers, plates and repaints to the map's entries for that bus. It is
+off by default (`map_fleet` under `[start_menu]`).
+
+Already driving? [Change either number from the Alt menu](/docs/v0-5/player/controls/#change-the-fleet-number-and-number-plate).
+
+### Setvar editor
+
+A *setvar* is a number that a repaint uses to configure part of a bus. For
+example, a bus might use `vis_tailLightType` to choose a rear light style.
+Each bus defines its own settings and what the numbers mean.
+
+1. Open **Start → Vehicle → Select a vehicle** and choose your bus. Pick a
+   named **Livery** if you want to save changes to that repaint.
+2. Open **Setvar editor** just below **Vehicle details** and wait for the
+   bus preview to load.
+3. Search for part of a variable name, such as `tail`. Clear the search to
+   see all the supported settings for this bus.
+4. Use **−** or **+** to change a value by one. For an exact value, click
+   the number, type it and press `Enter` or `Tab`. Decimals can use a point
+   or a comma. Press `Esc` to cancel the entry.
+5. Check the bus preview as you go. Changed rows are highlighted.
+
+Choose how to keep your changes.
+
+- **Use for this session** keeps the settings for this bus and livery until
+  you quit neoOMSI. This is the only option for **Automatic** livery. Session
+  changes apply to new single-player drives. They do not carry over to career
+  drives, saved situations or multiplayer.
+- **Save to repaint** writes the changes to the selected repaint's `.cti`
+  file and keeps a `.bak` backup beside it. Windows may ask for permission.
+  If you cancel or the save fails, your session changes are kept.
+- **Reset** clears all unsaved changes for this bus and livery, including
+  rows hidden by your search. It does not undo a save to disk.
+
+If the editor is missing, turn off **Start on foot (no bus)**. If the list
+is empty even with the search cleared, the bus has no supported repaint
+setvars. To enable **Save to repaint**, choose a named livery, wait for the
+preview and change a value. The repaint must be in a single writable `.cti`
+file outside an archive. If the file has changed since you opened the editor,
+review the refreshed preview before saving again.
 
 ## Map and navigator
 

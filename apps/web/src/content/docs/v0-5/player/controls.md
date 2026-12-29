@@ -260,6 +260,7 @@ not need, or reset the menu. **Done** closes it, and the order is kept.
 | **Change bus** | Lists the parked and AI buses within 250 m. Pick one to drive it. |
 | **Let AI drive this bus** | Hands your bus to the AI, which continues your trip (or drives to the depot). Choose **Take a seat** to ride along as a passenger, or **Leave the bus**. |
 | **Change bus livery** | Changes the repaint of your bus on the spot. **Original textures** goes back to the default look. |
+| **Change fleet number and number plate** | [Type or choose a fleet number, a registration or both](#change-the-fleet-number-and-number-plate) for your current bus. |
 | **Clean and service bus** | Opens **Wash bus**, **Refuel bus** and **Repair bus**. |
 | **Change line, route or service** | Choose a line and tour to drive. |
 | **Cancel current trip, line or service** | Ends your current tour; you keep driving freely. |
@@ -281,6 +282,27 @@ Clearing traffic is in the in-game menu: **Clear traffic...** offers **Clear gen
 timetable buses for the current time). Your bus and occupied buses are kept. To take over a bus
 anywhere on the map, use the map's right-click menu (see
 [Map and navigator](/docs/v0-5/player/options/#map-and-navigator)).
+
+### Change the fleet number and number plate
+
+You can change either number on the bus you're driving without spawning it
+again. For example, to keep the fleet number and change just the registration,
+tap `Alt`, choose **Change fleet number and number plate**, then press `Tab`
+to move straight to **Number plate**.
+
+- **Type your own.** The current fleet number is selected when the window
+  opens. Type to replace it or click the field you want to edit. Each field
+  accepts up to 24 characters.
+- **Pick from a list.** Use **Select from map** to search entries for this
+  bus on the current map and date, or **Select from vehicle list** to search
+  the bus's own list. A matching pair fills both fields. An entry with only
+  one value leaves the other field alone.
+
+Check both fields, then choose **Apply** or press `Enter`. **Cancel** or
+`Esc` discards your edits. Applying changes only affects the current bus
+and leaves the map and vehicle lists unchanged.
+
+For a new drive, you can also [set both numbers in the start menu](/docs/v0-5/player/options/#fleet-number-and-number-plate).
 
 ### Radio
 
