@@ -17,7 +17,7 @@ Open **Map → Junction editor…**. Select a crossing in the viewport or the le
 
 For a controlled junction, choose **Smart traffic lights…** in the editor. You can switch back with **Edit junction paths…** without saving. **Map → Smart traffic lights…** lists loaded signal controllers. Selecting a linked head also opens its controller from the inspector.
 
-Load the junction and its signal objects together. Use **Top** and follow arrow directions from the incoming road.
+Load the junction and its signal objects together. Switch on [Top down](../controls/#work-from-above) and follow the arrows from the incoming road. Right-drag to pan across the junction while keeping the camera straight down.
 
 ## Draw or connect paths
 

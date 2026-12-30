@@ -13,10 +13,18 @@ Start with a familiar stop on a copy of a map. You can practise moving it, check
 
 Starting from scratch? [Create a map and add tiles](../maps-tiles/).
 
+## Set up the editor
+
+In the rounded toolbar, click **Map**, **Services** or **Tools** to open a menu. Click another menu to switch straight to it. Use the star beside a command to move it to **Favourites** at the top of that menu.
+
+The dropdown beside **Undo** shows your current [editing mode](../settings/#choose-easy-or-advanced). Studio starts in **Easy** on first use and remembers your choice.
+
+Drag the inside edge of the left or right sidebar to give the map or a panel more room. Studio remembers both widths. Double-click a divider to reset just that side, or choose **Settings → Editor → Sidebar widths → Reset both**, then **Apply**.
+
 ## Make a change
 
 1. Choose **Map → Go to…** and jump to an entry point. On the left, choose **On map → Objects** and search by name, label or ID. Select a result to frame it.
-2. Click an object in the viewport. The right panel switches from **Inspector** to **Object**. Try moving a bench a metre east using the **East** field. **Easy** covers position and heading. **Advanced** adds finer steps, pitch and bank where supported, source information and extra metadata.
+2. Click an object in the viewport. If several objects overlap, use **Alt + left-click** to cycle through them. The right panel switches from **Inspector** to **Object**. Try moving a bench a metre east using the **East** field. **Easy** covers position and heading. **Advanced** adds finer steps, pitch and bank where supported, source information and extra metadata.
 3. Open **Pending changes**. Check the list before you save, especially after deleting or cutting something. You can switch tools, use **Done**, select new placements and keep editing drafts without writing the map.
 4. Press **Ctrl + Z** to undo. Use **Ctrl + Y** or **Ctrl + Shift + Z** to redo. A new edit clears redo. Selection and camera movement keep it available.
 
@@ -26,7 +34,7 @@ Starting from scratch? [Create a map and add tiles](../maps-tiles/).
 
 History belongs to the open map. If you undo a saved change, press **Save all** again to put the reversal on disk. Switching maps or closing Studio clears history.
 
-**Change Maps** opens a list. Dismiss it with **Esc** or click outside to keep working. When switching maps or quitting with pending changes, choose **Save all**, **Discard** or **Cancel**.
+**Change maps** opens a list. Dismiss it with **Esc** or click outside to keep working. When switching maps or quitting with pending changes, choose **Save all**, **Discard** or **Cancel**.
 
 ## Resolve a blocked save
 

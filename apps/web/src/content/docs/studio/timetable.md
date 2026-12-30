@@ -22,11 +22,13 @@ Open **Services → Route editor** and [choose stops in driving order](../routes
 4. Choose **Generate timetable** and check **Outward trip**. Open **More options** or switch to **Advanced** to change the line file, AI group or vehicle type. The line file controls which timetable receives the workings. The route's line controls the passenger-facing line number.
 5. Select the opposite direction in **Return trip**. **First departure**, **Last departure** and **Every (min)** set departures from the start of the outward trip. Return trips can finish after **Last**. Choose the service days and at least one of the two school calendar options. **Daily** selects all of them.
 6. Set the [minimum time at each end](#choose-where-the-bus-waits). If the bus should start and finish at the depot, add [automatic depot runs](#automatic-depot-runs).
-7. Choose **Generate** for a new timetable or [Generate update](#update-existing-workings) to retime existing buses. Check the preview before choosing **Add workings** or **Update workings**. **Discard & edit settings** drops the proposal, including any suggested depot trips and profiles.
+7. Choose **Generate** for a new timetable. For an existing line, use [Generate update](#update-existing-workings) to retime matching workings or **Generate additional** to add departures. Check the preview before choosing **Add workings** or **Update workings**. **Discard & edit settings** drops the proposal, including any suggested depot trips and profiles.
 
 A trip links consecutive stops using native OMSI station links. Different trips using the same ordered pair of stops share the same path. Changing that path affects every service that uses it. Existing track-based trips keep their native track. Edit their timetable in **Profiles** and **Workings**.
 
 **Estimate times** in Profiles gives you a quick starting point from journey distances and an acceleration, cruising and braking estimate. **Generate** tests the service on the map and compares the result with the saved profile.
+
+If a working already uses the profile, **Estimate times** opens a preview. Compare the original and estimated journey times, the number of departures using the profile and any new or longer overlaps with the next trip. Choose **Save as new profile** to keep existing workings on their current timings. **Replace times** changes every departure that uses the selected profile. **Cancel** leaves the timings alone.
 
 An earlier last departure than the first means the service crosses midnight. Use `25:15` for a departure at 01:15 on the following day of the same working. Without a return trip, a non-circular route gets a separate working for each departure.
 
@@ -147,6 +149,18 @@ Use **Check destinations & announcements…** and choose a saved [HOF file](../h
 
 ## Optimise
 
-Use **Run checks** after editing schedules. Review missing trips and groups, unusual speeds, layover conflicts, possible bunching, simultaneous use of a stop and driver conflicts. **Open** jumps to the affected item. Where a new time is suggested, **Apply** changes that single departure. Run the checks again to catch effects on later trips and driver assignments.
+In **Services → Timetable editor → Optimise**, set the minimum layover and choose **Run checks**. Filter by severity and category, or search for a trip, working, stop or time. Select **Open** to inspect a finding.
+
+| Severity | What it means |
+| --- | --- |
+| **Error** | Check for missing trips or invalid times first. |
+| **Warning** | A **route overlap** means one bus is due out before it finishes the previous trip, including a depot run. A **stand conflict** means another bus calls during a layover. Check whether both buses fit. |
+| **Info** | A **stop overlap** means two buses call at once. If the stop can handle both, you can leave the times alone. |
+
+For example, choose **Warning → Route overlaps** and search for `B6 20:28` to check a late evening trip. Choose **Info → Stop overlaps** to see simultaneous calls separately.
+
+Where Studio suggests a time, **Apply** moves one departure. To review a batch, choose **Apply all**. The preview covers eligible suggestions on **every page matching your filters**. Check the largest delay, any later trips that would move as a result and any skipped workings. Workings linked to driver duties need manual review.
+
+Choose **Cancel** to leave the timetable alone or **Back up & apply** to stage the changes. Studio first backs up and verifies the affected `.ttl` files, including pending timetable edits, under `%APPDATA%\neoSTUDIO\backups`. If verification fails, no departures change. **Undo** reverses the batch. Run the checks again before **Save all**.
 
 The peak figure estimates the minimum concurrent vehicle requirement from trip times, service days and layovers. Travel between terminals, depot capacity, actual congestion and overnight interactions with adjacent service days can increase the number of vehicles required.

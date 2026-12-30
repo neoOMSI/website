@@ -62,7 +62,7 @@ In **Edit spline & textures**, pick a replacement for each material from the pro
 
 ## Add streetlights
 
-Use **Attached objects** for lamps that follow the road. For a straight row of independent objects, use [Object line](../objects/#object-line).
+Use **Attached objects** for lamps that follow the road. For a straight or curved row of independent objects, use [Object line](../objects/#object-line).
 
 1. Select a section and open **Edit spline & textures → Attached objects → Choose object…**.
 2. Pick a lamp. Try a start of 5 m, spacing of 30 m and a side offset just beyond the kerb. Set height and rotation. Left and right follow the spline direction. **Both** rotates the opposite row by 180°.

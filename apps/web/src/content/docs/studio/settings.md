@@ -1,20 +1,40 @@
 ---
 title: "Settings and performance"
-description: "Adjust tile loading, lighting and weather. Test pending map edits in neoOMSI, find logs and manage Discord status."
+description: "Set camera speeds, choose an editing mode and adjust tile loading, lighting and weather. Test pending edits in neoOMSI and find logs."
 ---
 
-For a first visit, choose **Settings → Surroundings**, set **3 × 3**, **Scenery** and **Show** for attached objects, then **Apply**. This loads nearby junctions, signs and lamps as well as roads.
+Open **Settings** on the top toolbar. Choose a category on the left or type in **Search settings** to search across categories. Try `camera` to see all three speeds together. Selecting a category clears the search and keeps your pending choices.
+
+Choose **Apply** to save your preferences or **Cancel** to discard the changes. You can safely close Settings while editing a junction.
+
+[![Editor settings with the mode dropdown, placement grid, three camera speed sliders and sidebar reset button](/docs/studio/editor-settings.png)](/docs/studio/editor-settings.png)
 
 ## Choose Easy or Advanced
 
-Select **Easy** or **Advanced** on the top toolbar, including while the timetable editor is open. You can also use **Settings → Surroundings → Editor mode** and choose **Apply**. Studio remembers the mode locally for future sessions. Switching keeps your pending edits and timetable values.
+The toolbar dropdown beside **Undo** shows the active mode. On first use it reads **Easy**. Open it to switch modes, even while working on a timetable. Studio remembers your choice and keeps your pending edits. You can also use **Settings → Editor → Editor mode**, then **Apply**.
 
 - **Easy** guides you through selecting stops and generating services. Choose **More options** to adjust traffic, passenger demand and departure shifts without switching mode.
 - **Advanced** adds finer movement, pitch and bank where supported, and stop, road and path IDs in the [route editor](../routes/). Use it in [Generate](../timetable/#how-generate-estimates-the-service) to change traffic, passenger demand or how far the planner can move departures.
 
+## Set camera speeds
+
+In **Settings → Editor**, set each speed in metres per second. Hold the right mouse button and use **WASD** to fly or **Q** and **E** to change height.
+
+| Camera speed | Default | When to use it |
+| --- | --- | --- |
+| **Normal** | 30 m/s | Move along a street without a modifier. |
+| **Shift** | 150 m/s | Hold Shift to cross several tiles quickly. |
+| **Alt** | 6 m/s | Hold Alt to approach a kerb or line up a stop. |
+
+For fine work, try **1 m/s** on the Alt slider and click **Apply**. This leaves the other two speeds unchanged. **Ctrl-click** any speed slider to restore its default, then click **Apply**.
+
+For mouse controls, see [Camera](../controls/#camera). To restore the panel layout, see [Set up the editor](../first-map/#set-up-the-editor).
+
 ## See more of the map
 
-**Off** keeps one tile. Presets go from 3 × 3 to 40 × 40. **Custom** accepts a side length of 1–80 tiles. Even-sized areas reach one tile further west and south. Studio loads nearest tiles first as you fly. Pending edits survive a tile unloading.
+In **Settings → Surroundings**, start with **Tile area** set to **3 × 3** and **Nearby detail** set to **Scenery**. Turn on **Attached objects and spline rows** and click **Apply** to see nearby junctions, signs and lamps.
+
+**Off** keeps one tile. Presets go from 3 × 3 to 40 × 40. The **Tile area** slider accepts a side length of 1–80 tiles. Even-sized areas reach one tile further west and south. Studio loads nearest tiles first as you fly. Pending edits survive a tile unloading.
 
 - **Terrain** shows adjacent ground. **Roads** adds splines. **Scenery** adds buildings, objects and junctions.
 - **Attached objects and spline rows** affects the entire view. Check it if lamps or signs seem to be missing.
@@ -40,16 +60,16 @@ A **preview limit** message means the nearby tiles reached their budget. Try a s
 
 1. In **Settings → Rendering**, select **neoOMSI Lite** and turn **Sun shadows** on.
 2. In **Time & weather**, choose **Afternoon** and **Clear**, then **Apply**. Look at the shadows of buildings, trees and posts across a road.
-3. Keep the same camera position and try **Sunset** or **Night**. Turn on **Preview streetlights after dusk** to check the light around a stop or crossing.
-4. If a shadow hides a detail, raise **Exposure** by a few tenths of a stop. **Reset** restores automatic exposure.
+3. Keep the same camera position and try **Sunset** or **Night**. Turn on **Streetlights after dusk** to check the light around a stop or crossing.
+4. If a shadow hides a detail, raise **Exposure** by a few tenths of a stop. **Ctrl-click** the slider to restore automatic exposure.
 
-Change the date with the day, month and year buttons. Studio calculates **Sunrise** and **Sunset** from the date, map coordinates and time zone, including daylight saving where defined. Check the coordinates shown below the date. Studio uses a fallback location if the map has no position. A dash means the sun does not cross the horizon that day.
+Change the date with the day, month and year buttons. Studio calculates **Sunrise** and **Sunset** from the date, map coordinates and time zone, including daylight saving where defined. Check the coordinates under **Local time**. Studio uses a fallback location if the map has no position. A dash means the sun does not cross the horizon that day.
 
-Use **Paused** to hold the time steady or choose a speed and select **Apply**. At **60×**, one real second advances the preview by one minute. Open **Time & weather** again and choose **Paused** when you reach the light you want.
+Set **Time speed** to **Paused** to hold the time steady or choose a speed and select **Apply**. At **60×**, one real second advances the preview by one minute. Open **Time & weather** again and choose **Paused** when you reach the light you want.
 
 ## Preview rain, snow and fog
 
-Choose a weather preset first. Each preset resets cloud cover and visibility. Adjust **Cloud cover** to soften the sun or enable **Distance haze** and set the visibility in metres. Try **Fog** at a busy junction to check how soon a driver could spot a signal.
+Choose a weather preset first. Each preset resets cloud cover and visibility. Adjust **Cloud cover** to soften the sun or enable **Distance haze** and set **Visibility** in metres. Ctrl-click the visibility slider to restore the preset. Try **Fog** at a busy junction to check how soon a driver could spot a signal.
 
 - **Rain** adds falling rain and wet reflections on roads. **Precipitation** controls the intensity.
 - **Snow** lets you adjust the falling snow and **Snow cover** separately. Turn precipitation down to zero to inspect a snowy road after the weather clears.
@@ -77,7 +97,7 @@ Open **Settings → Storage & diagnostics**. Studio keeps its data under `%APPDA
 - **Saves per map**, **Backup days** and **GiB per map** limit [backup history](../first-map/#restore-a-saved-version). A zero disables that limit. The latest save stays available. **Logs per category** controls how many logs Studio keeps.
 - **Clear preview cache** removes generated files. Your maps, settings, library, drafts and backups stay in place. The next preview can take longer.
 - **Interface scale** adjusts the size of the editor from 75% to 150%. Choose **Apply** to keep your settings.
-- **Preview diagnostics → Save report** creates a local summary of your version, display and storage usage. Folder paths are hidden by default. Select **Include local folder paths in this report** only if you want to include them. Preview the report again after changing the checkbox. Use **Reports** to find the file. Studio does not upload it.
+- **Preview diagnostics → Save report** creates a local summary of your version, display and storage usage. Folder paths are hidden by default. Select **Include folder paths in reports** only if you want to include them. Preview the report again after changing the checkbox. Use **Open reports** to find the file. Studio does not upload it.
 
 ## Logs and Discord
 

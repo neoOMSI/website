@@ -22,19 +22,21 @@ Studio stores stars in `neostudio-favourites.json` and history in `neostudio-rec
 
 ## Object line
 
-Use **Object line** for a straight row of trees, bollards or fence posts. For a row that follows a bend, [attach the objects to a spline](../roads/#add-streetlights).
+Use **Object line** for a straight or curved row of trees, bollards or fence posts. To keep a row attached to a road as you edit it, [attach the objects to a spline](../roads/#add-streetlights).
 
 1. Open **Tools → Object line…**. If you already have a model open in **Place object**, choose **Object line…** there to reuse it. You can also pick a model in **Asset library → Objects** or choose **Browse…**.
 2. Set **Spacing (m)** between object origins. Studio measures this distance horizontally. Each object follows the ground, so use **Height above terrain (m)** to raise or lower the row.
 3. Leave **Align to line** on to face along the row. Set **Rotation offset (°)** to `90` to face sideways. Turn alignment off to give every object the same fixed **Heading (°)**.
-4. Click the start and move the pointer. The panel shows the line length and object count. Adjust the settings while previewing, click the end to place the row, or press **Esc** to cancel.
+4. Choose the shape. Check the length and object count in the preview. Press **Esc** to cancel.
+   - **Straight** — Click the start, move the pointer and click the end to place the row.
+   - **Curve** — Click the start and end, then move the pointer to bend the row. Click a third point on the bend to place it. Studio measures spacing along the curve. With **Align to line** on, each object turns to follow the bend.
 5. Draw another row or choose **Done** to [move or rotate the last row as a group](../controls/#transform-a-group). Click one object to edit it separately. **Ctrl + Z** undoes the whole placement in one step. The objects stay editable before **Save all**.
 
 The first object sits at the start. At 14 m spacing, a 56 m line places five trees. Extending the line to 60 m leaves 4 m clear after the last tree.
 
 [![Object line preview with five trees, a 56 m guide and spacing set to 14 m](/docs/studio/object-line.png)](/docs/studio/object-line.png)
 
-A row needs at least two objects and can contain up to 1,000. If it crosses a tile boundary, load the tiles along the row first. If a placement falls on an unavailable tile, Studio places nothing. Load the tile or shorten the line, then click the end again.
+A row needs at least two objects and can contain up to 1,000. If it crosses a tile boundary, load the tiles along the row first. If a placement falls on an unavailable tile, Studio places nothing. Load the tile or shorten the row, then try again.
 
 ## Signs and materials
 
@@ -42,7 +44,13 @@ In **Object labels**, use `@` for a line break. A direction sign might read `Tow
 
 For a model using `[matl_freetex]`, enter a local **Texture filename** from its texture folder. For example, a Bowdenham bridge uses `Shadow_01.dds`. Invalid names leave that material transparent.
 
-In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`. Use **Map → Map extensions** to preview older distances in `neostudio.neo.json`. Choose **Import missing only** to keep your existing values or **Import all and replace conflicts** after reviewing the differences. The older file stays intact.
+In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`.
+
+## Import barrier distances
+
+When you open a base map, Studio asks **Import barrier distances?** only if `neostudio.neo.json` contains distances missing from `global.neo.cfg`. Choose **Import distances** to stage them or **Not now** to leave them alone.
+
+If the prompt also lists conflicting distances, choose **Import missing only** to keep existing values or **Import all and replace conflicts** to use the older ones. **Save all** writes the changes to `global.neo.cfg` and leaves the original JSON file intact.
 
 Barrier overrides need game support. For traffic lights, edit the native **Approach (m)** field under **Smart traffic lights → Signals**. [Test the detector](../simulation/) by sending traffic down its approach.
 

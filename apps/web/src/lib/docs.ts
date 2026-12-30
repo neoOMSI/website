@@ -212,7 +212,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "controls",
         label: "Controls and copying",
         icon: "keyboard",
-        text: "Fly, select, move, rotate, cut and paste objects or connected splines.",
+        text: "Use Top down, Fit tile and keyboard shortcuts to navigate, move and copy scenery.",
       },
       {
         slug: "maps-tiles",
@@ -230,7 +230,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "settings",
         label: "Settings and performance",
         icon: "settings",
-        text: "Adjust tile loading, rendering, time, weather and Discord status. Find logs.",
+        text: "Set camera speeds, choose Easy or Advanced and adjust tile loading, rendering and weather.",
       }
     ],
   },

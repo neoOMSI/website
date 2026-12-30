@@ -1,24 +1,36 @@
 ---
 title: "Controls and copying"
-description: "Fly, select, move, rotate, cut and paste objects or connected splines."
+description: "Fly at different speeds, lock the top-down view and move or copy objects and connected splines."
 ---
 
-Click in the viewport before using shortcuts. Text fields handle normal text editing. Right-click in the viewport to leave a search field and fly.
+Hold the right mouse button over the map to leave a search field and fly. A quick right-click moves the camera to the point you clicked.
 
 ## Camera
 
 | Action | Key |
 | --- | --- |
-| Look around | Right drag |
+| Look around in 3D or pan in Top down | Right drag |
 | Fly forward, left, back or right | `Right mouse + W`, `A`, `S`, `D` |
-| Fly five times faster | `Shift` (hold) |
-| Jump to 1.8 m above the clicked surface | Right click |
+| Fly faster | `Shift` (hold) |
+| Fly slowly for precise alignment | `Alt` (hold) |
+| Move to a spot in 3D, 1.8 m above the surface | Right-click |
 | Pan | Middle drag |
 | Zoom | Scroll wheel |
-| Lower or raise camera | `Q` or `E` |
-| Frame selection | `F` |
+| Lower or raise the camera | `Q` or `E` |
+| Focus the selection | `F` |
+| Lock or unlock the overhead view | **Top down** |
+| Centre and show the whole current tile | **Fit tile** |
+| Cycle through overlapping objects | `Alt + Left-click` |
 
-Use **Top** for a plan view and **Frame tile** to see the tile. **Map grid** in the right panel reports tile coordinates, local east and north positions and height in metres for the camera and selection.
+For a close adjustment, hold **Alt** and the **right mouse button**, then use **WASD** to move or drag to look around. Alt also slows panning and zooming. If you hold both Alt and Shift, Alt takes priority. [Set the three camera speeds](../settings/#set-camera-speeds) independently.
+
+## Work from above
+
+Choose **Top down** above the viewport to look straight down with north at the top. Right-drag to pan or hold the right mouse button and use **WASD**. A quick right-click centres the view on that spot at the same height. Click **Top down** again to restore your previous viewing angle.
+
+**Fit tile** replaces **Frame tile**. It centres the current tile and adjusts the zoom to fit between the sidebars. You can use it in either view. If you want to see a single selected object instead, press **F**.
+
+**Map grid** in the right panel reports tile coordinates, local east and north positions and height in metres for the camera and selection.
 
 ## Transform a group
 
@@ -49,13 +61,13 @@ Copying a bus stop cube creates a separate stop. To send selected trips to the c
 
 ## Copy between maps
 
-Copy the selection with **Ctrl + C**, open the destination with **Change Maps**, then point at the destination and press **Ctrl + V**. The clipboard survives map changes while Studio is open. Both maps need access to the referenced assets.
+Copy the selection with **Ctrl + C**, open the destination with **Change maps**, then point at the destination and press **Ctrl + V**. The clipboard survives map changes while Studio is open. Both maps need access to the referenced assets.
 
 For a group you want to use again, select the placements, open **Map → Import & compare…**, enter a group name and choose **Save selection**. Select the group from the library on another map and press **Ctrl + V** over the destination. Save custom junctions and road definitions first. The library stores the arrangement locally and references the installed assets.
 
 ## Compare and import an area
 
-1. Open the destination map and frame the tile where the scenery should go. Open **Map → Import & compare…**.
+1. Open the destination map, select the target tile and click **Fit tile**. Open **Map → Import & compare…**.
 2. Select the source map. Enter the source tile coordinates. For example, use X `-2` and Y `8` for `tile_-2_8.map`. Enter a [Chrono date](../chrono/) as `YYYY-MM-DD` or leave it blank for the base map.
 3. Enter the east and north coordinates of the south-west corner within that tile, then the width and height in metres. The initial rectangle covers the tile. Choose **Objects**, **Splines** or both.
 4. Choose **Compare**. Orange marks differences in the source and blue marks differences on the current tile. Check the rectangle and the counts underneath. **Skip matches** avoids copying matching placements at the same coordinates.
@@ -75,8 +87,8 @@ Undo history belongs to the open map. [Learn how to restore saved changes](../fi
 
 ## Overlapping objects and placement
 
-- **Alt + click** cycles through overlapping objects at the pointer. Check the ID in the inspector before changing anything.
-- Set **Settings → Surroundings → Placement grid** to snap free object and road clicks to a spacing from 5 cm to 5 m. Road joins take priority. Choose **Off** for free placement.
+- **Alt + left-click** cycles through overlapping objects at the pointer. Check the ID in the inspector before changing anything.
+- Set **Settings → Editor → Placement grid** to snap free object and road clicks to a spacing from 5 cm to 5 m. Road joins take priority. Choose **Off** for free placement.
 - Select the star beside a command in **Map**, **Services** or **Tools** to keep it at the top of that menu. Select the star again to unpin it.
 
 ## Map utilities

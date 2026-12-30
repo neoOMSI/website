@@ -3,7 +3,7 @@ title: "Maps and tiles"
 description: "Create a map, edit information, visit entry points, match edges and bake lightmaps."
 ---
 
-Open **Change Maps → New map** or choose **New map** at startup. Enter a name, check the folder and display name, choose the traffic side and set the starting ground height. Use **Choose OMSI 2** if you need a different installation.
+Open **Change maps → New map** or choose **New map** at startup. Enter a name, check the folder and display name, choose the traffic side and set the starting ground height. Use **Choose OMSI 2** if you need a different installation.
 
 **Create map** opens a grass tile at (0, 0) with a basic traffic group and a bus entry point called **Start**. Select the entry to rename it. The map has no scheduled trips. **Save all** creates the folder and makes the map available in the installed list.
 
@@ -21,7 +21,7 @@ min_neo_version=0.5.0
 
 Studio records the minimum version for future game enforcement. Clearing a field removes that key. Neither field changes the OMSI file format.
 
-For a temporary change, [create a Chrono event](../chrono/). For proposed game requirements and older barrier settings, open **Map → Map extensions**. [Passenger groups](../passengers/) explains what **Require RealisticPax** checks in Studio.
+For a temporary change, [create a Chrono event](../chrono/). When you open the base map, Studio checks for [older barrier distances](../objects/#import-barrier-distances) automatically. [Passenger groups](../passengers/) explains what **Require RealisticPax** checks in Studio.
 
 ## Edit traffic and passenger demand
 
@@ -44,7 +44,7 @@ Studio also recognises custom scenery objects that use the `[entrypoint]` tag.
 ## Find or add a tile
 
 - **Map → Go to…** searches entry points and street signs by name or tile filename. Click a result to move there. The list includes new and renamed entry points and hides pending deletions.
-- Choose **Map → Add tile** or **+ Tile** in the explorer. North is up. Click existing tiles to reposition the grid, choose an empty cell, then press **Add tile**. Studio estimates the new ground from neighbouring tiles. Reserved coordinates and existing files stay protected.
+- Choose **Map → Add tile** or **+ Add tile** in the explorer. North is up. Click existing tiles to reposition the grid, choose an empty cell, then press **Add tile**. Studio estimates the new ground from neighbouring tiles. Reserved coordinates and existing files stay protected.
 
 ## Repair a gap or edit a tile
 
