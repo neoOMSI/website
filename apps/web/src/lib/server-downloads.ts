@@ -61,7 +61,7 @@ async function fileAvailable(
     });
     await response.body?.cancel();
     if (response.status === 404) return false;
-    if (!response.ok) throw new Error(`Atlas returned HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`Server returned HTTP ${response.status}`);
     return true;
   } finally {
     clearTimeout(timer);
@@ -79,7 +79,7 @@ async function readManifest(target: string): Promise<ServerManifest | null> {
     if (!response.ok) {
       await response.body?.cancel();
       if (response.status === 404) return null;
-      throw new Error(`Atlas returned HTTP ${response.status}`);
+      throw new Error(`Server returned HTTP ${response.status}`);
     }
     return await response.json() as ServerManifest;
   } finally {
@@ -105,7 +105,7 @@ export async function fetchServerManifest(
     !Array.isArray(manifest.files) ||
     manifest.files.length > 40
   ) {
-    throw new Error("Invalid Atlas server manifest");
+    throw new Error("Invalid server manifest");
   }
 
   const names = new Set<string>();
@@ -113,16 +113,16 @@ export async function fetchServerManifest(
     if (!file || typeof file.name !== "string" || file.name.length > 512 ||
         !file.name.split("/").every((part) => PATH_PART.test(part) && !/[. ]$/.test(part)) ||
         !Number.isSafeInteger(file.size) || file.size < 0) {
-      throw new Error("Invalid Atlas server file");
+      throw new Error("Invalid server file");
     }
     const name = file.name.toLowerCase();
-    if (names.has(name)) throw new Error("Duplicate Atlas server file");
+    if (names.has(name)) throw new Error("Duplicate server file");
     names.add(name);
   }
   for (const name of names) {
     const parts = name.split("/");
     if (parts.slice(1).some((_, index) => names.has(parts.slice(0, index + 1).join("/")))) {
-      throw new Error("Conflicting Atlas server paths");
+      throw new Error("Conflicting server paths");
     }
   }
 
@@ -133,7 +133,7 @@ export async function fetchServerManifest(
       (!windows && !["neoomsi", "start.sh", ".neocontent"].every((name) =>
         manifest.files.some((file) => file.name === name)
       ))) {
-    throw new Error("Atlas server package is incomplete");
+    throw new Error("Server package is incomplete");
   }
   return manifest;
 }
@@ -165,7 +165,7 @@ export async function fetchServerReleases(): Promise<ServerRelease[]> {
       : [],
   );
   if (!available.length && results.some((item) => item.status === "rejected")) {
-    throw new Error("Could not load server downloads from Atlas");
+    throw new Error("Could not load server downloads");
   }
   return SERVER_CHANNELS.flatMap(({ id, label }) => {
     const builds = available.filter(({ channel }) => channel.id === id);

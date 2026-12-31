@@ -40,7 +40,7 @@ const handleServer: APIRoute = async ({ params, request }) => {
     const { files, timestamp, version: buildVersion } = manifest;
     const storedFiles = files.filter(({ size }) => size > 0).map(({ name }) => name);
     if (!(await serverFilesAvailable(channel, platform, manifest, storedFiles))) {
-      return respondHeadOrGet(request, "This server package is incomplete on Atlas.", { status: 404 });
+      return respondHeadOrGet(request, "This server package is incomplete", { status: 404 });
     }
     if (platform.startsWith("server_linux_")) {
       const script = linuxServerSetup(channel, platform, manifest);
@@ -68,7 +68,7 @@ const handleServer: APIRoute = async ({ params, request }) => {
         const response = await fetch(fileUrl(file.name));
         if (!response.ok || !response.body) {
           await response.body?.cancel();
-          throw new Error(`Could not download ${file.name} from Atlas`);
+          throw new Error(`Could not download ${file.name}`);
         }
         yield { ...entry, input: response.body };
       }

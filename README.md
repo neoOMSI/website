@@ -43,7 +43,7 @@ pnpm run dry-run:all
 
 ## Deployment
 
-`apps/web` serves Atlas release notes and resolves installer and dedicated server downloads via Astro server endpoints on Cloudflare Workers. Run `pnpm --filter @neoomsi/web dry-run` to build and preview the Worker deployment locally.
+`apps/web` serves release notes and resolves installer and dedicated server downloads via Astro server endpoints on Cloudflare Workers. Run `pnpm --filter @neoomsi/web dry-run` to build and preview the Worker deployment locally.
 
 Pushes to `main` deploy the main website and the telemetry Worker to Cloudflare via GitHub Actions.
 

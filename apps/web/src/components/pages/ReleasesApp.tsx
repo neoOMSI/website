@@ -161,7 +161,7 @@ export default function ReleasesApp() {
     return (
       <div class="card flex items-center gap-3 p-6" role="alert">
         <Icon name="warning" size={20} className="text-accent" />
-        <p>Could not load releases from Atlas. Reload the page to try again.</p>
+        <p>Could not load releases. Reload the page to try again.</p>
       </div>
     );
   }

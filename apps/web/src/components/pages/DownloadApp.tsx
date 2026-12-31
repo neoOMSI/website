@@ -21,13 +21,11 @@ function installerNote(build: Build): string {
 }
 
 function installerErrorMessage(code: string | null): string | undefined {
-  if (code === "404") return "Atlas couldn’t find this installer (HTTP 404).";
   if (code && /^[45][0-9]{2}$/.test(code)) {
-    return `Atlas couldn’t serve this installer (HTTP ${code}).`;
+    return `An unknown error occurred (HTTP ${code})`;
   }
-  if (code === "timeout") return "Atlas took too long to respond.";
-  if (code === "invalid") return "Atlas didn’t return a valid installer download.";
-  if (code === "unavailable") return "The installer could not be retrieved from Atlas.";
+  if (code === "invalid" || code === "timeout") return "The installer could not be downloaded";
+  if (code === "unavailable") return "The installer could not be retrieved";
 }
 
 function groupByFamily(builds: Build[]) {
@@ -337,7 +335,7 @@ export default function DownloadApp() {
                     : undefined;
                 }}
                 noteFor={(build) => build.key.startsWith("server-linux-")
-                  ? "Setup script downloads the server from Atlas"
+                  ? "Setup script downloads the server"
                   : build.note}
               />
             </div>
@@ -345,7 +343,7 @@ export default function DownloadApp() {
         ) : (
           <p class="text-muted">
             {releaseError
-              ? "Could not load server downloads from Atlas. Try again shortly."
+              ? "Could not load server downloads. Try again shortly."
               : releases
                 ? "No server builds have been published yet."
                 : "Loading server builds…"}

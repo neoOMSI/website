@@ -5,7 +5,7 @@ const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
 export function linuxServerSetup(channel: ServerChannel, platform: string, manifest: ServerManifest): string {
   const downloads = manifest.files.map(({ name, size, sha256 }) => {
     if (!sha256 || !/^[a-f0-9]{64}$/i.test(sha256)) {
-      throw new Error("Missing Atlas server checksum");
+      throw new Error("Missing server checksum");
     }
     const source = size === 0 ? "" : serverFileUrl(channel, platform, manifest.version, name);
     return `download ${quote(name)} ${quote(source)} ${quote(sha256.toLowerCase())}`;

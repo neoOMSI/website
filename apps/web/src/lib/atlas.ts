@@ -35,11 +35,11 @@ export async function fetchAtlasReleases(
   );
   if (!response.ok) {
     await response.body?.cancel();
-    throw new Error("Could not load releases from Atlas.");
+    throw new Error("Could not load releases");
   }
   const payload = (await response.json()) as { versions?: unknown };
   if (!Array.isArray(payload?.versions)) {
-    throw new Error("Could not load releases from Atlas.");
+    throw new Error("Could not load releases");
   }
   return sortAtlasReleases(payload.versions as AtlasRelease[]);
 }

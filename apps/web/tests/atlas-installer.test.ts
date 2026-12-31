@@ -76,7 +76,7 @@ describe("routes helpers", () => {
 });
 
 describe("installer helpers", () => {
-  it("maps every desktop platform in @neoomsi/brand to a valid Atlas installer platform", () => {
+  it("maps every desktop platform in @neoomsi/brand to a valid installer platform", () => {
     expect(Object.keys(INSTALLER_PLATFORMS).sort()).toEqual(
       PLATFORMS.map((p) => p.key).sort(),
     );
@@ -255,7 +255,7 @@ describe("installer helpers", () => {
     ).toBeNull();
   });
 
-  it("maps every server card to an Atlas server platform", () => {
+  it("maps every server card to an server platform", () => {
     expect([...SERVER_PLATFORMS.keys()]).toEqual(SERVERS.map(({ key }) => key));
   });
 });
@@ -362,10 +362,10 @@ describe("atlas helpers", () => {
       const latest = await latestAtlasRelease("https://neoomsi.com");
       expect(latest?.version).toBe("0.3.0");
       await expect(fetchAtlasReleases()).rejects.toThrow(
-        "Could not load releases from Atlas.",
+        "Could not load releases",
       );
       await expect(fetchAtlasReleases()).rejects.toThrow(
-        "Could not load releases from Atlas.",
+        "Could not load releases",
       );
     } finally {
       vi.unstubAllGlobals();
@@ -505,7 +505,7 @@ describe("astro server endpoints", () => {
     expect(methodNotAllowed.headers.get("Allow")).toBe("GET, HEAD");
   });
 
-  it.each([404, 503, 200])("returns to the download page when Atlas serves no attachment (HTTP %s)", async (status) => {
+  it.each([404, 503, 200])("returns to the download page when we got no attachment (HTTP %s)", async (status) => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(Response.json({
         version: "1.1.0",
@@ -573,7 +573,7 @@ describe("astro server endpoints", () => {
     }
   });
 
-  it("lists published Atlas channels and omits RC if Atlas has no RC builds", async () => {
+  it("lists published channels", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       if (input.includes("/rc/")) return new Response(null, { status: 404 });
       if (input.includes("/download/")) return new Response(null);
@@ -600,7 +600,7 @@ describe("astro server endpoints", () => {
       .mockResolvedValueOnce(new Response(null))
       .mockResolvedValueOnce(new Response(null))
       .mockResolvedValueOnce(serverManifest("0.3.2", [...serverFiles, { name: "../outside", size: 3 }]))
-      .mockRejectedValueOnce(new Error("Atlas unavailable"));
+      .mockRejectedValueOnce(new Error("Content server unavailable"));
     vi.stubGlobal("fetch", fetchMock);
     try {
       const request = () => routeCtx(serverUrl, "GET", { key: serverKey });

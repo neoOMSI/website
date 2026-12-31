@@ -26,7 +26,7 @@ const handleReleaseNotes: APIRoute = async ({ request }) => {
     }
     await response.body?.cancel();
   } catch {
-    // Atlas did not answer within the request timeout.
+    // Someone fucked the content server
   }
 
   return respondHeadOrGet(
