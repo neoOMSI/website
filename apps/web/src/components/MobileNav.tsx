@@ -79,7 +79,7 @@ export function MobileNav({ path }: MobileNavProps) {
       {open && (
         <>
           <div
-            class="absolute inset-x-0 top-full z-40 h-screen bg-black/50 backdrop-blur-sm"
+            class="fixed inset-0 top-16 z-40 bg-black/50 backdrop-blur-sm"
             aria-hidden="true"
             onClick={() => setOpen(false)}
           />
@@ -89,7 +89,7 @@ export function MobileNav({ path }: MobileNavProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            class="absolute inset-x-0 top-full z-50 bg-bar px-5 py-6"
+            class="fixed inset-x-0 top-16 z-50 bg-bar px-5 py-6"
           >
             <nav aria-label="Mobile" class="flex flex-col gap-1">
               {NAV_ITEMS.map(({ label, href, route, external }) => {
