@@ -2,7 +2,7 @@ import { compareIsoNewest } from "./format";
 import { fetchWithTimeout, parseFetchArgs, type FetchOptions } from "./http";
 import { joinOrigin, url } from "./routes";
 
-export const ATLAS_ORIGIN = "https://neo-atlas.tavaria.dev";
+export const ATLAS_ORIGIN = "https://content.rsmg.re/neo";
 
 export interface AtlasRelease {
   version: string;

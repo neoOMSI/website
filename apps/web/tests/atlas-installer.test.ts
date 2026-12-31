@@ -566,7 +566,7 @@ describe("astro server endpoints", () => {
       expect(head.headers.get("Content-Length")).toBe(String(new TextEncoder().encode(script).length));
       expect(script).toContain("sha256sum");
       expect(script).toContain("download '.neocontent' ''");
-      expect(script).toContain("download 'LICENSES/third party.txt' 'https://neo-atlas.tavaria.dev/nightly/0.4.0%2B5/server_linux_x64/download/LICENSES/third%20party.txt'");
+      expect(script).toContain("download 'LICENSES/third party.txt' 'https://content.rsmg.re/neo/nightly/0.4.0%2B5/server_linux_x64/download/LICENSES/third%20party.txt'");
       expect(fetchMock).toHaveBeenCalledTimes(8);
     } finally {
       vi.unstubAllGlobals();
