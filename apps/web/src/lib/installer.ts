@@ -39,15 +39,10 @@ export function isValidInstallerPlatform(platform: string): boolean {
   return VALID_INSTALLER_PLATFORMS.has(platform);
 }
 
-export interface InstallerAsset {
-  location: string;
-  size?: number;
-}
-
-export function resolveInstallerAsset(
+export function resolveInstallerDownloadUrl(
   platform: string,
   manifest: { version?: unknown; files?: unknown },
-): InstallerAsset | null {
+): string | null {
   if (!isValidInstallerPlatform(platform)) return null;
   if (
     typeof manifest.version !== "string" ||
@@ -58,7 +53,7 @@ export function resolveInstallerAsset(
   }
 
   const file = manifest.files.find(
-    (entry): entry is { name: string; size?: unknown } =>
+    (entry): entry is { name: string } =>
       typeof entry === "object" &&
       entry !== null &&
       typeof (entry as { name?: unknown }).name === "string" &&
@@ -66,14 +61,7 @@ export function resolveInstallerAsset(
   );
   if (!file) return null;
 
-  if (file.size !== undefined && (
-    typeof file.size !== "number" || !Number.isSafeInteger(file.size) || file.size <= 0
-  )) return null;
-
-  return {
-    location: `${INSTALLER_ORIGIN}/${encodeURIComponent(manifest.version)}/${platform}/download/${encodeURIComponent(file.name)}`,
-    size: file.size,
-  };
+  return `${INSTALLER_ORIGIN}/${encodeURIComponent(manifest.version)}/${platform}/download/${encodeURIComponent(file.name)}`;
 }
 
 export async function detectInstaller({

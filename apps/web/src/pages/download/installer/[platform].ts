@@ -8,8 +8,7 @@ import {
 import {
   INSTALLER_ORIGIN,
   isValidInstallerPlatform,
-  resolveInstallerAsset,
-  type InstallerAsset,
+  resolveInstallerDownloadUrl,
 } from "../../../lib/installer";
 import { url } from "../../../lib/routes";
 
@@ -43,27 +42,12 @@ async function installerManifest(platform: string): Promise<Response | null> {
   );
 }
 
-async function installerAssetError({ location, size }: InstallerAsset): Promise<string | null> {
+async function installerAssetError(location: string): Promise<string | null> {
   const response = await fetchWithTimeout(location, { method: "HEAD" });
   await response.body?.cancel();
-  if (!response.ok) return String(response.status);
-  if (response.status !== 200) return "invalid";
-
-  const length = response.headers.get("Content-Length");
-  if (length !== null && (Number(length) === 0 || (size !== undefined && Number(length) !== size))) {
-    return "invalid";
-  }
-
-  // Atlas may redirect to object storage, which serves binary files without
-  // Content-Disposition. Don't mistake a successful HTML error page for a file.
-  const type = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase();
   const disposition = response.headers.get("Content-Disposition") ?? "";
-  if (/^attachment(?:;|$)/i.test(disposition)) return null;
-  if (size === undefined || Number(length) !== size) return "invalid";
-  if (type === "application/octet-stream") return null;
-  if (location.endsWith(".exe") && type === "application/x-msdownload") return null;
-  if (location.endsWith(".zip") && type === "application/zip") return null;
-  return "invalid";
+  if (!response.ok) return String(response.status);
+  return /^attachment(?:;|$)/i.test(disposition) ? null : "invalid";
 }
 
 const handleInstaller: APIRoute = async ({ params, request }) => {
@@ -82,13 +66,13 @@ const handleInstaller: APIRoute = async ({ params, request }) => {
         version?: unknown;
         files?: unknown;
       };
-      const asset = resolveInstallerAsset(platform, manifest);
-      const assetError = asset ? await installerAssetError(asset) : "invalid";
-      if (asset && assetError === null) {
+      const location = resolveInstallerDownloadUrl(platform, manifest);
+      const assetError = location ? await installerAssetError(location) : "invalid";
+      if (location && assetError === null) {
         return new Response(null, {
           status: 302,
           headers: {
-            Location: asset.location,
+            Location: location,
             "Cache-Control": "public, max-age=60",
           },
         });
