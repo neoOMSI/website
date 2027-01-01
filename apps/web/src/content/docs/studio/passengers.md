@@ -28,6 +28,17 @@ These positions come from stop scenery. They do not create groups of pedestrians
 
 Use **Save groups** to keep a local copy for other maps. This updates local groups with matching names. **Import groups** keeps any groups already on the destination map. Use **Save all** to save pending map edits.
 
+## Add people away from bus stops
+
+For a market, station forecourt or shop entrance, choose **Services → Gathering areas**. These people are separate from the queue at a bus stop.
+
+1. Choose **New area**, name it and click at least three corners on the pavement. The outline closes automatically. To move a corner, choose its number and click the new position.
+2. Set **Max people**, **Arrival (s)** and **Stay (s)**. For example, one arrival every 15 seconds with a 60-second stay usually gives you about four people. The maximum limits how many can be present at once.
+3. Enable **Use compatible seats** to use available seat positions. Other people stand inside the outline. Choose days, arrival hours and optional passenger groups. Equal start and end times mean all day. For an overnight period select the day it starts.
+4. Choose **Preview** to watch arrivals and departures. Use **Back to edit** to adjust the outline, then **Apply** and **Save all**.
+
+Studio 0.0.7 saves these areas in `global.neo.cfg`. They need neoOMSI support before they populate in the game. They do not create a bus stop.
+
 ## Plan a school run
 
 In **Demand**, choose a trip with stop links. Select **School days**, enter the boarding window, then choose **Board at** and a later stop under **Travel to**. Stops the trip passes without calling are excluded.

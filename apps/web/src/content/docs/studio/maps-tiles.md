@@ -23,6 +23,14 @@ Studio records the minimum version for future game enforcement. Clearing a field
 
 For a temporary change, [create a Chrono event](../chrono/). When you open the base map, Studio checks for [older barrier distances](../objects/#import-barrier-distances) automatically. [Passenger groups](../passengers/) explains what **Require RealisticPax** checks in Studio.
 
+## Check native map settings
+
+Open **Map → Map settings** and choose a setting for an explanation. **Choose file…** lets you select a currency or ticket pack inside the installation. Where the map lists spline or scenery references, replace files in their existing slots to preserve the indices. Check **Map information** for names and versions or **Density curves** for traffic and passenger profiles.
+
+**World coordinates** changes how the map grid is interpreted. Leave this as supplied unless the map already uses geographic coordinates and you are correcting its flag. Changing the flag does not convert a local grid or reposition objects.
+
+Choose **Apply to pending changes** before switching tools, then **Save all**. Reload after changing the coordinate setting.
+
 ## Edit traffic and passenger demand
 
 1. Open the base map and choose **Map → Traffic & passenger density**. Choose **Road traffic** or **Passengers** for the shared daily profile. Select a vehicle group for weekday or weekend variations.

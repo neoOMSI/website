@@ -15,6 +15,12 @@ Open **Services → Timetable editor**. Choose a trip and running profile, then 
 
 With **Use map demand** on, the clock beside the percentages shows which time Studio samples. A working uses its departure time. A standalone test without a departure uses the preview clock. A 25% base density and 150% traffic at rush hour give a 37.5% traffic target. The car count also depends on which lanes have room. Turn the switch off to compare trips at a fixed base density with unscaled stop demand.
 
+## Spread traffic across the map
+
+Leave **Whole map** off to test a particular stop, junction or stretch of road. Set **Radius** and click the ground to centre traffic. For a moving test, restart with the bus as the centre.
+
+Switch on **Whole map** to use eligible roads throughout the map. **Vehicle limit** replaces the radius. This is one budget for the entire map. With a limit of 400, 25% base density and normal demand, Studio aims for 100 cars across the map. A low limit on a large map can leave few cars near you. Higher limits can slow the preview.
+
 ## Check a tight turn
 
 In the trip preview, open **Swept path** and choose **12 m rigid** or **18 m bendy**. Studio traces a 2.55 m wide test vehicle along the route. Switching to an installed bus changes the visible model. The test dimensions stay the same.
@@ -23,13 +29,15 @@ In the trip preview, open **Swept path** and choose **12 m rigid** or **18 m ben
 - Red marks show broken links or estimated overruns of more than 10 cm beyond the lane. Check lane widths before moving a kerb.
 - Amber marks indicate crossing movements that can get green together or whose priorities need checking. Select a finding to pause and inspect it.
 
-Choose **Off** to hide the guides. The checks use lane widths and nominal signal times. Confirm clearances around poles, shelters and other scenery in the game. Use the live trip preview for detector requests.
+Look for **Scenery** findings where a visible mesh intersects the template. The check covers loaded tiles when you start the test or choose a template. It uses a height of 4.4 m and ignores the lowest 20 cm. It can flag foliage and other non-solid surfaces. Inspect kerbs, moving parts and unloaded sections separately. Choose **Off** to hide the guides.
 
 ## Watch the signals
 
 Signals run automatically, even at zero traffic density. As the bus approaches a controlled path, **Next signal** gives the distance and current colour. Use **Pause** and **+1 s** to compare the lamps on the junction with the bus and crossing traffic. They use the same controller, including any separate filter arrows.
 
 **Requested** means an approaching vehicle has triggered a detector. **Held** means the controller is waiting at a programmed stop. Check the approach distance and any detector stops or jumps in [Smart traffic lights](../simulation/) if a junction never releases. Each controller starts at the selected departure time within its cycle and keeps running through layovers when you continue a working.
+
+Distances are measured from the front of the preview bus along its selected path. For a moving barrier with an explicit approach distance, the panel shows **in range** when the bus reaches the threshold. Studio estimates the crossing from the closest section of the trip near the barrier pivot. This lets you check the distance before game support is available. It does not animate the gate.
 
 ## Use the map’s vehicles
 

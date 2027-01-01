@@ -12,6 +12,17 @@ Use **On map** to find an existing placement. Open **Asset library → Objects**
 3. Adjust the latest placement in the panel or click an earlier one to move it. Use **Remove last object** for a misplaced copy. **Done** returns to the map with placements pending.
 4. To reuse a placement's model, choose **Show in Objects** or **Show in Splines**. **Replace object** changes a model while retaining the ID, position, labels and rules. Check its height, attachment points and label slots.
 
+## Import an OBJ or FBX
+
+1. Open **Objects** in the asset library and choose **Import OBJ / FBX**. Keep an OBJ's MTL and texture files alongside the model. You can cancel preview preparation with **Esc** or **Cancel**. FBX can also use embedded images.
+2. Check the preview and dimensions. For OBJ, choose the model units and whether Y or Z points up. FBX uses the units and axes stored in the file. Leave the scale at **1×** unless you need to correct the size.
+3. Choose **Centre on ground** to place the base at ground level. **Box collision** adds a simple collision box. Check the warnings for missing textures.
+4. Click **Import**. Select the new entry, place it and move or rotate it like any other scenery object.
+
+Import creates an ordinary SCO, O3D mesh and local textures under <code>Sceneryobjects/neoSTUDIO</code> in a folder for the map. These files exist immediately. Undoing a placement leaves the asset in the library. Keep the entire imported folder with the map when sharing it, subject to the original asset licence.
+
+Studio imports static geometry and diffuse colours or images. Check the preview for missing images, which fall back to the material colour. Animation, rigs and advanced shaders are outside the importer's scope.
+
 ## Reuse folders and recent assets
 
 Click the star beside a folder or an individual asset, then select **Favourites**. A favourite folder appears once with its full path and asset count. Click the folder to browse it in **All**, or search in **Favourites** to include assets inside its subfolders. Click the star again to remove the bookmark. Removing a folder bookmark leaves individual stars intact.
@@ -46,6 +57,15 @@ For a model using `[matl_freetex]`, enter a local **Texture filename** from its 
 
 In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`.
 
+## Swap an object texture
+
+Select a placed object, including an unsaved placement, and choose **Swap texture…**. Pick the original texture from the list. **Browse** for a replacement in the object's own Texture folder or the shared Texture folder.
+
+- **Create OMSI 2 variant** stages a separate SCO with a free texture. The placement keeps its mesh and uses the chosen image. This option needs an unlabelled object with a unique static material. Check the object's licence before distributing a variant.
+- **Apply for neoOMSI** previews the replacement on this placement. Other copies keep their original appearance. **Reset** clears the selected override. These overrides are saved in `global.neo.cfg` and need game support to appear in neoOMSI.
+
+Check the result in the viewport. **Undo** reverses a pending change. Choose **Save all** to keep it. Neither method overwrites the source texture.
+
 ## Import barrier distances
 
 When you open a base map, Studio asks **Import barrier distances?** only if `neostudio.neo.json` contains distances missing from `global.neo.cfg`. Choose **Import distances** to stage them or **Not now** to leave them alone.
@@ -56,13 +76,13 @@ Barrier overrides need game support. For traffic lights, edit the native **Appro
 
 ## Remove or hide
 
-Press **Delete** and check the ID and tile before confirming. **Pending changes → Restore** recovers the placement. Remove or detach dependent parts first. Deleting an entry point also removes its spawn record on save. Check timetable and Chrono references.
+Press **Delete** and check the ID and tile before confirming. **Pending changes → Restore** recovers the placement. Remove or detach dependent parts first. Studio checks for linked parts on other tiles too, including unloaded tiles. If a link blocks deletion, use the reported ID and tile to find the child and clear the link first. Deleting an entry point also removes its spawn record on save. Check timetable and Chrono references.
 
 To hide a folder temporarily, open **Tools → Asset library → Hide folder**. Its placements and attached parts leave the view and selection. Subfolders have their own visibility. Use **Hidden** or **Show all folders** to restore them.
 
 ## Check a map before sharing
 
-Use **Refresh** in the browser or **Rescan** in the library after installing assets. **Used on map** counts direct references, including drafts. A repeating spline attachment counts as one row. Object line creates individual placements. **Missing** finds unavailable files. **Export report** lists references, counts, tiles and skipped entries. Check nested models, textures, vehicles, Chrono overrides and distribution permissions separately.
+Use **Refresh** in the browser or **Rescan** in the library after installing assets. **Used on map** counts direct references, including drafts. A repeating spline attachment counts as one row. Object line creates individual placements. **Missing** finds unavailable files, including missing models and textures from Studio imports. **Export report** lists references, counts, tiles and skipped entries. Check nested models, textures, vehicles, Chrono overrides and distribution permissions separately.
 
 ## Scatter trees and scenery
 

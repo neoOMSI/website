@@ -29,6 +29,12 @@ Choose **AI paths → Vehicles → Inspect**, click the lane and find **Indicato
 
 **Default** uses the underlying junction indicator where available and allows Studio to infer turns. **None** explicitly turns off the lane indicator. **Save all** stores the override on that placement as a `neo_blinker` rule. The current game ignores this Studio preview rule. To set a native junction indicator for the game, use **Junction Editor → Paths → Geometry → Indicator**.
 
+## Mark a bay for reversing
+
+Choose **AI paths → Vehicles → Inspect**. Select the lane leading into the bay, tick **Reverse capable** and choose **Save all**. If paths overlap, use the lane list to check the selected path number. Untick the box to clear the marker.
+
+For example, at a drive-in bay mark the path the bus would back along after serving the stop. Leave the forward exit unmarked. This saves a `neo_reverse_capable` rule on that placement. It does not add a lane or change ordinary traffic direction. Studio 0.0.7 records the permission only. The manoeuvre requires support in neoOMSI.
+
 ## Draw by hand
 
 1. Choose **Draw**, width and travel direction. With snapping on, click an endpoint diamond. A green centre confirms the snap. A position-only warning means the headings conflict. Adjust **Snap radius** if you keep picking the next lane.
