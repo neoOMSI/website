@@ -33,7 +33,7 @@ Choose **AI paths → Vehicles → Inspect**, click the lane and find **Indicato
 
 Choose **AI paths → Vehicles → Inspect**. Select the lane leading into the bay, tick **Reverse capable** and choose **Save all**. If paths overlap, use the lane list to check the selected path number. Untick the box to clear the marker.
 
-For example, at a drive-in bay mark the path the bus would back along after serving the stop. Leave the forward exit unmarked. This saves a `neo_reverse_capable` rule on that placement. It does not add a lane or change ordinary traffic direction. Studio 0.0.7 records the permission only. The manoeuvre requires support in neoOMSI.
+For example, at a drive-in bay mark the path the bus would back along after serving the stop. Leave the forward exit unmarked. This saves a `neo_reverse_capable` rule on that placement. It does not add a lane or change ordinary traffic direction. Studio records the permission on the map. The manoeuvre requires support in neoOMSI.
 
 ## Draw by hand
 

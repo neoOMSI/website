@@ -256,10 +256,22 @@ const STUDIO_GROUPS: DocGroup[] = [
         text: "Draw roads, follow kerbs with double yellows, add centre lines and place streetlights.",
       },
       {
+        slug: "spline-creator",
+        label: "Spline creator",
+        icon: "construction",
+        text: "Trace a road or paved area from a photo and add textures, kerbs and paths.",
+      },
+      {
         slug: "terrain",
         label: "Terrain and textures",
         icon: "extension",
         text: "Sculpt hills, align to roads and paint ground layers.",
+      },
+      {
+        slug: "real-world",
+        label: "Real-world roads and terrain",
+        icon: "route",
+        text: "Check a location, import OpenStreetMap roads and preview elevation data.",
       }
     ],
   },
@@ -330,6 +342,12 @@ const STUDIO_GROUPS: DocGroup[] = [
         label: "Roadmaps and OpenStreetMap",
         icon: "description",
         text: "Export maps with optional bus stop markers and load an OSM reference.",
+      },
+      {
+        slug: "map-bundler",
+        label: "Map bundler",
+        icon: "folder_open",
+        text: "Package a map or expansion as a verified ZIP and review its dependencies.",
       }
     ],
   }

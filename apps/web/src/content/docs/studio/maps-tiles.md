@@ -19,17 +19,28 @@ map_version=1.2.0
 min_neo_version=0.5.0
 ```
 
-Studio records the minimum version for future game enforcement. Clearing a field removes that key. Neither field changes the OMSI file format.
+**Launch in neoOMSI…** checks the selected game build against the minimum version. Clearing a field removes that key. Neither field changes the OMSI file format.
 
 For a temporary change, [create a Chrono event](../chrono/). When you open the base map, Studio checks for [older barrier distances](../objects/#import-barrier-distances) automatically. [Passenger groups](../passengers/) explains what **Require RealisticPax** checks in Studio.
 
 ## Check native map settings
 
-Open **Map → Map settings** and choose a setting for an explanation. **Choose file…** lets you select a currency or ticket pack inside the installation. Where the map lists spline or scenery references, replace files in their existing slots to preserve the indices. Check **Map information** for names and versions or **Density curves** for traffic and passenger profiles.
+Open **Map → Map settings…**. Search by name or native tag such as `[mapcam]`. Select a row to see its explanation and units. The format version and next object ID are shown for reference. Studio manages IDs automatically.
 
-**World coordinates** changes how the map grid is interpreted. Leave this as supplied unless the map already uses geographic coordinates and you are correcting its flag. Changing the flag does not convert a local grid or reposition objects.
+Switch a setting to **Enabled** to include it, or **Disabled** to remove its record. **Use default values** fills the selected fields with starting values. Check that any suggested files exist in your installation.
 
-Choose **Apply to pending changes** before switching tools, then **Save all**. Reload after changing the coordinate setting.
+- **Traffic and helpers** control left-hand traffic, rail and dynamic route helpers. Changing the traffic side leaves existing lane directions in place.
+- For the **Money system** and **Ticket pack**, use **Choose file…** to select files inside the installation. Check the default depot name and repair time. The default repair time is 10 minutes.
+- Set the first and last playable years inclusive. The year offset shifts the map calendar relative to the real year.
+- For the starting camera, frame the view you want and choose **Use current view** to copy the target, angles and distance.
+- For the stock background image, choose a file, set its size and offsets in metres and turn on **Show image**. If the image is outside the map, Studio stages a local copy. You can preview it before saving a new map. Use [Background references](../roadmaps/) for a temporary tracing guide.
+- **+ Season** adds a texture season. Enter the first day and the day immediately after the range. The year starts on day 0. Stock maps use 370 as an end value to cover late December. Where ranges overlap, the first matching one wins.
+- **+ Traffic** and **+ Pax** add points to the daily demand curves. Use decimal hours from 0 to 24 and a factor of 1 for normal demand. For example, `7.5` and `1.25` give 125% at 07:30. For a graph, use **Density curves**.
+- For listed spline and scenery files, replace a file in its existing slot to keep each index valid.
+
+**World coordinates** changes how Studio interprets the tile grid. Leave this as supplied unless you are correcting the flag on a geographic map. Changing it does not convert a local grid or reposition objects. Reload after saving a change to this flag.
+
+Choose **Apply to pending changes** before switching tools, then **Save all**. Studio updates the edited records in `global.cfg` and preserves unrelated entries.
 
 ## Edit traffic and passenger demand
 
@@ -45,9 +56,15 @@ The shared curves live in `global.cfg`. Vehicle groups and day-specific traffic 
 1. Open **Asset library → Objects**. Search for `entrypoint_bus.sco` and select it under **Generic**. Click the map where you want the bus to start. For an existing marker, select it in the viewport or under **On map → Objects**.
 2. In the right panel, replace **New entry point** with a name under **Object labels → Entry point name**. For example, use **Apsley Bus Station, Stand C**. Set **Heading** to face along the lane.
 3. Finish placing objects. Open **Map → Go to…** to find the new location or choose it under **Map → Launch in neoOMSI…** to test a bus there. Both lists include unsaved entry points.
-4. **Save all** writes the marker to its tile and registers the spawn location in `global.cfg`. Renaming an existing marker updates both files too.
+4. **Save all** writes the marker and its spawn record in `global.cfg` together. If you moved it across a tile boundary, check that the destination tile exists. Studio moves the marker to that tile, keeping its elevation and orientation. If an object there already has the same ID, resolve the clash before saving.
 
 Studio also recognises custom scenery objects that use the `[entrypoint]` tag.
+
+## Check a misplaced spawn
+
+If a bus starts at an old location, open the base map, load the marker’s tile with scenery visible and open **Map → Go to…**. Studio compares loaded markers with their registered spawn positions and rotations. A large difference can leave the actual start some distance from the visible marker.
+
+Check the name, tile and direction first. If the marker is correct, choose **Use marker** beside the warning. This stages a repair. Use **Ctrl + Z** to undo or **Ctrl + Y** to redo. For a fresh start, [launch a bus in neoOMSI](../settings/#test-the-current-map-in-neoomsi) at that entry point. The temporary test map includes pending repairs, moves and rotations. Choose **Save all** when the bus starts in the right place.
 
 ## Find or add a tile
 
@@ -64,12 +81,6 @@ Choose **Map → Edit current tile** or **Edit** beside a tile in the explorer.
 - **Delete tile** queues removal. **Pending changes → Restore** cancels it. On save, Studio backs up the files, removes entry points and updates tile numbers. Check timetable, repeater and Chrono references if deletion is blocked.
 
 Review all affected tiles before **Save all**, especially after matching edges.
-
-## Map settings
-
-Open **Map → Map settings**. Select a row and enable it to include that setting. You can set left-hand traffic, rail and helper flags, money and ticket files, default depot, repair time, years, year offset, starting camera and the stock background image fields. Use **+ Traffic**, **+ Pax** and **+ Season** to add time and density pairs or seasonal day ranges. Disable a row to remove its entry.
-
-Use **Apply to pending changes** before closing the form. Only **Save all** writes the map. The [background reference tool](../roadmaps/) provides temporary tracing guides. Map information, tiles and terrain have separate controls.
 
 ## Set up AI vehicles
 

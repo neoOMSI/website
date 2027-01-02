@@ -42,4 +42,4 @@ Choose **Detach** to release a join. **Save all** stores the attached object in 
 
 Select the cube and review its name, maximum and minimum boarding passengers, alighting weight, platform length in metres, side and subname. The alighting weight is relative to other stops. Side **0** uses the map's kerb side, **1** the opposite side and **2** both.
 
-For a coordinated rename use [Services → Bus stops](../routes/#edit-a-stop) and choose **Update timetable references**. Check the [HOF](../hof/) and any separate flag labels too.
+You can [use a new or pasted cube on a route](../routes/#use-a-stop-before-saving) before saving it. For a coordinated rename use [Services → Bus stops](../routes/#edit-a-stop) and choose **Update timetable references**. Check the [HOF](../hof/) and any separate flag labels too.

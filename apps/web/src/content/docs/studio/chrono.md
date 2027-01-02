@@ -3,7 +3,7 @@ title: "Chrono events"
 description: "Preview dated map changes and plan temporary closures, diversions and service changes."
 ---
 
-Use **Map → Chrono…** to see a map on a particular day or save temporary changes for that period. Start by saving or undoing your current edits. The label above the map tells you which version you are editing.
+Use **Map → Chrono…** to see a map on a particular day or save temporary changes for that period. You can switch between the base map and an editable event while changes are pending. Studio checks the changes and keeps each version separate. If a switch fails, the current edits stay open. In a preview without a target event, choose an event for that date or undo the preview edits before leaving. The label above the map tells you which version you are editing.
 
 ## Check a date
 

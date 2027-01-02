@@ -9,6 +9,10 @@ Choose **Apply** to save your preferences or **Cancel** to discard the changes. 
 
 [![Editor settings with the mode dropdown, placement grid, three camera speed sliders and sidebar reset button](/docs/studio/editor-settings.png)](/docs/studio/editor-settings.png)
 
+## Choose a language
+
+Open **Settings → Editor → Language**. **System default** uses your system language when a matching translation is included in your build. To override it, select a listed language and choose **Apply**. The initial 0.0.8 build ships with English. The list shows completion for translations included at build time. Studio falls back to English for missing translations. Map names, stop labels and timetable text keep their original language.
+
 ## Choose Easy or Advanced
 
 The toolbar dropdown beside **Undo** shows the active mode. On first use it reads **Easy**. Open it to switch modes, even while working on a timetable. Studio remembers your choice and keeps your pending edits. You can also use **Settings → Editor → Editor mode**, then **Apply**.
@@ -84,7 +88,7 @@ Choose a weather preset first. Each preset resets cloud cover and visibility. Ad
 3. Pick an entry point. If none is available the game chooses the start. The date and time start with your preview values. Change them here for this run only. Select **Use preview weather and season** to carry the cloud cover, precipitation, visibility, road wetness and supported season into the game. The game treats snow cover as on or off.
 4. Turn on **Traffic, passengers and scheduled services** to test a working service. Choose **Launch**. If the map sets a minimum neoOMSI version, Studio checks the selected game build first.
 
-With pending edits, Studio builds a temporary copy outside the OMSI 2 folder. You can try a new route or inspect a change without pressing **Save all**. Allow space for a copy of the map and keep Studio open until you exit neoOMSI so it can remove the temporary files. Your pending changes stay in the editor. Use **Game logs** in the launch dialog to inspect neoOMSI’s own logs.
+With pending edits, Studio builds a temporary copy outside the OMSI 2 folder. You can try a new route or test an [entry point](../maps-tiles/#check-a-misplaced-spawn) after moving or turning its marker without pressing **Save all**. Allow space for a copy of the map and keep Studio open until you exit neoOMSI so it can remove the temporary files. Your pending changes stay in the editor. Use **Game logs** in the launch dialog to inspect neoOMSI’s own logs.
 
 ## Set the recovery interval
 

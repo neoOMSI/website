@@ -84,6 +84,8 @@ To hide a folder temporarily, open **Tools → Asset library → Hide folder**. 
 
 Use **Refresh** in the browser or **Rescan** in the library after installing assets. **Used on map** counts direct references, including drafts. A repeating spline attachment counts as one row. Object line creates individual placements. **Missing** finds unavailable files, including missing models and textures from Studio imports. **Export report** lists references, counts, tiles and skipped entries. Check nested models, textures, vehicles, Chrono overrides and distribution permissions separately.
 
+For a ZIP with installation instructions and a dependency list, open [Map bundler](../map-bundler/). It includes pending edits. Review potential file replacements before distributing the archive.
+
 ## Scatter trees and scenery
 
 Choose **Tools → Asset spray** and add one or more scenery files with **+ Add scenery**. Set the radius, number of objects per dab and minimum spacing. Drag on terrain. A higher spacing or a crowded area can leave fewer objects than requested. **Random rotation** varies the heading. The individual object placement tool has the same option.

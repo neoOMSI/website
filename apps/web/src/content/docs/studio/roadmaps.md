@@ -19,6 +19,8 @@ Open **Map → Background references**. Choose **Image** for a PNG or JPEG, or *
 
 Use a known junction to set the east and north offsets in metres. Check a second junction for scale and rotation. A picture at 100% spans one tile in width. Adjust **Image opacity** to see existing roads through it. Choose **Align** to redraw over loaded terrain. Use **Align** again after loading another area. **Done** leaves the guide visible and **Clear** removes it. The guide lasts for the current map session.
 
+To trace a road profile or paved area over the aligned image, open [Spline creator](../spline-creator/) and choose **Photo → Use map photo**. For an area of roads or elevation data, see [Real-world roads and terrain](../real-world/).
+
 ## Turn an OSM way into a road
 
 1. Select a road under **OSM roads**. The selected way turns cyan.

@@ -5,6 +5,8 @@ description: "Draw roads, follow kerbs with double yellows, add centre lines and
 
 Open **Asset library → Splines**, choose a profile and click the map twice. The first click sets the start and the second gives you a surface. Keep clicking to add waypoints. Drag white-ringed handles to adjust the road before saving.
 
+For a custom profile, [trace a road in Spline creator](../spline-creator/). To follow an existing street network, [import OpenStreetMap roads](../real-world/) and assign installed profiles.
+
 ## Draw a bend, straight and bend
 
 1. Choose **Auto / bend** with radius **0**. **Flowing** uses the full chain to ease turns. **Standard** fits each corner locally. For a specific radius use positive metres to turn right or negative to turn left.

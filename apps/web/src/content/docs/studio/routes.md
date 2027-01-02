@@ -15,6 +15,12 @@ For a first test, choose two stops on the same side of the road. Use the stop cu
 
 The first estimate allows for acceleration, braking, bend speeds, local speed limits and junction delays. Time between stops appears under each call. The total includes dwell at intermediate stops.
 
+## Use a stop before saving
+
+Place a new cube or paste a copy beside a connected lane. Give it a distinct name or platform, then open **Services → Bus stops** or **Services → Route editor**. Let the network finish loading. The lists and map markers follow pending placements, moves and renames. **Undo** and **Redo** update them too.
+
+A deleted cube disappears from the available stops. If a trip still calls at a removed pending stop, restore the cube or edit the trip. After moving a stop across a road, check its approach lane and test both directions. **Save all** assigns permanent IDs to new stops and updates their pending trip references.
+
 ## Create an empty depot trip
 
 For a regular run from the depot to the first stop and back after service, choose a [home depot in Generate](../timetable/#automatic-depot-runs). Draw the trip yourself if you want to choose a particular lane or depot exit.

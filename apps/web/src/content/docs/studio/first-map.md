@@ -30,7 +30,7 @@ Drag the inside edge of the left or right sidebar to give the map or a panel mor
 
 ## What gets saved?
 
-**Save all** (`Ctrl + S`) writes pending changes across the map, including tiles outside your current view. Finish or remove incomplete drawings first. **Save copy** includes your edits in a separate map folder. Export commands write their own files.
+**Save all** (`Ctrl + S`) writes pending changes across the map, including tiles outside your current view. Finish or remove incomplete drawings first. **Save copy** includes your edits in a separate map folder. Export commands write their own files. To send a copy to a tester, [create a ZIP with Map bundler](../map-bundler/) and review the required assets.
 
 History belongs to the open map. If you undo a saved change, press **Save all** again to put the reversal on disk. Switching maps or closing Studio clears history.
 

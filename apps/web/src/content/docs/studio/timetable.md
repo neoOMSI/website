@@ -14,7 +14,7 @@ description: "Estimate stop times, generate return services, schedule vehicles a
 
 ## From a route to its first departure
 
-Open **Services → Route editor** and [choose stops in driving order](../routes/). Complete the trip to open **Timetable**. Every change stays in memory across tools until **Save all**. **Done** closes the panel. **Save copy** writes a separate map.
+Open **Services → Route editor** and [choose stops in driving order](../routes/). You can include [pending stop cubes](../routes/#use-a-stop-before-saving). Complete the trip to open **Timetable**. Every change stays in memory across tools until **Save all**. **Done** closes the panel. **Save copy** writes a separate map.
 
 1. In **Profiles**, check the trip, line and destination. Use **Edit route** to change the stops or via lanes. Use **Test trip** to preview the selected profile.
 2. Check the elapsed times in the stop grid. For example, a bus due at its third stop 8 minutes and 20 seconds after starting has an arrival of `00:08:20`. A departure of `00:08:40` allows a 20-second dwell.

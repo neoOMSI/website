@@ -3,7 +3,7 @@ title: "Custom displays"
 description: "Preview bus panels and export or import destination presets."
 ---
 
-Open **Services → Custom displays**. Start from the map timetable or use **HOF editor…** to prepare a [depot](../hof/). You can work without a previous catalogue.
+Open **Services → Custom displays**. Start from the map timetable or use **HOF editor…** to prepare a [depot](../hof/). Studio reads pending trips and the active [Chrono date](../chrono/). On maps such as Bowdenham V4, choose the date before opening the designer because the base timetable can be empty. You can work without a previous catalogue.
 
 ## Choose what triggers a sign
 

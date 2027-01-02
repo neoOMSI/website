@@ -48,6 +48,12 @@ Under **Destinations**, choose **Text** and optionally **Via**. The first number
 
 **Close** leaves your draft pending. **Save all** writes `neostudio.hof` in the map folder. **Discard HOF edits** drops the pending depot changes.
 
-Use **Export HOF…** for a new file or **Vehicle folders…** to put a copy in each selected bus folder. Exports write immediately and preserve existing files. If a file already exists, choose another name or folder. Load the depot in the bus and test a direction, its announcements and its return.
+Exports use your current draft, including unsaved edits.
+
+- For one file, choose **Export HOF…**, pick a name and select **Save**. If you select an existing HOF, confirm the replacement to overwrite it. Cancel or choose another name to keep the original.
+- For several buses, choose **Vehicle folders…** and select the bus folders. Studio lists any copies it would overwrite. Choose **Replace** to export the whole selection or **Cancel** to leave every folder unchanged.
+- If another program has locked the file, close it and retry. The locked original stays intact. If a batch stops partway through, check the number of copies already written.
+
+Load the depot in the bus and test a direction, its announcements and its return.
 
 Studio writes new depots in Windows-1252. **Open copy…** keeps table-style destination and stop lists and recognises UTF-8 and UTF-16LE files with a byte order mark. Studio reads the output back before writing and checks the destinations, display strings, global fields, routes and stops. Keep your source file for its original layout, comments and vehicle-specific extensions. Review newly generated text and via fields on your vehicle before distributing the HOF.

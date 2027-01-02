@@ -63,7 +63,7 @@ describe("docs helpers", () => {
     expect(versionHref(version, "installer", ids)).toBe("/docs/studio/");
     expect(versionHref(STABLE_VERSION, slug, ids)).toBe("/docs/");
     const studio = docGroups(version, ids).flatMap((group) => group.items.map((item) => item.slug));
-    expect(studio).toEqual(expect.arrayContaining(["first-map", "roads", slug, "simulation", "chrono", "routes", "passengers", "timetable", "service-simulation", "hof", "displays"]));
+    expect(studio).toEqual(expect.arrayContaining(["first-map", "roads", "spline-creator", "map-bundler", "real-world", slug, "simulation", "chrono", "routes", "passengers", "timetable", "service-simulation", "hof", "displays"]));
     expect(studio).not.toContain("installer");
   });
 

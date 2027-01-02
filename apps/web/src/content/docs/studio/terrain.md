@@ -5,6 +5,8 @@ description: "Sculpt hills, align to roads and paint ground layers."
 
 Choose **Map → Terrain & textures**. Load the tiles on both sides of your work area. Start with a small brush and low strength. Drag with the left button. Each stroke gives you one **Undo** step.
 
+For an area based on a real location, [preview elevation data](../real-world/) before drawing roads. Check where the imported ground meets surrounding tiles, then use the brushes below for local adjustments.
+
 ## Shape the ground
 
 - **Raise** and **Lower** build up or cut away ground. **Smooth** softens sharp changes.

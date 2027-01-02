@@ -37,7 +37,7 @@ For a market, station forecourt or shop entrance, choose **Services → Gatherin
 3. Enable **Use compatible seats** to use available seat positions. Other people stand inside the outline. Choose days, arrival hours and optional passenger groups. Equal start and end times mean all day. For an overnight period select the day it starts.
 4. Choose **Preview** to watch arrivals and departures. Use **Back to edit** to adjust the outline, then **Apply** and **Save all**.
 
-Studio 0.0.7 saves these areas in `global.neo.cfg`. They need neoOMSI support before they populate in the game. They do not create a bus stop.
+Studio saves these areas in `global.neo.cfg`. They need neoOMSI support before they populate in the game. They do not create a bus stop.
 
 ## Plan a school run
 
