@@ -13,11 +13,12 @@ Every row represents a channel. The coloured blocks are phases. Read the colour 
 | --- | --- | --- |
 | 0–2 | Red | Stop |
 | 3–5 | Amber | Ready, transitioning towards green |
-| 6–8 | Green | Green phase |
+| 6–7 | Green | Main green. Code 7 also lights the filter on a compatible head. |
+| 8 | Green | Flashing amber on supported vehicle heads. Check the lamp and code as well as the timeline. |
 | 9–11 | Amber | Transition towards red |
 | 12 | Grey | Off |
 
-On models with supported lamp definitions, the lenses on the head light up. A marker indicates the state for other models. Some phases use more than one lens. The channel colour summarises that phase.
+On models with supported lamp definitions, the lenses on the head light up. A marker indicates the state for other models. On [heads with a filter arrow](../traffic-lights/#control-a-filter-arrow-separately), codes 1 and 4 also light the arrow. The channel colour summarises that phase.
 
 For the [36 second example](../traffic-lights/), pause and move to **13 s**. Main should be amber and Side red. At **16 s** both should be red. At **20 s** Main should be red and Side green. At **36 s** the cycle returns to its start.
 

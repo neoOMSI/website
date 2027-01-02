@@ -13,6 +13,8 @@ Open **Services → Timetable editor**. Choose a trip and running profile, then 
 4. Increase **Base density** to add cars. The test area moves with the bus until you click the ground to pin it. Switch on **Show congestion** to see lanes with stationary traffic. Changing density, radius or **Use map demand** restarts the preview.
 5. Enable **Simulate passengers** to see people board and alight. Boarding can extend the stop time. The lightweight bus shows doors opening and closing. If you enable passengers while driving, the next stop is the first pickup.
 
+To include boarding at the first stop, enable **Simulate passengers** and choose **Reset**. The trip preview uses the stop’s boarding range or the [count for that line](../routes/#edit-a-stop). It allows up to 24 people waiting at a stop and 60 on board. Everyone gets off at the terminus.
+
 With **Use map demand** on, the clock beside the percentages shows which time Studio samples. A working uses its departure time. A standalone test without a departure uses the preview clock. A 25% base density and 150% traffic at rush hour give a 37.5% traffic target. The car count also depends on which lanes have room. Turn the switch off to compare trips at a fixed base density with unscaled stop demand.
 
 ## Spread traffic across the map

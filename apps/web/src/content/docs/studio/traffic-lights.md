@@ -19,6 +19,8 @@ For a controlled junction, choose **Smart traffic lights…** in the editor. You
 
 Load the junction and its signal objects together. Switch on [Top down](../controls/#work-from-above) and follow the arrows from the incoming road. Right-drag to pan across the junction while keeping the camera straight down.
 
+If a junction has no linked heads, tick **Include inactive** in **Smart traffic lights** to find it.
+
 ## Draw or connect paths
 
 Select a junction in **Map → Junction editor** and use the **Paths** section on the right.
@@ -88,6 +90,12 @@ For a test crossing with two conflicting approaches, try a **36 second** cycle. 
 
 Both roads have red from 15 to 18 seconds and again from 33 to 36 seconds. Check every turn and pedestrian crossing before adapting these example timings to a real map.
 
+### Remove a phase or channel
+
+Choose **Delete** beside a phase duration to remove that phase. Each channel needs at least one phase.
+
+To remove a channel, select it in **Signals**, choose **Delete channel** and check its name before confirming. Its paths become unsignalled, its heads switch off and its detector events are removed. Studio renumbers later channels and keeps their assignments. **Undo** restores the whole change.
+
 ## Assign the physical lights
 
 1. Open **Heads** and select **0 Main**. Highlighted rows are heads already assigned to that channel.
@@ -97,6 +105,12 @@ Both roads have red from 15 to 18 seconds and again from 33 to 36 seconds. Check
 To add lights, choose a signal head and optional post in **Smart placement**. Review the approach directions and exit counts. Enable the approaches you want, set the side, offset, height and rotation, then choose **Place enabled signals**. Check which way each head faces.
 
 Studio stores the controller link in `[varparent]` and the channel number in the head's first label. The head and post are separate placements. To change the controller for a head on another tile, select the junction and [open Linked tiles…](../attachments/#manage-links-from-other-tiles). Use the **Controller** row to keep the head on its post.
+
+### Control a filter arrow separately
+
+On a compatible Road-hog123 head, select **Main 1** and click **Straight**, then select **Main 1 Right** and click **Right arrow**. Each arrow follows its own channel’s green interval. Assign the vehicle lanes separately in **Paths**. Studio combines the two timings into a lamp-only channel when saving and restores the separate controls when you reopen the map.
+
+Choose **Use phases** to run both lamps from one channel. State **6** lights the main green, **7** lights both greens, **1** lights the filter with red and **4** lights it with red and amber. The lower strip shows the filter. If **Heads** reports a conflict, check whether the filter overlaps amber alone, flashing amber or an off phase. The head cannot show those combinations.
 
 ## Test and save
 

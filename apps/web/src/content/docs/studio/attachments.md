@@ -38,6 +38,12 @@ Choose **Detach** to release a join. **Save all** stores the attached object in 
 - Native joins require tile versions 11–14. Both tiles must use the same rotation format. Version 11 stores heading only. Versions 12–14 also store pitch and bank.
 - Unlink the object's controller before moving it between tile files. Registered entry points and objects that already have dependants cannot become children.
 
+## Change a signal head
+
+Select the head in the object inspector. Use **Replace part…** to change its model and keep its controller link. **Unlink controller** disconnects the head and leaves it mounted. **Remove…** removes the head and its link, leaving the bracket, post, other heads and timings intact. Remove any parts attached to the head first.
+
+To change the signal it follows, [assign the head to a channel](../traffic-lights/#assign-the-physical-lights).
+
 ## Manage links from other tiles
 
 Select the parent object or one of its parts. In the **Object** inspector, choose **Linked tiles…**. Studio lists links from other tiles, even unloaded ones. Each row shows the tile, parent and child IDs, link type and model. A signal head can have two separate links. **Socket** attaches it to a post and **Controller** connects it to a junction.

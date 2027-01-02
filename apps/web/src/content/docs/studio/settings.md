@@ -46,6 +46,8 @@ In **Settings → Surroundings**, start with **Tile area** set to **3 × 3** and
 
 Studio uploads meshes, textures and sign panels in batches so a street full of signs can load over several frames. When you open a map, **Rendering map** stays visible until the initial view is ready. While you fly, new tiles can appear in stages as their textures finish loading.
 
+In **Settings → Surroundings**, **Object complexity** filters scenery by asset and **Map detail** filters individual placements. Both default to **All**. Try **Low**, **Normal** or **Full** to reduce detail. Hidden objects remain in the map and explorer, but you can’t pick them in the viewport.
+
 ## Show or hide route guides
 
 Choose **Tools → Route icons & directions · Hide** to clear floating arrows, direction labels and bus stop icons. Stop cubes and physical signs stay in place. Choose **Route icons & directions · Show** to restore the guides.
