@@ -77,10 +77,20 @@ Choose **Map → Edit current tile** or **Edit** beside a tile in the explorer.
 
 - **Match neighbouring terrain** averages shared edge heights and aligns adjoining corners. Press **Apply**, check the seam at ground level and undo if necessary. Interior samples stay in place. For a slope beyond the seam, use the [terrain brush](../terrain/).
 - A height offset raises or lowers the interior in metres and fades towards the edges. An optional searchable tile name goes in `global.neo.cfg`.
-- **Create lightmap of this tile** queues a 256 × 256 `.map.LM.bmp`. Studio estimates light from lamps on the tile and its eight neighbours, including attached lights. Check the result at night.
+- **Create lightmap of this tile** queues a [terrain lightmap](#bake-terrain-lightmaps) for the selected tile.
 - **Delete tile** queues removal. **Pending changes → Restore** cancels it. On save, Studio backs up the files, removes entry points and updates tile numbers. Check timetable, repeater and Chrono references if deletion is blocked.
 
 Review all affected tiles before **Save all**, especially after matching edges.
+
+## Bake terrain lightmaps
+
+1. Open **Map → Terrain lightmaps…** on the base map. Choose **Current tile** for the filename shown or **Whole map** to include available tiles beyond the viewport. You can also queue one tile from **Edit current tile**.
+2. Check the count under **Pending changes**. **Whole map** includes new tiles and skips tiles marked for deletion and missing files. You can queue individual tiles together. **Clear queue** leaves your other edits and saved files intact.
+3. Choose **Save all**. Studio uses the final positions of lamps, attached lights and terrain, including edits made after you queued the tiles. No preliminary save or manual file deletion is needed.
+
+Each tile gets a 256 × 256, 24-bit bitmap alongside its map file. For example, `tile_0_0.map` uses `tile_0_0.map.LM.bmp`. The centre covers that tile and the outer area includes its eight neighbours. If you move a light near an edge, rebuild the neighbouring tiles too. A tile with no contributing lights gets a black bitmap to clear any old glow.
+
+Use **Save copy** to try a rebuild on a separate map. A whole-map bake replaces changed lightmaps, including hand-edited ones. Only installed lamp definitions can contribute. Check the lighting with [Time & weather](../settings/#compare-light-at-different-times) and check the saved result in the simulator. The viewport uses live lighting and brightness can differ from the baked files.
 
 ## Set up AI vehicles
 
