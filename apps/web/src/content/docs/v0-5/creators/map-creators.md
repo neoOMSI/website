@@ -1,7 +1,11 @@
 ---
 title: "Map Creators"
-description: "Assign depot-specific AI bus driver figures in ailists.cfg using [neo_ai_driver]."
+description: "Set up drivers for depots and public lines, test map requirements and distribute destination signs."
 ---
+
+## Edit a map with neoSTUDIO
+
+Follow the [neoSTUDIO manual](/docs/studio/) to [open a working copy](/docs/studio/first-map/), [set map requirements](/docs/studio/maps-tiles/#name-picture-and-versions) and [try pending changes in the game](/docs/studio/settings/#test-the-current-map-in-neoomsi). Share the map with its [required assets](/docs/studio/map-bundler/).
 
 ## Assign drivers to AI bus depots
 
@@ -35,7 +39,9 @@ Keep your existing fleet and timetable assignments. Add a separate block for eac
 
 Set **Options → Gameplay → AI Traffic → AI Bus Drivers** to **Automatic**, load the map, and check a timetable bus from the depot you edited. A specific figure or a Random option in that setting takes priority when it can supply a driver.
 
-neoOMSI skips missing or unloadable figures. When the depot has no usable driver list, it uses the map's `drivers.txt`. Keep that file for the usual map-wide fallback and for OMSI 2, which uses its existing driver selection.
+If the map has [line drivers](/docs/studio/maps-tiles/#choose-drivers-for-a-depot-or-line), **Automatic** checks the trip’s public line first. Studio saves those lists as `route_drivers_v1` in `global.neo.cfg`. A bus can pick up a line assignment when it starts a passenger trip after a depot run.
+
+neoOMSI skips missing or unloadable figures and falls back to the depot list, then the map’s `drivers.txt`. Keep that file for the usual map-wide fallback and for OMSI 2, which uses its existing driver selection.
 
 ### Change drivers for a Chrono event
 

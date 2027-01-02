@@ -3,9 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../pages/PageHeader.astro";
 import DocsOverview from "./DocsOverview";
 import DocsVersionNotice from "./DocsVersionNotice.astro";
-import StudioPreview from "./StudioPreview.astro";
 import {
-  visibleVersions,
+  DOC_VERSIONS,
   docGroups,
   docHref,
   STABLE_VERSION,
@@ -28,17 +27,16 @@ const meta = version.id === STABLE_VERSION.id
   : {
       title: studio ? title : `neoOMSI ${version.label} documentation`,
       description: studio ? description : description.replace("neoOMSI", `neoOMSI ${version.label}`),
-      noindex: version.preview ?? false,
+      noindex: false,
     };
 ---
 
 <BaseLayout path={docHref(version)} {...meta}>
-  {version.preview && <StudioPreview />}
   <PageHeader title={title}>
     {description}
     <nav slot="below" class="pills mt-8" aria-label="Documentation version">
       {
-        visibleVersions(version).map((entry) => (
+        DOC_VERSIONS.map((entry) => (
           <a
             class="pill"
             href={docHref(entry)}

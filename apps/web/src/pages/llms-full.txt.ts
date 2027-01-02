@@ -1,4 +1,4 @@
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import type { APIRoute } from "astro";
 import { DOCS, DOCS_SITE, FAQ, OPENOMSI_FAQ, type Question } from "@neoomsi/brand";
 import { DESCRIPTION } from "../lib/seo";
@@ -31,6 +31,14 @@ neoOMSI requires an installed copy of OMSI 2 and contains no game content of its
     )
   ).join("\n\n");
 
+  const studio = await getCollection("docs", ({ id }) => id.startsWith("studio/"));
+  const manual = studio
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((entry) =>
+      `## neoSTUDIO · ${entry.data.title}\n\nSource: ${DOCS_SITE}/${entry.id}/\n\n${entry.body?.trim()}`,
+    )
+    .join("\n\n");
+
   const body = `${summary}
 ## Frequently asked questions
 
@@ -41,6 +49,8 @@ ${answers(FAQ)}
 ${answers(OPENOMSI_FAQ)}
 
 ${docSections}
+
+${manual}
 `;
 
   return new Response(body, {

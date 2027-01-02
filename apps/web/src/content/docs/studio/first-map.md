@@ -1,17 +1,17 @@
 ---
 title: "Your first edit"
-description: "Open an OMSI 2 map, save a copy, undo changes and recover backups."
+description: "Set up neoSTUDIO on Windows, open an OMSI 2 map and recover saved or unsaved edits."
 ---
 
-Start with a familiar stop on a copy of a map. You can practise moving it, check the result and undo the change even after saving.
-
-These guides cover the Studio test build. Features marked for neoOMSI need a game build with the corresponding support. Before sharing a map, [test it with the build your players will use](../settings/#test-the-current-map-in-neoomsi).
+These guides cover **neoSTUDIO 1.0.0 for Windows**. Start by making a copy of a familiar map. Try moving a bench near a stop, check the result and undo the change.
 
 ## Open a working copy
 
-1. Run **neoSTUDIO.exe** from the portable Windows folder. Studio uses scenery, splines and textures from your local OMSI 2 installation.
-2. Under **Installed maps**, click a folder in **Recent maps** or **All maps**. To browse elsewhere, choose **Open map folder** and locate the folder containing `global.cfg`. For a different Steam library, set `OMSI_ROOT` to the installation folder before launch. You can also pass a map folder or its `global.cfg` as the first command-line argument.
-3. Choose **Save copy**, enter a new folder name and check the folder above the viewport. Studio opens the copy beside the original. Both maps still reference the same installed assets and the copy retains the internal name and depot references.
+1. Extract `neoSTUDIO.zip` to a folder on your PC. Run **neoSTUDIO.exe** from that folder. Studio uses maps, scenery, splines and textures from your local OMSI 2 installation.
+2. Under **Installed maps**, choose a map. If it’s missing, choose **Open map folder** and select the folder containing `global.cfg`. Once you’ve opened a map, **Recent maps** appears above **All maps**.
+3. Choose **Save copy**, enter a new folder name and check the folder above the viewport. Studio opens the copy beside the original. Both maps still reference the same installed assets. The copy keeps the internal name and depot references.
+
+If you use another Steam library, set `OMSI_ROOT` to the full path of the OMSI 2 folder containing `maps` before starting Studio. A valid folder saved under [Map → Launch in neoOMSI](../settings/#test-the-current-map-in-neoomsi) takes priority. You can also pass a map folder or its `global.cfg` as the first command-line argument.
 
 Starting from scratch? [Create a map and add tiles](../maps-tiles/).
 
@@ -32,7 +32,7 @@ Drag the inside edge of the left or right sidebar to give the map or a panel mor
 
 ## What gets saved?
 
-**Save all** (`Ctrl + S`) writes pending changes across the map, including tiles outside your current view. Finish or remove incomplete drawings first. **Save copy** includes your edits in a separate map folder. Export commands write their own files. To send a copy to a tester, [create a ZIP with Map bundler](../map-bundler/) and review the required assets.
+**Save all** (`Ctrl + S`) writes pending changes across the map, including tiles outside your current view. Finish or remove incomplete drawings first. **Save copy** includes your edits in a separate map folder. Export commands write their own files. To share a map, [create a ZIP with Map bundler](../map-bundler/) and review the required assets.
 
 History belongs to the open map. If you undo a saved change, press **Save all** again to put the reversal on disk. Switching maps or closing Studio clears history.
 
@@ -71,6 +71,16 @@ After an interruption, reopen the map and choose **Restore**. Studio restores th
 For a single file from an older Studio version, choose **Import .bak to a copy…** and select the original adjacent file, for example `tile_0_0.map-a1B2c3.bak`. Check related files such as `global.cfg` before relying on this copy. This restores one file, so changes spanning several files may need further work.
 
 After you pause editing, Studio checks for common blockers and source changes. Use **Pending changes → Check edits** for a full trial save in a temporary folder. Keep a separate copy of your whole project before major edits.
+
+## Check game compatibility
+
+You can build and edit maps without launching neoOMSI. Choose the formats and features your players can use.
+
+| If you want to… | What to check |
+| --- | --- |
+| Share scenery or a new road with OMSI 2 players | [Imported models](../objects/) and [traced roads](../spline-creator/) create native assets. Include the generated folders alongside the map. For a texture change, choose **Create OMSI 2 variant** where available. |
+| Use neoOMSI features | [Boarding limits](../routes/#edit-a-stop), [gathering areas](../passengers/#add-people-away-from-bus-stops), [reversing bays](../ai-paths/#mark-a-bay-for-reversing) and per-placement texture swaps require a game build that supports them. OMSI 2 ignores these extensions. |
+| Publish a map that depends on those features | [Set the minimum game version](../maps-tiles/#name-picture-and-versions), list the required content and [test with the game build your players will use](../settings/#test-the-current-map-in-neoomsi). Older builds may ignore the minimum version. |
 
 ## Run your first service
 

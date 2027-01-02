@@ -37,9 +37,9 @@ Choose **AI paths → Vehicles → Inspect**. Select the lane leading into the b
 The marker saves a `neo_reverse_capable` rule on that placement. Ordinary traffic still follows the lane forwards. A scheduled bus also needs a route out of the bay.
 
 1. Draw the marked lane from the bay entrance towards the stop. Leave room behind the bus. Use a single lane for the section it will reverse along.
-2. Start the next forward lane at the same entrance, within 1.5 m of the marked lane’s start. Its initial direction must be within 60° of the bay lane’s direction. Leave this exit unmarked.
+2. Start the next forward lane at the entrance, within 1.5 m of the marked lane’s start and more than 2 m from its far end. Its initial heading must be within 60° of the bay lane’s starting heading. Leave this exit unmarked.
 3. In the [route editor](../routes/), calculate the leg from the bay stop to the next call. Check that it follows the marked lane back to the entrance before taking the forward exit. Recalculate existing links if necessary.
-4. [Test the trip in a compatible neoOMSI build](../settings/#test-the-current-map-in-neoomsi). The scheduled bus must stop and close its doors before backing up. Check clearance behind it, particularly where pedestrians cross.
+4. [Test the trip in a compatible neoOMSI build](../settings/#test-the-current-map-in-neoomsi). The scheduled bus serves the last call on the lane and waits for its doors to close before backing up. Check clearance behind it, particularly where pedestrians cross.
 
 If the bus keeps driving forwards, check that the trip calls at the bay and the next path starts at the bay entrance. Ticking the box alone leaves existing trip paths unchanged.
 

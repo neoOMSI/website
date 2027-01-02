@@ -9,9 +9,9 @@ Open the map you want to share and choose **Map → Map bundler…**. The bundle
 
 | Package type | When to choose it |
 | --- | --- |
-| **Map only** | Your testers already have the required assets. Include the map folder and list the external requirements. |
-| **Complete package** | You want to include selected scenery, splines, textures or other resources alongside the map. Review the selection in each category. |
-| **Expansion pack** | Your testers have an earlier release. Use **Choose base map…** to select a separate installed copy of that release. Studio offers additions and changes and lists removals for manual review. |
+| **Map only** | Players already have the required assets. Files outside the map folder are excluded, even scenery and splines created specifically for this map. |
+| **Complete package** | You want to include selected scenery, splines, textures or other resources alongside the map. Check the preselected map assets. Select any additional packs or buses you have permission to distribute. |
+| **Expansion pack** | Players have an earlier release. Use **Choose base map…** to select a separate copy of that release beside your edited map in the same `maps` folder. Studio offers additions and changes and lists removals for manual review. |
 
 For an expansion, start with the edited map open. If you edited **Town test** and selected **Town** as the base, the patch targets `maps/Town`. Check the exact base version before sharing. Extracting a ZIP does not remove obsolete files.
 
@@ -22,7 +22,7 @@ Enter **Author** and **Version**. Use the optional **Description** to explain re
 1. Select a category to see its folders. Open a folder to choose individual files or search by filename. **Select all** and **None** affect the entire category, including files outside the filter.
 2. For **Map only** and **Complete package**, keep `global.cfg` and all the available tiles it lists selected. If the source already lacks a tile, the scan reports it as missing. Check those warnings before sharing. Check the folder counts for your own [traced assets](../spline-creator/) and imported scenery. For a complete package, review shared textures, tickets and money, road traffic, rail, buses, passengers and drivers too.
 3. Choose **Review package**. Check missing files, scan warnings, potential replacements, external requirements, omitted files and ZIP contents. Review script-selected assets separately. The scan can miss references built at runtime.
-4. Use **Back** to change the selection. For a pack you cannot redistribute, leave its files out and tell testers where to get it. Confirm **I have permission to redistribute every selected file** only after checking those permissions.
+4. Use **Back** to change the selection. For a pack you cannot redistribute, leave its files out and tell players where to get it. Confirm **I have permission to redistribute every selected file** only after checking those permissions.
 
 ## Verify the ZIP
 

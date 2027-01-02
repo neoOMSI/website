@@ -43,8 +43,10 @@ Check the target beside the selector. Choosing a preview bus alone leaves the de
 
 ## Export and install
 
+Studio exports front display pages. neoOMSI adapts them to the other panels. If you have custom side or rear pages, use **Copy map catalogue** to back them up first. Applying a matching preset replaces the entire design, including those pages.
+
 **Apply to map** queues the included designs for `display-presets.json`. It replaces designs that match the same trip or HOF binding and compatibility scope, and keeps unrelated rules. To change one route, use **Clear all** and include only that route before applying. Click **Save all** to install the changes.
 
-**Export presets** writes a separate version 1 JSON catalogue immediately. **Import catalogue** queues a complete replacement of the map catalogue for **Save all**. Use this when you want to replace every rule.
+**Export presets** writes a separate version 1 JSON catalogue immediately. Choose a new filename to keep the existing file. **Import catalogue** queues a complete replacement of the map catalogue for **Save all**. Use this when you want to replace every rule.
 
 **Copy map catalogue** and **Copy profile catalogue** appear when the corresponding files exist. They copy the original contents. Standard OMSI 2 ignores these presets.

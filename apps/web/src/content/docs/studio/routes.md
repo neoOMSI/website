@@ -71,7 +71,7 @@ Under **Maximum boardings per line**, select or type a line, enter the maximum i
 
 - The number varies with [demand](../service-simulation/#edit-traffic-and-passenger-density). A busy hour cannot raise it above the maximum.
 - Enter **0** for an alighting-only call on that line. Choose **Use default** to remove the limit and restore the stop’s normal boarding range.
-- Studio saves the limits and [passenger groups](../passengers/) in `global.neo.cfg` for compatible neoOMSI builds. It can also read older plans from `neostudio.services.json`.
+- Studio saves the limits and [passenger groups](../passengers/) in `global.neo.cfg` for compatible neoOMSI builds. The `passenger_plan_v1` entry takes priority over older data in `neostudio.services.json`. When you save changes to a legacy plan, Studio moves the passenger settings into `global.neo.cfg` and keeps the route sketch in `neostudio.services.json`.
 
 To check where people wait and how they reach the doors, select the stop cube and choose [Simulate stop…](../service-simulation/#simulate-a-stop). You can test a new or copied stop before **Save all**.
 

@@ -9,7 +9,6 @@ import {
   parseDocId,
   STABLE_VERSION,
   versionHref,
-  visibleVersions,
 } from "../src/lib/docs";
 
 const ids = readdirSync(new URL("../src/content/docs", import.meta.url), {
@@ -58,7 +57,7 @@ describe("docs helpers", () => {
 
   it("keeps Studio guides separate from game versions", () => {
     const { version, slug } = parseDocId("studio/traffic-lights");
-    expect(version.label).toBe("neoSTUDIO (WIP)");
+    expect(version.label).toBe("neoSTUDIO");
     expect(docHref(version, slug)).toBe("/docs/studio/traffic-lights/");
     expect(versionHref(version, "installer", ids)).toBe("/docs/studio/");
     expect(versionHref(STABLE_VERSION, slug, ids)).toBe("/docs/");
@@ -67,13 +66,14 @@ describe("docs helpers", () => {
     expect(studio).not.toContain("installer");
   });
 
-  it("keeps the tester preview out of all public documentation menus", () => {
-    const { version: studio } = parseDocId("studio/routes");
-    expect(studio.preview).toBe(true);
-    for (const current of [STABLE_VERSION, nightly, archive]) {
-      expect(visibleVersions(current)).not.toContain(studio);
+  it("links to the public Studio overview from every game edition", () => {
+    const studio = DOC_VERSIONS.find((entry) => entry.id === "studio")!;
+    expect(docHref(studio)).toBe("/docs/studio/");
+    for (const id of ids.filter((id) => !id.startsWith("studio/"))) {
+      expect(versionHref(studio, parseDocId(id).slug, ids)).toBe("/docs/studio/");
     }
-    expect(visibleVersions(studio)).toEqual(DOC_VERSIONS);
+    const items = docGroups(studio, ids).flatMap((group) => group.items);
+    expect(items.find((item) => item.slug === "timetable")?.label).toBe("Timetables and vehicle workings");
   });
 
   it("renders action and key tables as key rows", () => {

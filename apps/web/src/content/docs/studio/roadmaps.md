@@ -8,7 +8,7 @@ Choose **Tools → Create roadmap** for a north-up view of vehicle lanes and jun
 ## Export a map
 
 1. Leave **Show bus stops** on for a service map. Turn it off for a clean street layout. The setting lasts until you close Studio.
-2. Choose **SVG** for scalable lines, **PNG** for a lossless image or **JPEG** for a compressed copy. Raster output is up to 4096 pixels on the longest side.
+2. Choose **SVG** for scalable lines, **PNG** for a lossless image or **JPG** for a compressed copy. Raster output is up to 4096 pixels on the longest side.
 3. Choose a new filename and check the result for missing tiles or assets. For matching versions with and without stops, toggle the markers and export again. The framing stays the same.
 
 For a colour-coded network map, a single trip over the road layout or a station-by-station diagram, use [Route previews](../routes/#preview-a-route-or-export-the-network).

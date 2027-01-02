@@ -19,7 +19,7 @@ map_version=1.2.0
 min_neo_version=0.5.0
 ```
 
-**Launch in neoOMSI…** checks the selected game build against the minimum version. Clearing a field removes that key. Neither field changes the OMSI file format.
+Use **[neo] Map version** to label your map release. In **[neo] Minimum neoOMSI**, include all three version numbers, for example `0.5.0`. **Launch in neoOMSI…** checks the selected game build against that minimum. Clearing a field removes that key. Neither field changes the OMSI file format.
 
 A compatible neoOMSI build shows the map version in the map selector. It checks the minimum game version and any [RealisticPax requirement](../passengers/#check-dependencies-before-sharing) when loading the map, including when hosting or joining a multiplayer session. An older game may ignore the requirements. State the required game build in your download instructions too.
 
@@ -113,4 +113,4 @@ Open **Map → AI vehicle list…**. Driver lists control the appearance of driv
 3. To use different drivers on one line, choose **+ Line drivers**, enter the trip’s public line under **Line number** and choose its models. For example, enter `400` for a trip displaying 400, even when several lines share a timetable file. Edit the existing list to change that line later.
 4. Choose **Apply to pending changes**, then **Save all**. The depot list goes into `ailists.cfg`. Line lists go into `global.neo.cfg`.
 
-With automatic driver selection, a compatible neoOMSI build tries the line’s models first, then uses the existing depot selection if none are available. A bus can change lines without respawning. Studio saves depot models under `[neo_ai_driver]` in `ailists.cfg` and line overrides in `global.neo.cfg`.
+In neoOMSI, set **Options → Gameplay → AI Traffic → AI Bus Drivers** to **Automatic**. On builds with line overrides, the game looks for a usable driver on the trip’s public line first, then at the depot, then in the map’s `drivers.txt`. A bus can change lines without respawning. Studio saves depot models under `[neo_ai_driver]` in `ailists.cfg` and line overrides in `global.neo.cfg`.

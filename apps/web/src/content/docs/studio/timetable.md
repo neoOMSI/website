@@ -84,7 +84,7 @@ The selected outward profile number also sets the starting profile for return an
 
 Choose **Generate update** to retime existing buses or add depot runs. Studio must match each proposed working to one complete existing working with the same service days, journey order, profiles and number of passenger journeys. The first passenger departure must be within ten minutes. Studio recognises a planned profile with the same base name and stop rules. If you choose a home depot, Studio can replace existing empty runs marked `Not in Service`. For individual depot trips, match the ones already assigned.
 
-If a match is ambiguous or a driver duty uses the working, Studio stops. Check **Workings** and any [existing duty assignments](#duties) before trying again. **Update workings** keeps the working numbers, AI groups and vehicle choices. **Generate additional** keeps all existing departures and proposes extra buses. Using it on the same pattern can duplicate a service.
+Studio stops if the match is ambiguous or the working has an [existing duty assignment](#duties). Open **Workings** and review those departures individually. **Update workings** keeps the working numbers, AI groups and vehicle choices. **Generate additional** keeps all existing departures and proposes extra buses. Using it on the same pattern can duplicate a service.
 
 ## Example service
 
@@ -111,7 +111,9 @@ A working is the sequence of trips performed by one vehicle. Studio stores indiv
 
 If you reuse a working number on different days, you can choose a different bus for each day pattern. For example, working 5501 can use a double-decker on weekdays and a single-decker at weekends. A trip shown as 24:15 keeps the previous service day’s assignment. Vehicle choices also work for ordinary vehicle groups without fleet numbers.
 
-In **Workings** choose a line, then a working. The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
+Open **Services → Vehicle workings…** and choose a line, then a working. Select **AI group** and choose a model from the vehicle list below it. **Any vehicle** clears the model preference for that working. Check the days of operation before saving.
+
+The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
 
 - To add a depot run manually, select its trip and profile in **Profiles**, return to **Workings**, enter **New time** and click **+ Trip**.
 - **Copy** takes the selected departure. Set **New time** and choose **Paste** in the target working. Leaving the time blank copies the original time.
@@ -123,7 +125,7 @@ To see why two trips overlap, [preview a timetable fix](../routes/#fix-overlappi
 
 ## Duties
 
-The **Duties** tab, selection controls and duty report are hidden in this build. Studio preserves existing plans in `TTData/neoSTUDIO-duties.json`. If a previously assigned duty prevents automatic retiming, review that working separately. To choose which driver models appear on a bus, use [Depot drivers or Line drivers](../maps-tiles/#choose-drivers-for-a-depot-or-line).
+Studio 1.0.0 preserves existing driver plans in `TTData/neoSTUDIO-duties.json`. Duty editing and reports are unavailable. If a previously assigned duty prevents automatic retiming, review that working separately. To choose which driver models appear on a bus, use [Depot drivers or Line drivers](../maps-tiles/#choose-drivers-for-a-depot-or-line).
 
 ## Reports and CSV
 

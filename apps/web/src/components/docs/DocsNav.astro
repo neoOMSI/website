@@ -1,7 +1,7 @@
 ---
 import Icon from "../Icon";
 import {
-  visibleVersions,
+  DOC_VERSIONS,
   docGroups,
   docHref,
   versionHref,
@@ -28,7 +28,7 @@ const itemClass =
     class="h-11 w-full cursor-pointer appearance-none rounded-full bg-card pr-11 pl-4.5 text-sm font-medium text-heading transition-colors hover:bg-sunken"
   >
     {
-      visibleVersions(version).map((entry) => (
+      DOC_VERSIONS.map((entry) => (
         <option
           value={entry.id === version.id ? docHref(version, current) : versionHref(entry, current, ids)}
           selected={entry.id === version.id}

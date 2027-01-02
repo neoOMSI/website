@@ -16,7 +16,6 @@ export interface DocVersion {
   id: string;
   label: string;
   redirect: "same-page" | "root";
-  preview?: boolean;
 }
 
 export const STABLE_VERSION: DocVersion = {
@@ -29,13 +28,8 @@ export const DOC_VERSIONS: DocVersion[] = [
   { id: "v0-5", label: "0.5.0 Nightly", redirect: "same-page" },
   STABLE_VERSION,
   { id: "v0-3", label: "0.3.0 (archive)", redirect: "root" },
-  { id: "studio", label: "neoSTUDIO (WIP)", redirect: "root", preview: true },
+  { id: "studio", label: "neoSTUDIO", redirect: "root" },
 ];
-
-// Preview guides are shared by direct link with testers.
-export function visibleVersions(current: DocVersion): DocVersion[] {
-  return DOC_VERSIONS.filter((entry) => !entry.preview || entry.id === current.id);
-}
 
 export const DOC_GROUPS: DocGroup[] = [
   {
@@ -139,7 +133,7 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: "creators/map-creators",
         label: "Map creators",
         icon: "route",
-        text: "Assign AI bus drivers by depot.",
+        text: "Edit maps with neoSTUDIO and set up depot drivers.",
       },
       {
         slug: "creators/html-textures",
@@ -206,7 +200,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "first-map",
         label: "Your first edit",
         icon: "monitor",
-        text: "Open an OMSI 2 map, save a copy, undo changes and recover backups.",
+        text: "Set up neoSTUDIO on Windows, open an OMSI 2 map and recover saved or unsaved edits.",
       },
       {
         slug: "controls",
@@ -218,7 +212,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "maps-tiles",
         label: "Maps and tiles",
         icon: "folder_open",
-        text: "Create a map, edit information, visit entry points, match edges and bake lightmaps.",
+        text: "Set map requirements, move entry points, choose depot and line drivers and bake lightmaps.",
       },
       {
         slug: "chrono",
@@ -282,7 +276,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "ai-paths",
         label: "AI paths and traffic rules",
         icon: "commute",
-        text: "Draw vehicle, pedestrian and rail paths. Set speed, access and traffic density.",
+        text: "Draw lanes, set indicators and speed limits, and mark bays for reversing.",
       },
       {
         slug: "traffic-lights",
@@ -311,19 +305,19 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "passengers",
         label: "Passenger groups and waiting positions",
         icon: "departure_board",
-        text: "Inspect seats and standing spaces, organise passenger models and review dependencies.",
+        text: "Set boarding limits by line, choose passenger groups and create gathering areas.",
       },
       {
         slug: "timetable",
-        label: "Timetables and duties",
+        label: "Timetables and vehicle workings",
         icon: "schedule",
-        text: "Generate departures, assign vehicles and drivers and check conflicts.",
+        text: "Generate departures and depot runs, assign vehicles and check for timetable conflicts.",
       },
       {
         slug: "service-simulation",
         label: "Test a bus service",
         icon: "directions_bus",
-        text: "Test a trip or working, preview an installed bus and diagnose detours.",
+        text: "Test a trip or working, check signals and barriers, and tune traffic and pedestrian density.",
       },
       {
         slug: "hof",

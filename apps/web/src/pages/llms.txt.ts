@@ -28,6 +28,7 @@ export const GET: APIRoute = () => {
 All player, server, creator, and compatibility guides, including versioned releases:
 
 - [Documentation site](${DOCS_SITE}/)
+- [neoSTUDIO map editor manual](${DOCS_SITE}/studio/)
 ${docs.join("\n")}
 
 ## Optional

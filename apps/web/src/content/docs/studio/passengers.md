@@ -41,7 +41,11 @@ Studio saves these areas in `global.neo.cfg`. On a compatible neoOMSI build, ped
 
 ## Plan a school run
 
-In **Demand**, choose a trip with stop links. Select **School days**, enter the boarding window, then choose **Board at** and a later stop under **Travel to**. Stops the trip passes without calling are excluded.
+Open **Services → Passenger library… → Demand** and choose a trip with stop links. Select **School days**, enter the boarding window, then choose **Board at** and a later stop under **Travel to**. Stops the trip passes without calling are excluded.
+
+The start time counts and the end time is excluded. For an overnight service, split the window at midnight. For example, use 23:00–24:00 for the first day and 00:00–01:00 for the next day. Choose the matching day type for each window. Two rules for the same trip, stops and day type must have separate time windows.
+
+When several day types match, neoOMSI gives public holiday rules first priority, then school days or school holidays, then weekday, Saturday or Sunday rules. An everyday rule covers the remaining dates.
 
 Give Schoolchildren a weight of `3` and Commuters a weight of `1`. **Mix preview** shows 75% and 25%. These weights describe the mix of passengers, independently of how many people board. Choose **Add rule** or select an existing rule and choose **Update rule**. Check the rules again after changing a trip or replacing a stop.
 
@@ -53,6 +57,6 @@ If a model or outfit is missing, the game can use the group’s fallback. A grou
 
 ## Check dependencies before sharing
 
-Open **Packs** to review required and optional packs and missing appearances. Select **Rescan** after installing a pack or changing neoOMSI's passenger model setting. **Require RealisticPax** records the requirement in `global.neo.cfg` on **Save all**. A compatible neoOMSI build checks that the pack is installed and enabled. If a map refuses to load, install the current pack and select RealisticPax in the game’s passenger settings. On a dedicated server, set `models` under `[passengers]` to `realistic` or use `auto` with the pack installed. A fallback appearance cannot satisfy a mandatory pack requirement.
+Open **Packs** to review required and optional packs and missing appearances. Select **Rescan** after installing a pack or changing neoOMSI's passenger model setting. **Require RealisticPax** records the requirement in `global.neo.cfg` on **Save all**. A compatible neoOMSI build checks that the pack is installed, enabled and contains a usable base model. If a map refuses to load, install the current pack and select RealisticPax in the game’s passenger settings. On a dedicated server, set `models` under `[passengers]` to `realistic` or use `auto` with the pack installed. A fallback appearance cannot satisfy a mandatory pack requirement.
 
 Studio saves references to packs, models and clothing. Some passenger packs are payware. List the dependencies and let players install their own copies. Keep the models, textures and previews out of your download.

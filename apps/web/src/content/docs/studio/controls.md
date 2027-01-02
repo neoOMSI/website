@@ -28,7 +28,7 @@ For a close adjustment, hold **Alt** and the **right mouse button**, then use **
 
 Choose **Top down** above the viewport to look straight down with north at the top. Right-drag to pan or hold the right mouse button and use **WASD**. A quick right-click centres the view on that spot at the same height. Click **Top down** again to restore your previous viewing angle.
 
-**Fit tile** replaces **Frame tile**. It centres the current tile and adjusts the zoom to fit between the sidebars. You can use it in either view. If you want to see a single selected object instead, press **F**.
+**Fit tile** centres the current tile and adjusts the zoom to fit between the sidebars. You can use it in either view. If you want to see a single selected object instead, press **F**.
 
 **Map grid** in the right panel reports tile coordinates, local east and north positions and height in metres for the camera and selection.
 

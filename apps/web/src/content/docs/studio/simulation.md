@@ -34,7 +34,7 @@ The temporary cars follow vehicle paths, accelerate, brake, queue and request si
 
 ## Test a detector
 
-In **Signals**, select a channel and inspect **Approach (m)**. This sets the distance for detecting approaching traffic. Use the native approach setting for traffic lights. For a moving gate, [set the barrier distance](../objects/#import-barrier-distances) to request it from the front of the vehicle in a compatible neoOMSI build. Check with a long bus as well as a car. Use **Request selected channel** to provide a manual request during playback. Clear the request to compare a cycle with no demand. Disable test cars to isolate manual input.
+In **Signals**, select a channel and inspect **Approach (m)**. This sets the distance for detecting approaching traffic. Use the native approach setting for traffic lights. For a moving gate, [set the barrier distance](../objects/#set-the-barrier-detection-distance) to request it from the front of the vehicle in a compatible neoOMSI build. Check with a long bus as well as a car. Use **Request selected channel** to provide a manual request during playback. Clear the request to compare a cycle with no demand. Disable test cars to isolate manual input.
 
 For a detector event, choose **+ Event**, set the signal index to check and enter the time in seconds. Set the condition to **1** for absence or **0** for presence. Enter a jump target in cycle seconds or **−1** to hold. Test the event with the request both on and off before adding another.
 

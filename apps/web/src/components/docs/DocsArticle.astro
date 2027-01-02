@@ -4,7 +4,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SignalExample from "./SignalExample";
 import DocsNav from "./DocsNav.astro";
 import DocsVersionNotice from "./DocsVersionNotice.astro";
-import StudioPreview from "./StudioPreview.astro";
 import { BrandText } from "../BrandText";
 import Icon from "../Icon";
 import {
@@ -46,10 +45,9 @@ const site = studio
   path={`/docs/${entry.id}`}
   title={`${title} | ${site}`}
   description={description}
-  noindex={version.preview ?? false}
+  noindex={false}
   type="article"
 >
-  {version.preview && <StudioPreview />}
   <div
     class="mx-auto flex w-full max-w-[1440px] items-start gap-14 px-5 sm:px-8 lg:px-14"
   >

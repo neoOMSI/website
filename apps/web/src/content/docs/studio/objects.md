@@ -55,7 +55,11 @@ In **Object labels**, use `@` for a line break. A direction sign might read `Tow
 
 For a model using `[matl_freetex]`, enter a local **Texture filename** from its texture folder. For example, a Bowdenham bridge uses `Shadow_01.dds`. Invalid names leave that material transparent.
 
-In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`.
+## Set the barrier detection distance
+
+Select a moving barrier in **Advanced** mode. In the inspector under **NEO / PLANNED**, enter a **Barrier approach distance** greater than zero and up to 5,000 metres. Leave the field blank to restore the default. **Save all** stores the distance for that placement in `global.neo.cfg`.
+
+A compatible neoOMSI build measures from the vehicle’s front to the start of the controlled lane. If several gates share a controller and channel, the longest applicable distance wins. [Test the approach in Studio](../service-simulation/#watch-the-signals), then check the gate’s movement in the game. For a traffic light, use [Approach (m)](../simulation/) in the signal editor.
 
 ## Check materials in daylight and at night
 
@@ -71,7 +75,9 @@ Studio takes a snapshot of supported scenery scripts each preview minute. It run
 
 ## Swap an object texture
 
-Select a placed object, including an unsaved placement, and choose **Swap texture…**. Pick the original texture from the list. **Browse** for a replacement in the object's own Texture folder or the shared Texture folder.
+Work on the base map. If you’re viewing a [Chrono event](../chrono/), return to the base map first. Select a placed object, including an unsaved placement, and choose **Swap texture…**. Pick the original texture, then choose **Browse** to select its replacement.
+
+Give the replacement a unique filename. Studio looks in the object’s `Texture` folder first, then beside the object file, then in the shared `Texture` folder. If the same name exists in two locations, the first match wins.
 
 - **Create OMSI 2 variant** stages a separate SCO with a free texture. The placement keeps its mesh and uses the chosen image. This option needs an unlabelled object with a unique static material. Check the object's licence before distributing a variant.
 - **Apply for neoOMSI** previews the replacement on this placement. Other copies keep their original appearance. **Reset** clears the selected override. Studio stores the placement ID, object path and texture names in `global.neo.cfg`. A compatible neoOMSI build applies the swap only to that placement and keeps the original if the replacement is missing or unreadable. Include the replacement image with your map.

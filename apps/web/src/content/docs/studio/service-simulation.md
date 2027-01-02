@@ -39,7 +39,9 @@ Signals run automatically, even at zero traffic density. As the bus approaches a
 
 **Requested** means an approaching vehicle has triggered a detector. **Held** means the controller is waiting at a programmed stop. Check the approach distance and any detector stops or jumps in [Smart traffic lights](../simulation/) if a junction never releases. Each controller starts at the selected departure time within its cycle and keeps running through layovers when you continue a working.
 
-Distances are measured from the front of the preview bus along its selected path. For a moving barrier with an explicit approach distance, the panel shows **in range** when the bus reaches the threshold. Studio measures to the start of the lane controlled by the gate. If a gate is missing from the preview, check that its controller and channel match a lane on the trip. A nearby gate on a different approach won’t trigger the indicator. Studio shows the detection point without animating the gate. In a compatible neoOMSI build, check that the barrier actually opens in time for a bus approaching at normal speed.
+Distances are measured from the front of the preview bus along its selected path. For a gate with a [barrier approach distance](../objects/#set-the-barrier-detection-distance), the panel shows the distance to the start of the controlled lane. The readout appears at 150 m, or earlier if the configured range is longer. It changes to **in range** when the bus reaches the threshold.
+
+If a gate is missing from the preview, check that its controller and channel match a lane on the trip. A nearby gate on a different approach won’t trigger the indicator. Studio shows the detection point without animating the gate. In a compatible neoOMSI build, check that the barrier actually opens in time for a bus approaching at normal speed.
 
 ## Use the map’s vehicles
 
@@ -55,6 +57,7 @@ Background cars follow the map’s normal car group, access restrictions, lane p
 - If the bus stops, check for open doors, a signal, traffic or a wait to pull out. If the bus gets caught in a circular queue for seven seconds, Studio moves one blocking car to a free spawn point or removes it. Normal queues and red lights can last longer.
 - A **temporary detour** warning means Studio found an alternative around a missing lane for this preview only. The highlighted line follows the simulated bus’s path, including the detour. Even if the bus reaches its terminus, [repair the saved route](../routes/#repair-a-route-after-editing-a-junction) and test again.
 - If a join is more than 0.5 m apart, Studio shows the largest gap, the next stop and both path IDs. Inspect that join in the [route editor](../routes/#repair-a-route-after-editing-a-junction). A narrow lane or tight turn warning is a reason to check clearance with the intended vehicle.
+- At a [reversing bay](../ai-paths/#mark-a-bay-for-reversing), the trip preview measures the gap from the far end of the bay to the start of the exit lane. A valid return to the entrance can look like a gap. Check the exit in the route editor and watch the bus back out in neoOMSI before changing the join.
 
 ## Run a working
 
@@ -77,7 +80,7 @@ To inspect the seats and standing spaces before starting the test, see [passenge
 
 Open **Services → Simulation** and choose **Traffic only**. Click a point on the ground for the centre of the test and set a radius. The cars follow connected paths and react to nearby vehicles and signal phases. Use the [junction simulator](../simulation/) to test individual heads and detector logic.
 
-Use [Settings](../settings/) to compare lighting and weather. For an in-game check, launch a private test copy with **Map → Launch in neoOMSI**.
+Use [Settings](../settings/) to compare lighting and weather. To try the same map in the game, including pending edits, use [Map → Launch in neoOMSI…](../settings/#test-the-current-map-in-neoomsi).
 
 ## Edit traffic and passenger density
 

@@ -3,6 +3,8 @@ title: "Map Creators"
 description: "Assign depot-specific AI bus driver figures in ailists.cfg using [neo_ai_driver]."
 ---
 
+For a visual editor, see the [neoSTUDIO manual](/docs/studio/). You can [set depot drivers](/docs/studio/maps-tiles/#choose-drivers-for-a-depot-or-line) in the map’s vehicle list. Check [game compatibility](/docs/studio/first-map/#check-game-compatibility) before relying on newer features.
+
 ## Assign drivers to AI bus depots
 
 Use `[neo_ai_driver]` in your map's `ailists.cfg` to give a depot its own set of driver figures. This neoOMSI extension is available in **0.4.0 Stable** and applies to timetable AI buses assigned to that depot.

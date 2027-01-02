@@ -28,7 +28,7 @@ Select a junction in **Map → Junction editor** and use the **Paths** section o
 - **Draw path** uses the same waypoint controls as **AI paths**. Choose Vehicles, Pedestrians or Rail. Click to start, then click along the route. With snapping on, start near an incoming arrow end and finish near an outgoing start. You can also draw on open ground. Drag a white ring to reshape the path. Use **Auto** for a smooth bend or set a left or right turn by radius or angle.
 - **Enter** finishes the drawing and selects its sections together. During drawing, **Esc** or **Delete** removes the last point. **Save all** writes the junction to disk.
 - **Connect paths** fills a gap between two existing paths on this junction. Click a white diamond at one end of the gap, then a green diamond at the other end. Grey ends have an incompatible type or direction. Click the orange diamond to pick again. **Esc** leaves connection mode.
-- For example, to turn left from a westbound path onto a northbound path, choose the west end of the first path and the south end of the second. **Fit turn** makes the same connection by path number, from the incoming end to the outgoing start. Both original paths stay in place.
+- For example, to turn right from a westbound path onto a northbound path, choose the west end of the first path and the south end of the second. **Fit turn** makes the same connection by path number, from the incoming end to the outgoing start. Both original paths stay in place.
 
 ## Drag and rotate junction paths
 
