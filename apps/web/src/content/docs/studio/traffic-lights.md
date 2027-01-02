@@ -96,7 +96,7 @@ Both roads have red from 15 to 18 seconds and again from 33 to 36 seconds. Check
 
 To add lights, choose a signal head and optional post in **Smart placement**. Review the approach directions and exit counts. Enable the approaches you want, set the side, offset, height and rotation, then choose **Place enabled signals**. Check which way each head faces.
 
-Studio stores the controller link in `[varparent]` and the channel number in the head's first label. The head and post are separate placements.
+Studio stores the controller link in `[varparent]` and the channel number in the head's first label. The head and post are separate placements. To change the controller for a head on another tile, select the junction and [open Linked tiles…](../attachments/#manage-links-from-other-tiles). Use the **Controller** row to keep the head on its post.
 
 ## Test and save
 

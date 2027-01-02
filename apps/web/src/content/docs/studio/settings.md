@@ -11,7 +11,7 @@ Choose **Apply** to save your preferences or **Cancel** to discard the changes. 
 
 ## Choose a language
 
-Open **Settings → Editor → Language**. **System default** uses your system language when a matching translation is included in your build. To override it, select a listed language and choose **Apply**. The initial 0.0.8 build ships with English. The list shows completion for translations included at build time. Studio falls back to English for missing translations. Map names, stop labels and timetable text keep their original language.
+Open **Settings → Editor → Language**. **System default** uses your system language when a matching translation is included in your build. To override it, select a listed language and choose **Apply**. The list shows completion for translations included at build time. Studio falls back to English for missing translations. Map names, stop labels and timetable text keep their original language.
 
 ## Choose Easy or Advanced
 

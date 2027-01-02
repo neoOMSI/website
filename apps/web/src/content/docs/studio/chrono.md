@@ -15,6 +15,12 @@ Use **Map → Chrono…** to see a map on a particular day or save temporary cha
 
 Chrono applies active events in the order shown. When two folders supply the same trip file, the later one wins. A later event can bring back a suspended line. Check the warnings for overlapping changes.
 
+## Find changes on the map
+
+When **Current view** lists changed objects or splines, turn on **Show changes on map**. A green **+** marks an addition, an amber diamond marks an edit and a red **×** marks the former position of a removed object or spline.
+
+The markers cover loaded tiles. To check a missing stop, search for its ID in **Current view** and select the removal in the list. Studio takes you to its old position even though the stop is gone.
+
 ## Create a temporary diversion
 
 For example, a road closes from Friday through Sunday and the 400 needs a temporary stop.

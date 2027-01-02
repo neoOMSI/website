@@ -38,6 +38,16 @@ Choose **Detach** to release a join. **Save all** stores the attached object in 
 - Native joins require tile versions 11–14. Both tiles must use the same rotation format. Version 11 stores heading only. Versions 12–14 also store pitch and bank.
 - Unlink the object's controller before moving it between tile files. Registered entry points and objects that already have dependants cannot become children.
 
+## Manage links from other tiles
+
+Select the parent object or one of its parts. In the **Object** inspector, choose **Linked tiles…**. Studio lists links from other tiles, even unloaded ones. Each row shows the tile, parent and child IDs, link type and model. A signal head can have two separate links. **Socket** attaches it to a post and **Controller** connects it to a junction.
+
+- Choose **Unlink** on a **Socket** row to detach the part at its current position. Its labels and attached parts stay with it. On a **Controller** row, **Unlink** clears the controller connection and leaves the mounting in place.
+- To transfer a link, enter the unique ID of an existing, independent object in **Replacement object ID**, then choose **Reparent** on the relevant row. For a socket, check that the new parent has the same attachment point. Studio moves the part and its children to the new parent's tile file.
+- To clear every link still open in the list, choose **Unlink all remaining**. This leaves any pending transfers in place.
+
+Check the pending rows before deleting the old parent. Press **Ctrl + Z** to undo a change or **Ctrl + Y** to redo it. Choose **Save all** to update the affected tiles.
+
 ## Configure the stop cube
 
 Select the cube and review its name, maximum and minimum boarding passengers, alighting weight, platform length in metres, side and subname. The alighting weight is relative to other stops. Side **0** uses the map's kerb side, **1** the opposite side and **2** both.

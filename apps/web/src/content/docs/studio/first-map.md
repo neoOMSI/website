@@ -41,14 +41,20 @@ History belongs to the open map. If you undo a saved change, press **Save all** 
 Open **Pending changes → Check edits**. Studio checks private copies, so you can investigate while the original stays untouched. New objects show their parent on the same row. The **Splines** section shows each drawing’s number and profile.
 
 - **Go to tile** takes you to the tile named in a save error. Use the object or spline ID to find the affected placement under **On map**.
-- If an attachment still controls another object, check the named part before removing the row. **Restore** cancels a queued deletion.
+- Check the named part if an attachment still controls another object. For links from other tiles, [unlink or reparent the child](../attachments/#manage-links-from-other-tiles) before removing the parent. **Restore** cancels a queued deletion.
 - If two roads claim the same end, check [how to release a conflicting snap](../roads/#connect-two-roads).
 
 Run **Check edits** again after the fix. Use **Save all** when you want to write the changes.
 
+## If a save runs out of space
+
+Keep Studio open and check free space on both the map drive and the drive containing `%APPDATA%\neoSTUDIO`. **Save all** needs temporary space beside the map files for both the original and edited versions of the affected files. Studio also writes a backup to AppData before replacing any map files.
+
+If either step fails, your edits stay open. Free space and retry **Save all**. If a file locks or changes during replacement, Studio tries to undo the replacements it has already made. If you see **Rollback incomplete**, open [Map → Backup history](#restore-a-saved-version) and check the files named in the error before saving again.
+
 ## Recover unsaved work
 
-Studio keeps one rolling recovery file per map in `%APPDATA%\neoSTUDIO\recovery`. Set the interval under **Settings → Autosave**. **Pending changes → Back up now** updates that same file even with the timer off. If a check fails, the last successful backup stays available.
+Studio keeps one rolling recovery file per map in `%APPDATA%\neoSTUDIO\recovery`. Set the interval under **Settings → Autosave**. **Pending changes → Back up now** updates that same file even with the timer off. If a check fails or the drive fills up, the last successful recovery file stays available. After freeing space, choose **Back up now** again.
 
 After an interruption, reopen the map and choose **Restore**. Studio restores the edits in memory. The previous undo history is unavailable. If you undo a map’s first save, recovery still uses the existing folder. **Discard** clears the recovery for that session.
 

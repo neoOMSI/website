@@ -51,11 +51,23 @@ A row needs at least two objects and can contain up to 1,000. If it crosses a ti
 
 ## Signs and materials
 
-In **Object labels**, use `@` for a line break. A direction sign might read `Town centre@via Station`. Route helpers show their text from the readable side. Missing fonts and script-driven displays can leave a panel blank. For a plate attached to a pole, select the [individual part](../attachments/).
+In **Object labels**, use `@` for a line break. A direction sign might read `Town centre@via Station`. Route helpers show their text from the readable side. For a plate attached to a pole, select the [individual part](../attachments/).
 
 For a model using `[matl_freetex]`, enter a local **Texture filename** from its texture folder. For example, a Bowdenham bridge uses `Shadow_01.dds`. Invalid names leave that material transparent.
 
 In **Advanced**, recognised moving barriers offer `neo_approachdist` in metres. Blank clears the override. **Save all** stores the distance by placement ID in `global.neo.cfg`.
+
+## Check materials in daylight and at night
+
+Choose **Settings → Rendering → neoOMSI Lite**. In [Time & weather](../settings/#compare-light-at-different-times), enable **Streetlights after dusk** and compare **Afternoon** with **Night**. Look for lit windows, glowing signs and highlights on glass. Where the model provides them, Studio previews night textures, lightmaps, bump maps and masked reflections. Lights that depend on a custom switch may stay dark.
+
+## Preview a departure board
+
+Find a board on the map and set **Time & weather** to a few minutes before a scheduled departure. An active [Chrono preview](../chrono/) supplies the date. Supported boards can show the line, destination and wait using the timetable, including pending edits. Studio supplies up to 32 departures in the next two hours.
+
+If the board is blank, check that its controller link (`[varparent]`) points to the stop cube. Without a controller link, Studio uses the attachment parent. Check that the service runs on that date and calls at the stop. The asset library preview has no timetable.
+
+Studio takes a snapshot of supported scenery scripts each preview minute. It runs initialisation and one frame for text, texture choices and drawing. Missing fonts or unsupported script commands can leave a panel blank. [Test in neoOMSI](../settings/#test-the-current-map-in-neoomsi) to check continuous animation and sound.
 
 ## Swap an object texture
 
@@ -76,7 +88,7 @@ Barrier overrides need game support. For traffic lights, edit the native **Appro
 
 ## Remove or hide
 
-Press **Delete** and check the ID and tile before confirming. **Pending changes → Restore** recovers the placement. Remove or detach dependent parts first. Studio checks for linked parts on other tiles too, including unloaded tiles. If a link blocks deletion, use the reported ID and tile to find the child and clear the link first. Deleting an entry point also removes its spawn record on save. Check timetable and Chrono references.
+Press **Delete** and check the ID and tile before confirming. **Pending changes → Restore** recovers the placement. Remove or detach dependent parts first. Studio checks for linked parts on other tiles too, including unloaded tiles. If a link from another tile blocks deletion, [open Linked tiles…](../attachments/#manage-links-from-other-tiles) on the parent and find the reported ID. Unlink the child or choose a new parent, then retry the deletion. Deleting an entry point also removes its spawn record on save. Check timetable and Chrono references.
 
 To hide a folder temporarily, open **Tools → Asset library → Hide folder**. Its placements and attached parts leave the view and selection. Subfolders have their own visibility. Use **Hidden** or **Show all folders** to restore them.
 
