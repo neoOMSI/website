@@ -107,7 +107,11 @@ Choose **Add workings** or **Update workings** when satisfied. Check the runs un
 
 ## Workings
 
-A working is the sequence of trips performed by one vehicle. Studio stores individual vehicle choices in the line's `.ocu` file. Compatible neoOMSI builds can use different vehicle types on the same line. A fixed fleet number takes priority, followed by the working’s vehicle type, then the line’s preferences. Check that the chosen vehicles are available in the [depot](../maps-tiles/#set-up-ai-vehicles). In **Workings** choose a line, then a working. The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
+A working is the sequence of trips performed by one vehicle. Studio stores individual vehicle choices in the line's `.ocu` file. Compatible neoOMSI builds can use different vehicle types on the same line. A fixed fleet number takes priority, followed by the working’s vehicle type, then the line’s preferences. Check that the chosen vehicles are available in the [depot](../maps-tiles/#set-up-ai-vehicles).
+
+If you reuse a working number on different days, you can choose a different bus for each day pattern. For example, working 5501 can use a double-decker on weekdays and a single-decker at weekends. A trip shown as 24:15 keeps the previous service day’s assignment. Vehicle choices also work for ordinary vehicle groups without fleet numbers.
+
+In **Workings** choose a line, then a working. The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
 
 - To add a depot run manually, select its trip and profile in **Profiles**, return to **Workings**, enter **New time** and click **+ Trip**.
 - **Copy** takes the selected departure. Set **New time** and choose **Paste** in the target working. Leaving the time blank copies the original time.

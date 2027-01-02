@@ -47,6 +47,8 @@ Give Schoolchildren a weight of `3` and Commuters a weight of `1`. **Mix preview
 
 A compatible neoOMSI build applies the weights to passengers matching the trip, boarding stop, destination, day and boarding window. The percentages are chances, so a small group may look different on each trip. To limit how many can board, [set the maximum for the line at that stop](../routes/#edit-a-stop).
 
+A late bus keeps its scheduled passenger limit. If two lines share a terminus, passengers assigned to one line wait for that service. In multiplayer, use compatible builds on the host and clients. Older clients can still pick up unrestricted passengers, but they cannot tell the host which line they are running.
+
 If a model or outfit is missing, the game can use the group’s fallback. A group with no usable members falls back to the usual passenger selection.
 
 ## Check dependencies before sharing
