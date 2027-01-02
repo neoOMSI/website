@@ -3,6 +3,7 @@ import depot from "../../assets/shots/depot.webp";
 import driverSeat from "../../assets/shots/driver-seat.webp";
 import installer from "../../assets/shots/installer.webp";
 import { Icon } from "../Icon";
+import HeadingLink from "./HeadingLink";
 import { docHref, type DocGroup, type DocVersion } from "../../lib/docs";
 
 const STARTERS = [
@@ -35,6 +36,7 @@ const STUDIO_STARTERS = [
   { slug: "traffic-lights", title: "Set up traffic lights", text: "Follow a lane from red to green", icon: "hub" },
 ] as const;
 
+const sectionId = (label: string) => label.toLowerCase().replace(/ +/g, "-");
 const normalize = (text: string) => text.toLowerCase().replace(/\u00a0/g, " ");
 
 export interface DocsOverviewProps {
@@ -106,7 +108,10 @@ export function DocsOverview({ version, groups }: DocsOverviewProps) {
             key={group.label}
             class="grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)]"
           >
-            <h2 class="text-[1.375rem] leading-snug lg:mt-5">{group.label}</h2>
+            <h2 id={sectionId(group.label)} class="text-[1.375rem] leading-snug lg:mt-5">
+              {group.label}
+              <HeadingLink id={sectionId(group.label)} label={group.label} />
+            </h2>
             <div class="grid gap-1 md:grid-cols-2">
               {group.items.map((item) => (
                 <a

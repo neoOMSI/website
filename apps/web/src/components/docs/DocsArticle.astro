@@ -1,6 +1,9 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import { h } from "preact";
+import { renderToString } from "preact-render-to-string";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeadingLink from "./HeadingLink";
 import SignalExample from "./SignalExample";
 import DocsNav from "./DocsNav.astro";
 import DocsVersionNotice from "./DocsVersionNotice.astro";
@@ -24,7 +27,15 @@ const { entry, ids } = Astro.props;
 const { title, description } = entry.data;
 const { version, slug } = parseDocId(entry.id);
 const { headings } = await render(entry);
-const html = formatDocTables(entry.rendered?.html ?? "");
+const labels = new Map(headings.map(({ slug, text }) => [slug, text]));
+const html = formatDocTables(entry.rendered?.html ?? "").replace(
+  /(<h([1-6]) id="([^"]+)">[\s\S]*?)(<\/h\2>)/g,
+  (match, heading, _level, id, closing) => {
+    const label = labels.get(id);
+    if (!label) return match;
+    return heading + renderToString(h(HeadingLink, { id, label })) + closing;
+  },
+);
 const toc = headings.filter((heading) => heading.depth === 2);
 
 const groups = docGroups(version, ids);

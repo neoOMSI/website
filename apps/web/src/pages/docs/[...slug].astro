@@ -33,3 +33,31 @@ const { ids, entry, version } = Astro.props as Props;
 
 {version && <DocsHome version={version} ids={ids} />}
 {entry && <DocsArticle entry={entry} ids={ids} />}
+
+<script>
+  const status = document.createElement("div");
+  status.setAttribute("role", "status");
+  status.className = "fixed bottom-6 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-active px-4 py-2 text-sm font-medium text-heading shadow-lg empty:hidden";
+  document.body.appendChild(status);
+  let dismiss: number;
+
+  document.addEventListener("click", async (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("a.doc-heading-link");
+    if (!link) return;
+
+    event.preventDefault();
+    const target = new URL(link.href);
+    target.search = "";
+    try {
+      await navigator.clipboard.writeText(target.href);
+      status.textContent = "Link copied";
+    } catch {
+      location.hash = target.hash;
+      status.textContent = "Copy the section link from your address bar.";
+    }
+    window.clearTimeout(dismiss);
+    dismiss = window.setTimeout(() => { status.textContent = ""; }, 2600);
+  });
+</script>

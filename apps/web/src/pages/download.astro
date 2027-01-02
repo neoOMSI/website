@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon";
+import { ATLAS_ORIGIN } from "../lib/atlas";
+import { url } from "../lib/routes";
 import PageHeader from "../components/pages/PageHeader.astro";
 import DownloadApp from "../components/pages/DownloadApp";
 import InstallerButton from "../components/pages/InstallerButton";
@@ -20,6 +23,21 @@ export const prerender = true;
 
   <div class="wrap pb-26">
     <DownloadApp client:load />
+    <section aria-labelledby="studio" class="pt-22">
+      <h2 id="studio" class="title">neoSTUDIO</h2>
+      <div class="title-bar"></div>
+      <div class="flex flex-wrap items-center justify-between gap-5">
+        <p class="max-w-[600px] text-[17px]">
+          Create and edit maps for OMSI 2 and neoOMSI on Windows x64.
+          Extract the ZIP and run <strong>neoSTUDIO.exe</strong>.
+          See the <a class="link" href={url("/docs/studio/")}>neoSTUDIO guide</a> to get started.
+        </p>
+        <a class="btn gap-2.5" href={`${ATLAS_ORIGIN}/studio/latest/win_x64/download/neoSTUDIO.zip`}>
+          <Icon name="download" size={21} />
+          Download neoSTUDIO (ZIP)
+        </a>
+      </div>
+    </section>
     <SystemRequirements />
   </div>
 </BaseLayout>
