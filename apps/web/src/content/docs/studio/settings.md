@@ -92,6 +92,8 @@ Choose a weather preset first. Each preset resets cloud cover and visibility. Ad
 
 With pending edits, Studio builds a temporary copy outside the OMSI 2 folder. You can try a new route or test an [entry point](../maps-tiles/#check-a-misplaced-spawn) after moving or turning its marker without pressing **Save all**. Allow space for a copy of the map and keep Studio open until you exit neoOMSI so it can remove the temporary files. Your pending changes stay in the editor. Use **Game logs** in the launch dialog to inspect neoOMSI’s own logs.
 
+A compatible game build loads the temporary map and generated assets first, while keeping your installed content and passenger packs available. Studio detects support automatically. On older builds the temporary folder replaces the usual content folder for that run, so locally installed packs may be missing from the preview.
+
 ## Set the recovery interval
 
 In **Settings → Autosave**, choose **Off** or an interval from 1 to 60 minutes and select **Apply**. Studio keeps one recovery file per map outside the map folder. You can also use **Pending changes → Back up now**. [Learn how to recover edits](../first-map/#recover-unsaved-work).

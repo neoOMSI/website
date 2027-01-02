@@ -21,7 +21,9 @@ min_neo_version=0.5.0
 
 **Launch in neoOMSI…** checks the selected game build against the minimum version. Clearing a field removes that key. Neither field changes the OMSI file format.
 
-For a temporary change, [create a Chrono event](../chrono/). When you open the base map, Studio checks for [older barrier distances](../objects/#import-barrier-distances) automatically. [Passenger groups](../passengers/) explains what **Require RealisticPax** checks in Studio.
+A compatible neoOMSI build shows the map version in the map selector. It checks the minimum game version and any [RealisticPax requirement](../passengers/#check-dependencies-before-sharing) when loading the map, including when hosting or joining a multiplayer session. An older game may ignore the requirements. State the required game build in your download instructions too.
+
+For a temporary change, [create a Chrono event](../chrono/). When you open the base map, Studio checks for [older barrier distances](../objects/#import-barrier-distances) automatically.
 
 ## Check native map settings
 
@@ -44,12 +46,12 @@ Choose **Apply to pending changes** before switching tools, then **Save all**. S
 
 ## Edit traffic and passenger demand
 
-1. Open the base map and choose **Map → Traffic & passenger density**. Choose **Road traffic** or **Passengers** for the shared daily profile. Select a vehicle group for weekday or weekend variations.
+1. Open the base map and choose **Map → Traffic & passenger density**. Choose **Road traffic** for the daily road profile or select a vehicle group for weekday and weekend variations. For **Passengers** or **Pedestrians**, choose **Daily**, **Weekdays**, **Saturday** or **Sunday**.
 2. Click the graph to add a point or drag a dot. For an exact value, enter a time such as `12:00`, type the percentage and select **Set point**. A level of 100% means normal demand. Check the group factor as well as the curve.
 3. Move **Preview** between midnight and midday. The slider leaves the test clock alone. Choose a different date under **Time & weather** to compare Saturday with Monday. A Chrono preview shows the effective profile for that date.
 4. **Apply** stages the changes. Test a trip in [service simulation](../service-simulation/) before **Save all**.
 
-The shared curves live in `global.cfg`. Vehicle groups and day-specific traffic use `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. The native passenger curve repeats daily. It does not provide separate weekend passenger or pedestrian curves.
+The shared curves live in `global.cfg`. Vehicle groups and day-specific traffic use `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. Studio stores [separate pedestrian and day profiles](../service-simulation/#edit-traffic-and-passenger-density) in `global.neo.cfg` for compatible neoOMSI builds.
 
 ## Add or rename a bus entry point
 
@@ -98,6 +100,17 @@ Open **Map → AI vehicle list**. The editor reads OMSI 2 groups in `ailists.cfg
 
 - **+ Group** creates a traffic group. Use **Browse vehicles** and enter a relative weight for each vehicle. A weight of 2 gives twice the relative share of a weight of 1 within that group.
 - **+ Depot** starts a scheduled group. Enter its name and HOF. Add **+ Bus type** after the depot and select the bus file. **+ Vehicle** adds a fleet number, registration, livery and optional validity dates in YYYYMMDD format.
-- Disable a depot’s bus types when disabling the depot. Choose **Apply to pending changes** and review before **Save all**.
+- Disable a depot’s bus types and driver list when disabling the depot. Choose **Apply to pending changes** and review before **Save all**.
 
 The editor works with `[aigroup_2]`, `[aigroup_depot]` and `[aigroup_depot_typgroup_2]`. Legacy index-based lists require conversion outside Studio.
+
+## Choose drivers for a depot or line
+
+Open **Map → AI vehicle list…**. Driver lists control the appearance of drivers on scheduled buses.
+
+1. Select an enabled depot and choose **Depot drivers**. Under **Driver model (.hum)**, use **Choose file…** to select a model from `Humans`.
+2. Use **+ Driver** to give the depot more choices. Remove unwanted rows and leave at least one valid model in an enabled list.
+3. To use different drivers on one line, choose **+ Line drivers**, enter the trip’s public line under **Line number** and choose its models. For example, enter `400` for a trip displaying 400, even when several lines share a timetable file. Edit the existing list to change that line later.
+4. Choose **Apply to pending changes**, then **Save all**. The depot list goes into `ailists.cfg`. Line lists go into `global.neo.cfg`.
+
+With automatic driver selection, a compatible neoOMSI build tries the line’s models first, then uses the existing depot selection if none are available. A bus can change lines without respawning. Studio saves depot models under `[neo_ai_driver]` in `ailists.cfg` and line overrides in `global.neo.cfg`.

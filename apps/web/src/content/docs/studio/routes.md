@@ -67,7 +67,11 @@ If Studio cannot distinguish repeated calls on a loop, check their order before 
 
 Open **Services → Bus stops**. Select a cube or search by name and ID. Check nearby scenery, similarly named stops, nearby lanes and scheduled calls. Set the boarding range, alighting weight, stopping length and side. Tick **Update timetable references** if a changed name should follow through to timetable records. Select **Apply stop edits**.
 
-To plan a different number of boardings for each line, select or type a line and choose **Set count**. **Use default** restores the stop's normal range for that line. These optional counts are stored in `neostudio.services.json` for Studio. The game still uses the native stop settings.
+Under **Maximum boardings per line**, select or type a line, enter the maximum in **Boardings** and choose **Set maximum**. For example, setting 400 to 8 allows up to eight passengers to board each time the 400 calls. The 402 at the same stop still uses the stop’s normal range unless you give it a separate limit.
+
+- The number varies with [demand](../service-simulation/#edit-traffic-and-passenger-density). A busy hour cannot raise it above the maximum.
+- Enter **0** for an alighting-only call on that line. Choose **Use default** to remove the limit and restore the stop’s normal boarding range.
+- Studio saves the limits and [passenger groups](../passengers/) in `global.neo.cfg` for compatible neoOMSI builds. It can also read older plans from `neostudio.services.json`.
 
 To check where people wait and how they reach the doors, select the stop cube and choose [Simulate stop…](../service-simulation/#simulate-a-stop). You can test a new or copied stop before **Save all**.
 
@@ -116,7 +120,7 @@ For example, on Bowdenham’s B6, working 5501 leaves Birch Estate at 06:00 and 
 1. Choose **Fix automatically** to preview the changes. For the B6 example, Studio proposes moving the return to 06:24:58. It keeps the journey time and adds no extra time to turn round.
 2. Click a working to compare **Current**, **Proposed** and **Delay**. A gap between journeys can absorb the delay. **Earlier trip moved** means the previous change also pushes this departure back. Check the last trip and the largest delay before continuing. A time of 25:15 means 01:15 the next day.
 3. Tick the workings to **Include**. The preview starts with no workings ticked. Clicking a working shows its times without changing the ticks. Use **Clear** to start with none selected or **All** to include every eligible working.
-4. Choose **Cancel** to leave the timetable unchanged or **Apply selected** to stage the ticked workings together. **Undo** reverses the batch in one step. Check [turnaround times and driver availability](../timetable/#optimise) before **Save all**.
+4. Choose **Cancel** to leave the timetable unchanged or **Apply selected** to stage the ticked workings together. **Undo** reverses the batch in one step. Check [turnaround times and overlaps](../timetable/#optimise) before **Save all**.
 
 If **Fix automatically** is unavailable, review the findings manually. Check missing trips, stops and timing profiles first. Studio leaves workings with unreliable times or assigned [driver duties](../timetable/#duties) for manual review.
 

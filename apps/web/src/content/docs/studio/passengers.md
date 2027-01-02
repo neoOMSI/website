@@ -37,7 +37,7 @@ For a market, station forecourt or shop entrance, choose **Services → Gatherin
 3. Enable **Use compatible seats** to use available seat positions. Other people stand inside the outline. Choose days, arrival hours and optional passenger groups. Equal start and end times mean all day. For an overnight period select the day it starts.
 4. Choose **Preview** to watch arrivals and departures. Use **Back to edit** to adjust the outline, then **Apply** and **Save all**.
 
-Studio saves these areas in `global.neo.cfg`. They need neoOMSI support before they populate in the game. They do not create a bus stop.
+Studio saves these areas in `global.neo.cfg`. On a compatible neoOMSI build, pedestrians can stand inside the area or use suitable free seats. Test at a time when the area is active, with pedestrians enabled. A gathering area creates no bus stop or boarding demand.
 
 ## Plan a school run
 
@@ -45,10 +45,12 @@ In **Demand**, choose a trip with stop links. Select **School days**, enter the 
 
 Give Schoolchildren a weight of `3` and Commuters a weight of `1`. **Mix preview** shows 75% and 25%. These weights describe the mix of passengers, independently of how many people board. Choose **Add rule** or select an existing rule and choose **Update rule**. Check the rules again after changing a trip or replacing a stop.
 
-The passenger mix is a Studio planning preview. The game still chooses its own passenger models.
+A compatible neoOMSI build applies the weights to passengers matching the trip, boarding stop, destination, day and boarding window. The percentages are chances, so a small group may look different on each trip. To limit how many can board, [set the maximum for the line at that stop](../routes/#edit-a-stop).
+
+If a model or outfit is missing, the game can use the group’s fallback. A group with no usable members falls back to the usual passenger selection.
 
 ## Check dependencies before sharing
 
-Open **Packs** to review required and optional packs and missing appearances. Select **Rescan** after installing a pack or changing neoOMSI's passenger model setting. **Require RealisticPax** records the requirement in `global.neo.cfg` on **Save all**. Studio checks it. The game does not enforce it yet.
+Open **Packs** to review required and optional packs and missing appearances. Select **Rescan** after installing a pack or changing neoOMSI's passenger model setting. **Require RealisticPax** records the requirement in `global.neo.cfg` on **Save all**. A compatible neoOMSI build checks that the pack is installed and enabled. If a map refuses to load, install the current pack and select RealisticPax in the game’s passenger settings. On a dedicated server, set `models` under `[passengers]` to `realistic` or use `auto` with the pack installed. A fallback appearance cannot satisfy a mandatory pack requirement.
 
 Studio saves references to packs, models and clothing. Some passenger packs are payware. List the dependencies and let players install their own copies. Keep the models, textures and previews out of your download.

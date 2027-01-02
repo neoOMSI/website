@@ -28,13 +28,13 @@ For the [36 second example](../traffic-lights/), pause and move to **13 s**. Mai
 - Use the slider to jump to a signal time. Seeking restarts the cars at that point. Use **Reset** and play through the cycle to compare how queues develop.
 - **Simulate all junctions** runs controllers across the map. Cars run independent tests at loaded junctions. They use adjoining roads where available and short approach sections elsewhere.
 
-Watch the flashing amber indicators at the front and rear of each car. **Junction Editor → Paths → Geometry → Indicator** sets the native path value (0 for none, 2 for left, 3 for right). Choose the driver's left or right on both UK and continental maps. Studio can infer a turn from the approach and exit when the path has no assigned indicator. To override a lane in the preview, use **AI paths → Vehicles → Path Rules → Indicator**. **None** suppresses automatic turn signalling on that lane. **Default** clears the override.
+Watch the flashing amber indicators at the front and rear of each car. **Junction Editor → Paths → Geometry → Indicator** sets the native path value (0 for none, 2 for left, 3 for right). Choose the driver's left or right on both UK and continental maps. Studio can infer a turn from the approach and exit when the path has no assigned indicator. To override a single lane in the preview and in compatible neoOMSI builds, use **AI paths → Vehicles → Path Rules → Indicator**. **None** suppresses automatic turn signalling on that lane. **Default** clears the override.
 
 The temporary cars follow vehicle paths, accelerate, brake, queue and request signals. They are a local test of junction behaviour. They do not run vehicle scripts, scheduled bus services or complete journeys across the network.
 
 ## Test a detector
 
-In **Signals**, select a channel and inspect **Approach (m)**. This sets the distance for detecting approaching traffic. Use **Request selected channel** to provide a manual request during playback. Clear the request to compare a cycle with no demand. Disable test cars to isolate manual input.
+In **Signals**, select a channel and inspect **Approach (m)**. This sets the distance for detecting approaching traffic. Use the native approach setting for traffic lights. For a moving gate, [set the barrier distance](../objects/#import-barrier-distances) to request it from the front of the vehicle in a compatible neoOMSI build. Check with a long bus as well as a car. Use **Request selected channel** to provide a manual request during playback. Clear the request to compare a cycle with no demand. Disable test cars to isolate manual input.
 
 For a detector event, choose **+ Event**, set the signal index to check and enter the time in seconds. Set the condition to **1** for absence or **0** for presence. Enter a jump target in cycle seconds or **−1** to hold. Test the event with the request both on and off before adding another.
 

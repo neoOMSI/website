@@ -1,6 +1,6 @@
 ---
-title: "Timetables, workings and driver duties"
-description: "Estimate stop times, generate return services, schedule vehicles and drivers and resolve clashes."
+title: "Timetables and vehicle workings"
+description: "Estimate stop times, generate return services, assign vehicles and resolve clashes."
 ---
 
 ## Keep existing times or estimate new ones
@@ -34,14 +34,14 @@ An earlier last departure than the first means the service crosses midnight. Use
 
 ## How Generate estimates the service
 
-Studio runs three test drives of each trip at slightly different start times. The bus follows the lanes, waits for signals and encounters local traffic. Studio averages the driving time between stops and allows for the longest boarding and alighting time it saw at each call. If you set a [passenger count for the line](../routes/#edit-a-stop), Studio uses it. Otherwise it estimates demand from the stop’s boarding range.
+Studio runs three test drives of each trip at slightly different start times. The bus follows the lanes, waits for signals and encounters local traffic. Studio averages the driving time between stops and allows for the longest boarding and alighting time it saw at each call. If you set a [boarding maximum for the line](../routes/#edit-a-stop), Studio varies demand up to that limit. Otherwise it estimates demand from the stop’s boarding range.
 
 - In **Easy**, the setup shows the selected line, AI group, interval policy and shift allowance. Open **More options** or switch to **Advanced** to adjust **Traffic %**, **Passengers %** and **Shift ± (s)**. The default is 100% traffic, 100% passenger demand and ±120 seconds. Higher traffic or passenger values let you test a busier service.
 - Click **Show timing details** to review **modelled** and **saved** times for each trip. Studio keeps your original profiles. It reuses an identical profile or adds a planned one when you apply the proposal. A warning that even clear roads need more time means the saved trip was too tight between those stops.
 - If the bus cannot complete a test drive, [test the trip](../service-simulation/) and check the lanes and signals near the named stop. If **Load lanes** appears, load the network before generating.
 - To build departures from the existing profiles, choose **Use saved times** or **Update with saved times**. Use this for older track-based trips. Turn off automatic depot runs or select **Individual trips** and open **More options** to see these controls. They skip the test drives and automatic time shifts. Enter your own allowances for changing stands and loading passengers.
 
-At **100%**, Studio uses the [traffic and passenger curves](../service-simulation/#edit-traffic-and-passenger-density) for the preview date and the **First departure** time. The [Chrono date](../chrono/) takes precedence when active. Check the percentages in the timing details. For example, 150% on the passenger curve and a **Passengers %** adjustment of 80% gives 120% of the usual boarding count.
+At **100%**, Studio uses the [traffic and passenger curves](../service-simulation/#edit-traffic-and-passenger-density) for the preview date and the **First departure** time. The [Chrono date](../chrono/) takes precedence when active. Check the percentages in the timing details. For example, 150% on the passenger curve and a **Passengers %** adjustment of 80% gives 120% of normal demand. The boarding maximum still applies.
 
 The running profile comes from a sample near the first departure. If an early start misses rush hour, [simulate the day](../service-simulation/#test-a-whole-day) and compare the busy periods before applying the same profile to every departure. The operating days you select for a working determine when it runs. Change the preview date separately to test a different day.
 
@@ -84,7 +84,7 @@ The selected outward profile number also sets the starting profile for return an
 
 Choose **Generate update** to retime existing buses or add depot runs. Studio must match each proposed working to one complete existing working with the same service days, journey order, profiles and number of passenger journeys. The first passenger departure must be within ten minutes. Studio recognises a planned profile with the same base name and stop rules. If you choose a home depot, Studio can replace existing empty runs marked `Not in Service`. For individual depot trips, match the ones already assigned.
 
-If a match is ambiguous or a driver duty uses the working, Studio stops. Check **Workings** and **Duties** before trying again. **Update workings** keeps the working numbers, AI groups and vehicle choices. **Generate additional** keeps all existing departures and proposes extra buses. Using it on the same pattern can duplicate a service.
+If a match is ambiguous or a driver duty uses the working, Studio stops. Check **Workings** and any [existing duty assignments](#duties) before trying again. **Update workings** keeps the working numbers, AI groups and vehicle choices. **Generate additional** keeps all existing departures and proposes extra buses. Using it on the same pattern can duplicate a service.
 
 ## Example service
 
@@ -107,7 +107,7 @@ Choose **Add workings** or **Update workings** when satisfied. Check the runs un
 
 ## Workings
 
-A working is the sequence of trips performed by one vehicle. Studio stores individual vehicle choices in the line's `.ocu` file. To restrict the vehicle type in neoOMSI, choose the same type for every working on that line. Mixed assignments remain a planning aid. In **Workings** choose a line, then a working. The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
+A working is the sequence of trips performed by one vehicle. Studio stores individual vehicle choices in the line's `.ocu` file. Compatible neoOMSI builds can use different vehicle types on the same line. A fixed fleet number takes priority, followed by the working’s vehicle type, then the line’s preferences. Check that the chosen vehicles are available in the [depot](../maps-tiles/#set-up-ai-vehicles). In **Workings** choose a line, then a working. The coloured timeline shows trips in departure order with gaps between runs. Red marks overlaps. Click a bar or a departure in the table to edit its start, trip or profile.
 
 - To add a depot run manually, select its trip and profile in **Profiles**, return to **Workings**, enter **New time** and click **+ Trip**.
 - **Copy** takes the selected departure. Set **New time** and choose **Paste** in the target working. Leaving the time blank copies the original time.
@@ -119,12 +119,7 @@ To see why two trips overlap, [preview a timetable fix](../routes/#fix-overlappi
 
 ## Duties
 
-A duty contains the tasks assigned to one driver. Select the line in **Workings**, then choose **Duties**.
-
-- Set **Max drive (min)** and **Break (min)**, then choose **Add duties for line**. The planner splits the work between trips when the next trip would exceed the time window. A long enough gap can accommodate a break. Otherwise a new duty starts at relief.
-- Name a duty, enter the driver or staff ID and check its calendar. Use **+ Other work** for a break, sign-on, handover or depot task. Edit its description, location, start and end.
-- For a custom duty, choose **+ Duty**. In **Workings**, select trips using **Range start** and **Range end**, or choose **Whole working**. Return to **Duties** and use **+ Selected trips**. Repeat this for sections of other workings.
-- Driver duties are planning records saved in `TTData/neoSTUDIO-duties.json`. The line and vehicle workings are native OMSI timetable data. Review relief locations, travel time and any local scheduling rules before using a duty.
+The **Duties** tab, selection controls and duty report are hidden in this build. Studio preserves existing plans in `TTData/neoSTUDIO-duties.json`. If a previously assigned duty prevents automatic retiming, review that working separately. To choose which driver models appear on a bus, use [Depot drivers or Line drivers](../maps-tiles/#choose-drivers-for-a-depot-or-line).
 
 ## Reports and CSV
 
@@ -135,7 +130,6 @@ Open **Services → Timetable editor → Reports & CSV**. Pick a line in the sel
 | **Timetable** | Check stop times and pass points for each working on the selected line. A time of `24:15` means 00:15 the following morning. |
 | **Workings & mileage** | Follow each bus from its first departure to its last arrival. Gaps show time between trips. Red outlines mark overlaps. Distance counts each listed trip once, including scheduled depot runs. |
 | **Stand occupancy** | Compare other services using the selected line’s stop IDs. Pass points are excluded. Instant calls occupy a one-second window. A platform change can flag both stands, so check how the bus moves between them. |
-| **Driver duties** | Print the duties across all lines, including assigned journeys, breaks and other work. |
 
 Use **Check destinations & announcements…** and choose a saved [HOF file](../hof/). Studio compares all timetable trips with the depot and checks the folder named by **Global 0** under `Vehicles/Announcements`. It looks for files named like `Stop.wav` and `Stop_#terminus.wav` for the final stop. A missing file warning can reflect a different naming convention on your bus. Save any pending HOF edits before repeating the check.
 
@@ -145,7 +139,7 @@ Use **Check destinations & announcements…** and choose a saved [HOF file](../h
 2. Edit the `departure` column using `HH:MM:SS`. Keep the header, line name, working number and numeric `days` mask. The `working_id` and `sequence` columns start at 1. Profiles start at 0. To add a working, use the next available working ID and start its sequence at 1.
 3. **Keep every departure for each working you include.** Import replaces that working’s full sequence. Leaving an entire working out keeps it unchanged. Use existing trips, profiles, vehicle groups and vehicles. Keep the calendar and vehicle details consistent within a working.
 4. Save a comma-separated UTF-8 file. In **Reports & CSV**, choose the same line and select **Preview CSV import**. Check additions, removals, changed times and possible overlaps. Correct any missing sequence numbers or unknown trips in the spreadsheet and preview again.
-5. Choose **Cancel import** to leave the timetable alone or **Apply to pending changes** to stage the import. Recheck driver duties and run **Optimise** before **Save all**. If the timetable changed while you reviewed the file, preview it again.
+5. Choose **Cancel import** to leave the timetable alone or **Apply to pending changes** to stage the import. Run **Optimise** before **Save all**. If the timetable changed while you reviewed the file, preview it again.
 
 ## Optimise
 

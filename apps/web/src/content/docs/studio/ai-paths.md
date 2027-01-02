@@ -13,10 +13,11 @@ Click a lane in **Inspect**. Use the lane list for overlapping paths. You can in
 | --- | --- |
 | Speed | Local speed limit in km/h |
 | Priority | Lower (64), Default or Higher (192) |
-| Indicator (Studio preview) | Use the path default, switch signalling off or choose left or right |
+| Indicator | Use the path default, switch signalling off or choose left or right |
 | Buses & cabs / Trucks | Allow the indicated vehicle types |
 | No cars | Exclude ordinary cars. Taxis can still enter with an access allowance |
 | No overtaking | Prohibit passing on this lane |
+| Reverse capable | Allow a scheduled bus to back out of a drive-in bay |
 | Traffic by group | Override density for a group from `unsched_vehgroups.txt` |
 
 To make a bus lane, check **Buses & cabs** and **No cars**, then check truck access. Timetabled buses are handled separately. Vehicle restrictions may have no effect on footpaths.
@@ -27,13 +28,20 @@ Density presets are None (0), Extreme low (0.001), Very low (0.1), Low (0.5), No
 
 Choose **AI paths → Vehicles → Inspect**, click the lane and find **Indicator** in **Path Rules**. Use **Left** for a left turn and **Right** for a right turn as seen by the driver, including on UK maps. On a new path the setting covers every segment in the drawing.
 
-**Default** uses the underlying junction indicator where available and allows Studio to infer turns. **None** explicitly turns off the lane indicator. **Save all** stores the override on that placement as a `neo_blinker` rule. The current game ignores this Studio preview rule. To set a native junction indicator for the game, use **Junction Editor → Paths → Geometry → Indicator**.
+**Default** uses the underlying junction indicator where available and allows Studio to infer turns. **None** explicitly turns off the lane indicator. **Save all** stores the override on that placement as a `neo_blinker` rule. Compatible neoOMSI builds use the override for signalling. It leaves the turn geometry and give-way rules alone. To set a native junction indicator instead, use **Junction Editor → Paths → Geometry → Indicator**.
 
 ## Mark a bay for reversing
 
 Choose **AI paths → Vehicles → Inspect**. Select the lane leading into the bay, tick **Reverse capable** and choose **Save all**. If paths overlap, use the lane list to check the selected path number. Untick the box to clear the marker.
 
-For example, at a drive-in bay mark the path the bus would back along after serving the stop. Leave the forward exit unmarked. This saves a `neo_reverse_capable` rule on that placement. It does not add a lane or change ordinary traffic direction. Studio records the permission on the map. The manoeuvre requires support in neoOMSI.
+The marker saves a `neo_reverse_capable` rule on that placement. Ordinary traffic still follows the lane forwards. A scheduled bus also needs a route out of the bay.
+
+1. Draw the marked lane from the bay entrance towards the stop. Leave room behind the bus. Use a single lane for the section it will reverse along.
+2. Start the next forward lane at the same entrance, within 1.5 m of the marked lane’s start. Its initial direction must be within 60° of the bay lane’s direction. Leave this exit unmarked.
+3. In the [route editor](../routes/), calculate the leg from the bay stop to the next call. Check that it follows the marked lane back to the entrance before taking the forward exit. Recalculate existing links if necessary.
+4. [Test the trip in a compatible neoOMSI build](../settings/#test-the-current-map-in-neoomsi). The scheduled bus must stop and close its doors before backing up. Check clearance behind it, particularly where pedestrians cross.
+
+If the bus keeps driving forwards, check that the trip calls at the bay and the next path starts at the bay entrance. Ticking the box alone leaves existing trip paths unchanged.
 
 ## Draw by hand
 

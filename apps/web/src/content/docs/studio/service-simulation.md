@@ -39,7 +39,7 @@ Signals run automatically, even at zero traffic density. As the bus approaches a
 
 **Requested** means an approaching vehicle has triggered a detector. **Held** means the controller is waiting at a programmed stop. Check the approach distance and any detector stops or jumps in [Smart traffic lights](../simulation/) if a junction never releases. Each controller starts at the selected departure time within its cycle and keeps running through layovers when you continue a working.
 
-Distances are measured from the front of the preview bus along its selected path. For a moving barrier with an explicit approach distance, the panel shows **in range** when the bus reaches the threshold. Studio estimates the crossing from the closest section of the trip near the barrier pivot. This lets you check the distance before game support is available. It does not animate the gate.
+Distances are measured from the front of the preview bus along its selected path. For a moving barrier with an explicit approach distance, the panel shows **in range** when the bus reaches the threshold. Studio estimates the crossing from the closest section of the trip near the barrier pivot. Studio shows the detection point without animating the gate. In a compatible neoOMSI build, check that the barrier actually opens in time for a bus approaching at normal speed.
 
 ## Use the map’s vehicles
 
@@ -67,7 +67,7 @@ Choose a departure under **Services → Vehicle workings** and use **Test trip**
 Open **Services → Bus stops**, select a [stop cube](../routes/#edit-a-stop) and choose **Simulate stop…**. You can test unsaved stops and trips. The preview uses a lightweight bus for the approach, boarding and departure. The settings only affect this preview.
 
 1. Leave **Random buses** selected to try a stop before it has a service. To check a particular approach, choose **Real trip** and pick a trip that calls here. Studio uses the trip’s local lanes. A fallback warning means the preview uses a nearby lane or a straight approach based on the cube’s heading. Check the route and cube direction before relying on the bus position.
-2. Set **Minimum bus interval**, **Spaces per bus** and **Alighting per bus**. Studio extends the interval if the previous bus needs longer to clear the stop. **Passenger cap** limits the total number waiting, boarding and alighting to between 0 and 48. **Use stop demand** starts on. Studio scales the stop’s boarding range or the selected line’s override by the daily passenger profile. Switch it off to test a crowd up to the cap. Try fewer spaces than people waiting to see where the queue forms for the next bus.
+2. Set **Minimum bus interval**, **Spaces per bus** and **Alighting per bus**. Studio extends the interval if the previous bus needs longer to clear the stop. **Passenger cap** limits the total number waiting, boarding and alighting to between 0 and 48. **Use stop demand** starts on. Studio uses the passenger profile for the day and time. The [line’s boarding maximum](../routes/#edit-a-stop) still applies when demand is high. Switch it off to test a crowd up to the cap. Try fewer spaces than people waiting to see where the queue forms for the next bus.
 3. If seats are available, enable **Use shelter seats**. Choose **Shelter view** to check their position up close. For a clear view, try a passenger cap of 5 with 3 alighting. Studio reads `[passpos]` positions from the shelter’s `[passengercabin]` file. It also recognises standing markers. If no suitable positions are available, passengers stand near the stop.
 4. Choose **Start**, then **Focus** to centre the view. Adjust the speed or use **Pause** and **+1 s** to inspect the doors and passenger movements. **Reset** or a change to the passenger or service settings returns the test to the start. Choose **Back to stop** to adjust the platform. Studio hides editor helpers during the test and restores them when you leave.
 
@@ -83,7 +83,7 @@ Use [Settings](../settings/) to compare lighting and weather. For an in-game che
 
 Open **Map → Traffic & passenger density…**. For a first check, choose **Passengers** and move the preview slider between midnight, midday and the evening peak. The blue line marks the hour. A level of 100% means normal demand, 50% halves it and 150% adds half again. Between points, the level changes gradually.
 
-1. Choose **Road traffic**, **Passengers** or a vehicle group such as **NormalCars**. The two daily profiles apply every day. Vehicle groups can have different weekday, Saturday and Sunday curves.
+1. Choose **Road traffic**, **Passengers**, **Pedestrians** or a vehicle group such as **NormalCars**. For passengers or pedestrians, pick **Daily**, **Weekdays**, **Saturday** or **Sunday**.
 2. For a vehicle group, choose the day to edit. **Weekend** changes Saturday and Sunday together. **Mon–Sat** and **Every day** also replace every day in the selection. The graph starts with the first selected day. Check the source and percentage above it for each day.
 3. Drag a dot, or click in empty space to add a point. For precise values, select a point with the arrows or choose **+ New**, enter the time and **Level %**, then choose **Set point**. Use **Delete** to remove a point. The presets replace the current curve.
 4. To reuse a curve, choose **Copy curve**, select another day or group and choose **Paste**. The factor stays with the group. **Inherit** clears the selected day's override and restores its fallback.
@@ -91,7 +91,15 @@ Open **Map → Traffic & passenger density…**. For a first check, choose **Pas
 
 **Factor ×** multiplies the group's curve every day. Enter the factor and choose **Set**. At 80% on the graph, a factor of `1.5` gives 120%. **Lane default** controls roads without an explicit rule for that group. Set it to `0` to allow the group only where a lane requests it, or choose the displayed earlier group to follow its lane defaults. The first group's `1` means medium. When a day has no curve, Studio looks for the earlier group's curve and then the road profile. A lane restriction still applies even with high demand.
 
-The daily curves live in `global.cfg`. Group defaults and time profiles live in `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. On an older map without a vehicle group list, editing a group for the first time creates that list and includes the existing random traffic groups. The shared passenger curve does not give pedestrians a separate weekend schedule.
+To reduce Sunday boarding without emptying a busy shopping street, leave **Passengers → Daily** at its usual level. Open **Passengers → Sunday** and lower the afternoon points. **Pedestrians** still use their own profile or the shared daily curve.
+
+| Profile | If you choose Inherit |
+| --- | --- |
+| Passengers on a weekday, Saturday or Sunday | Uses **Passengers → Daily**. |
+| Pedestrians on a weekday, Saturday or Sunday | Uses **Pedestrians → Daily**, then **Passengers → Daily** if there is no separate pedestrian curve. |
+| Pedestrians → Daily | Uses **Passengers → Daily**. |
+
+The daily road and passenger curves live in `global.cfg`. Separate pedestrian and day profiles go into `global.neo.cfg` for compatible neoOMSI builds. Vehicle group defaults and time profiles live in `unsched_vehgroups.txt` and `unsched_trafficdens.txt`. On an older map without a vehicle group list, editing a group for the first time creates that list and includes the existing random traffic groups.
 
 The graph slider only changes its readout. Set the preview date and clock in [Settings → Time & weather](../settings/#compare-light-at-different-times) before starting a test. An active [Chrono date](../chrono/) takes precedence. Return to the base map before applying a density edit.
 

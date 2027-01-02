@@ -5,6 +5,8 @@ description: "Open an OMSI 2 map, save a copy, undo changes and recover backups.
 
 Start with a familiar stop on a copy of a map. You can practise moving it, check the result and undo the change even after saving.
 
+These guides cover the Studio test build. Features marked for neoOMSI need a game build with the corresponding support. Before sharing a map, [test it with the build your players will use](../settings/#test-the-current-map-in-neoomsi).
+
 ## Open a working copy
 
 1. Run **neoSTUDIO.exe** from the portable Windows folder. Studio uses scenery, splines and textures from your local OMSI 2 installation.

@@ -74,7 +74,7 @@ Studio takes a snapshot of supported scenery scripts each preview minute. It run
 Select a placed object, including an unsaved placement, and choose **Swap texture…**. Pick the original texture from the list. **Browse** for a replacement in the object's own Texture folder or the shared Texture folder.
 
 - **Create OMSI 2 variant** stages a separate SCO with a free texture. The placement keeps its mesh and uses the chosen image. This option needs an unlabelled object with a unique static material. Check the object's licence before distributing a variant.
-- **Apply for neoOMSI** previews the replacement on this placement. Other copies keep their original appearance. **Reset** clears the selected override. These overrides are saved in `global.neo.cfg` and need game support to appear in neoOMSI.
+- **Apply for neoOMSI** previews the replacement on this placement. Other copies keep their original appearance. **Reset** clears the selected override. Studio stores the placement ID, object path and texture names in `global.neo.cfg`. A compatible neoOMSI build applies the swap only to that placement and keeps the original if the replacement is missing or unreadable. Include the replacement image with your map.
 
 Check the result in the viewport. **Undo** reverses a pending change. Choose **Save all** to keep it. Neither method overwrites the source texture.
 
@@ -84,7 +84,7 @@ When you open a base map, Studio asks **Import barrier distances?** only if `neo
 
 If the prompt also lists conflicting distances, choose **Import missing only** to keep existing values or **Import all and replace conflicts** to use the older ones. **Save all** writes the changes to `global.neo.cfg` and leaves the original JSON file intact.
 
-Barrier overrides need game support. For traffic lights, edit the native **Approach (m)** field under **Smart traffic lights → Signals**. [Test the detector](../simulation/) by sending traffic down its approach.
+In a compatible neoOMSI build, the distance is measured from the front of the approaching vehicle. For example, a 12 m setting requests the gate when the front reaches the 12 m mark. Allow time for the gate to open. For traffic lights, edit the native **Approach (m)** field under **Smart traffic lights → Signals**. [Test the detector](../simulation/) by sending traffic down its approach.
 
 ## Remove or hide
 
