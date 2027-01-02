@@ -1,9 +1,36 @@
 ---
 title: "Map Creators"
-description: "Assign depot-specific AI bus driver figures in ailists.cfg using [neo_ai_driver]."
+description: "Prepare OBJ and FBX scenery for a map and assign driver models by depot."
 ---
 
 For a visual editor, see the [neoSTUDIO manual](/docs/studio/). You can [set depot drivers](/docs/studio/maps-tiles/#choose-drivers-for-a-depot-or-line) in the map’s vehicle list. Check [game compatibility](/docs/studio/first-map/#check-game-compatibility) before relying on newer features.
+
+## OBJ and FBX scenery
+
+**Players do not need neoSTUDIO.** Install the map and its scenery folders, keeping the supplied paths intact. If an object is missing, check that you have its `.sco` definition, mesh and textures.
+
+For map creators, OBJ and FBX are source formats for static objects. neoOMSI loads a scenery definition (`.sco`) that references an O3D or supported DirectX `.x` mesh. A raw `.obj` or `.fbx` file cannot be used directly in the tile or under `[mesh]`. See [vehicle mesh support](/docs/compatibility/#obj-and-fbx-support) if you’re building a driveable bus.
+
+### Create a scenery object without Studio
+
+1. Open your OBJ or FBX in a modelling tool with an OMSI O3D exporter. Export the static mesh as `Shelter.o3d` and put it in `Sceneryobjects/Example/model/`. Put its texture images in `Sceneryobjects/Example/texture/`.
+2. Create `Sceneryobjects/Example/Shelter.sco`. This example creates a fixed shelter with collision disabled.
+
+```ini
+[groups]
+1
+Example
+[friendlyname]
+Shelter
+[fixed]
+[nocollision]
+[mesh]
+Shelter.o3d
+```
+
+3. Place `Shelter.sco` in your map editor. Save the map and check the scale, orientation and textures in neoOMSI. When sharing the map, include the complete `Sceneryobjects/Example/` folder if you have permission to distribute it.
+
+Alternatively, [import the OBJ or FBX in neoSTUDIO](/docs/studio/objects/#import-an-obj-or-fbx) to generate the definition, mesh and textures together.
 
 ## Assign drivers to AI bus depots
 

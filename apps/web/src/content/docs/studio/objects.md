@@ -1,6 +1,6 @@
 ---
 title: "Scenery and assets"
-description: "Place scenery with Object line and Asset spray, replace models, edit labels and find missing assets."
+description: "Import OBJ and FBX scenery, place or replace objects, edit labels and find missing assets."
 ---
 
 Use **On map** to find an existing placement. Open **Asset library → Objects** for installed `.sco` files or **Asset library → Splines** for `.sli` files. The library includes assets the current map has never used.
@@ -14,14 +14,32 @@ Use **On map** to find an existing placement. Open **Asset library → Objects**
 
 ## Import an OBJ or FBX
 
-1. Open **Objects** in the asset library and choose **Import OBJ / FBX**. Keep an OBJ's MTL and texture files alongside the model. You can cancel preview preparation with **Esc** or **Cancel**. FBX can also use embedded images.
-2. Check the preview and dimensions. For OBJ, choose the model units and whether Y or Z points up. FBX uses the units and axes stored in the file. Leave the scale at **1×** unless you need to correct the size.
-3. Choose **Centre on ground** to place the base at ground level. **Box collision** adds a simple collision box. Check the warnings for missing textures.
-4. Click **Import**. Select the new entry, place it and move or rotate it like any other scenery object.
+Use **Import OBJ / FBX…** for static scenery such as shelters, buildings and signs. Studio converts the model once. Players can load the finished map in neoOMSI without installing Studio or keeping the original OBJ, MTL or FBX files.
 
-Import creates an ordinary SCO, O3D mesh and local textures under <code>Sceneryobjects/neoSTUDIO</code> in a folder for the map. These files exist immediately. Undoing a placement leaves the asset in the library. Keep the entire imported folder with the map when sharing it, subject to the original asset licence.
+1. Open **Asset library → Objects → Import OBJ / FBX…** and choose the model. Press **Esc** or **Cancel** to stop preview preparation.
+2. Check the dimensions in the preview. For **OBJ**, match **Model units** (m, cm or mm) and **Up axis** (Y or Z) to your export. For **FBX**, Studio reads the file’s units and axes. Leave the extra scale at **1×** unless the size is wrong.
+3. Check colours and textures. Keep an OBJ’s `.mtl` file beside it and preserve the relative paths to its images. FBX can use embedded images. If Studio reports a missing or unsupported image, it uses the material colour. Check the image path and try the import again.
+4. Turn on **Centre on ground** to put the origin at the centre of the model’s base. **Box collision** adds one solid box around the whole model. Leave it off for an open shelter if you need to walk through it.
+5. Choose **Import**, select the new object and click the map to place it. Move or rotate it like any other scenery object.
 
-Studio imports static geometry and diffuse colours or images. Check the preview for missing images, which fall back to the material colour. Animation, rigs and advanced shaders are outside the importer's scope.
+Studio imports static geometry and base colours or textures. Animations, rigs and advanced shaders do not carry over. A bus imported this way is a scenery prop. For driveable buses, see [vehicle mesh support in neoOMSI](/docs/v0-5/compatibility/#obj-and-fbx-support).
+
+### Share or update an imported object
+
+Importing `Shelter.obj` into a map whose folder is `Example` creates the following files under your OMSI 2 installation. The `texture` folder contains any images Studio imported.
+
+```text
+Sceneryobjects/neoSTUDIO/Map_Example/Imported_Shelter/
+  Imported_Shelter.sco
+  model/Imported_Shelter.o3d
+  texture/
+```
+
+Studio creates these files immediately. Undoing a placement leaves the asset in the library. Importing the same model again creates a new folder such as `Imported_Shelter_2`. Use **Replace object** to switch an existing placement to the revised model.
+
+When sharing the map, include the entire generated object folder at its original path if you have permission to redistribute it. In [Map bundler](../map-bundler/#choose-what-to-distribute), choose **Complete package** and check the folder is included. **Map only** leaves out `Sceneryobjects`.
+
+For a manually authored object, see [OBJ and FBX scenery in neoOMSI](/docs/v0-5/creators/map-creators/#obj-and-fbx-scenery).
 
 ## Reuse folders and recent assets
 

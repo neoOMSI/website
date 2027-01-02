@@ -133,7 +133,7 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: "creators/map-creators",
         label: "Map creators",
         icon: "route",
-        text: "Edit maps with neoSTUDIO and set up depot drivers.",
+        text: "Prepare OBJ and FBX scenery and set up depot drivers.",
       },
       {
         slug: "creators/html-textures",
@@ -235,7 +235,7 @@ const STUDIO_GROUPS: DocGroup[] = [
         slug: "objects",
         label: "Scenery and assets",
         icon: "construction",
-        text: "Place scenery with Object line and Asset spray, replace models, edit labels and find missing assets.",
+        text: "Import OBJ and FBX models, use Object line and Asset spray, edit labels and find missing assets.",
       },
       {
         slug: "attachments",

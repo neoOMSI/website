@@ -11,6 +11,12 @@ neoOMSI requires an installed copy of OMSI 2. It does not include the game's con
 
 The compatibility target is OMSI 2.2.032. This covers the behavior visible through supported maps, vehicles, scripts, and input devices. neoOMSI-specific features are described as such in the relevant guide.
 
+## OBJ and FBX support
+
+**Map objects.** Convert OBJ or FBX models to [static scenery](/docs/creators/map-creators/#obj-and-fbx-scenery) before placing them. You can use an O3D exporter or [neoSTUDIO’s importer](/docs/studio/objects/#import-an-obj-or-fbx). Players only need the finished scenery files alongside the map.
+
+**Vehicles.** Vehicle model configurations cannot load `.obj` or `.fbx` files directly. Direct OBJ support for vehicles is planned for a future release. For now, use O3D or a supported DirectX `.x` mesh.
+
 ## Detect neoOMSI in a vehicle script
 
 Add `isNeo` on its own line in a numeric varlist loaded by your vehicle. In neoOMSI
